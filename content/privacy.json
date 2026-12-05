@@ -35,6 +35,11 @@
       "id": "deletion",
       "title": "Deleting a calendar",
       "body": "Ask through [the contact form](/contact/) with the share link or the edit link, and the calendar and everything in it is deleted. Photos are kept only as long as the calendar exists."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

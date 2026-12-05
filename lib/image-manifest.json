@@ -1,1 +1,122 @@
-{}
+{
+  "/images/hands-photo-prints.png": {
+    "width": 868,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/hands-photo-prints.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hands-photo-prints.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/hero-candle-window.png": {
+    "width": 1880,
+    "height": 1252,
+    "variants": [
+      {
+        "src": "/images/derived/hero-candle-window.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-candle-window.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-candle-window.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-candle-window.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hero-candle-window.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hero-candle-window.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/parcel-paper-string.png": {
+    "width": 866,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/parcel-paper-string.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/parcel-paper-string.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/phone-evening-light.png": {
+    "width": 1880,
+    "height": 1058,
+    "variants": [
+      {
+        "src": "/images/derived/phone-evening-light.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-evening-light.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-evening-light.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-evening-light.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/phone-evening-light.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/phone-evening-light.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/street-lights-evening.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/street-lights-evening.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/street-lights-evening.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

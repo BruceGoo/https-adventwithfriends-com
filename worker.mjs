@@ -57,6 +57,8 @@ export function cspRouteKey(pathname) {
 // or with a custom-domain or pages.dev Referer, gets its CDN redirect and
 // Access-Control-Allow-Origin (measured 2026-11-17). Under
 // strict-origin-when-cross-origin every preview's on-device model failed to
+import { handleApi } from "./backend/api.mjs";
+
 // load and the tool fell back silently (Mashup Creator HTDemucs). A page on
 // workers.dev (previews, dev Workers, a site with no domain yet) therefore
 // sends no Referer off its own origin; a site on its own domain keeps the
@@ -114,7 +116,23 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api" || pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env);
+      const headers = new Headers(apiResponse.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+      return new Response(apiResponse.body, { status: apiResponse.status, headers });
+    }
+    // A shared calendar is served at /c/<id>: the Worker swaps in the one
+    // static shell (app/c/[id] built for id "view"); the client component
+    // reads the real id from the address bar and fetches its data.
+    const doorShell = /^\/c\/[A-Za-z0-9]{6,20}\/?$/.test(pathname) ? "/c/view/" : null;
+    const response = await env.ASSETS.fetch(
+      doorShell
+        ? new Request(new URL(doorShell, request.url), { method: request.method, headers: request.headers })
+        : request
+    );
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

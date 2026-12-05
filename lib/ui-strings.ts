@@ -12,13 +12,61 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's own code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Advent builder
+  nameLabel: "Calendar name",
+  namePlaceholder: "For Anna",
+  tzLabel: "Time zone",
+  tzHint: "Doors unlock at midnight in this time zone.",
+  dateLabel: "First door opens",
+  notReady: "Name your calendar first",
+  ready: "The builder is ready below — name it, pick the date, create.",
+  create: "Create my calendar",
+  creating: "Creating…",
+  fillHeading: "Fill the 24 doors",
+  fillLead: "Photos, messages or public YouTube videos behind each door.",
+  door: "Door",
+  filledCount: "doors filled",
+  empty: "empty",
+  filled: "filled",
+  message: "Message",
+  photo: "Photo",
+  youtube: "YouTube",
+  messageLabel: "Message for this door",
+  messagePlaceholder: "Something kind for December",
+  photoLabel: "Photo for this door",
+  videoLabel: "Public YouTube link",
+  videoPlaceholder: "https://www.youtube.com/watch?v=…",
+  saveDoor: "Save this door",
+  saved: "Saved",
+  clearDoor: "Clear this door",
+  shareHeading: "Your calendar is saved",
+  shareLead: "Send the share link to your person; keep the edit link to yourself.",
+  shareLink: "Share link",
+  editLink: "Secret edit link",
+  copy: "Copy",
+  copied: "Copied",
+  open: "Open",
+  error: "Something went wrong saving. Try again.",
+  invalidYoutube: "Enter a valid YouTube link.",
+  doorSelector: "Door being edited",
+  doorNumberLabel: "Door number",
+  // Contact form
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactMessagePlaceholder: "Include the calendar link and which door misbehaved.",
+  send: "Send message",
+  sending: "Sending…",
+  contactSent: "Thank you — your message is with us. We read every one.",
+  contactError: "The message did not go through. Please try again.",
+  contactRequired: "Please add your email and a message.",
+  // Door page
+  doorLocked: "Locked",
+  doorOpens: "Opens",
+  today: "Today",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
