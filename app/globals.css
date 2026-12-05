@@ -498,7 +498,17 @@ table.ss-table {
   background: var(--accent-soft);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+/* aria-pressed carries the door toggle's state; it paints like the active
+   door so the pressed door is a visible state, not only an attribute. */
+.tool-card [data-door][aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
 .saved-doors-list { margin: 8px 0 0; padding-left: 1.2em; }
+.builder-output-list { margin: 10px 0 0; padding-left: 1.2em; }
+.builder-output-list li { margin-bottom: 4px; }
+.builder-output-empty { margin: 6px 0 0; }
 .saved-doors-list li { margin-bottom: 4px; }
 /* A pricing table's term column must not collapse to a word per line. */
 .table-wrap th, .ss-table th { min-width: 150px; }

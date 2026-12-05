@@ -57,7 +57,7 @@ export function cspRouteKey(pathname) {
 // or with a custom-domain or pages.dev Referer, gets its CDN redirect and
 // Access-Control-Allow-Origin (measured 2026-11-17). Under
 // strict-origin-when-cross-origin every preview's on-device model failed to
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, ensureSchema } from "./backend/api.mjs";
 
 // load and the tool fell back silently (Mashup Creator HTDemucs). A page on
 // workers.dev (previews, dev Workers, a site with no domain yet) therefore
@@ -127,12 +127,45 @@ export default {
     // A shared calendar is served at /c/<id>: the Worker swaps in the one
     // static shell (app/c/[id] built for id "view"); the client component
     // reads the real id from the address bar and fetches its data.
-    const doorShell = /^\/c\/[A-Za-z0-9]{6,20}\/?$/.test(pathname) ? "/c/view/" : null;
-    const response = await env.ASSETS.fetch(
+    const doorShell = /^\/c\/[A-Za-z0-9]{4,20}\/?$/.test(pathname) ? "/c/view/" : null;
+    // The exported shell ships marked data-shipsite-calendar="missing": its
+    // literal id is never a real calendar, so the page must not hydrate into
+    // a request its own API would answer 404. The Worker looks the requested
+    // id up once and only re-marks the document when it can prove the truth:
+    // the marker is stripped for an existing calendar, kept for a missing
+    // one, and switched to "error" when the lookup itself failed.
+    let calendarState = null;
+    if (doorShell) {
+      if (env.DB) {
+        try {
+          await ensureSchema(env);
+          const calId = pathname.split("/").filter(Boolean)[1] ?? "";
+          const row = await env.DB.prepare("SELECT id FROM calendars WHERE id = ?").bind(calId).first();
+          calendarState = row ? "real" : "missing";
+        } catch (e) {
+          console.warn(`calendar-exists-check-unavailable: ${e?.message ?? e}`);
+          calendarState = "error";
+        }
+      } else {
+        calendarState = "error";
+      }
+    }
+    let response = await env.ASSETS.fetch(
       doorShell
         ? new Request(new URL(doorShell, request.url), { method: request.method, headers: request.headers })
         : request
     );
+    if (doorShell && calendarState) {
+      const shellType = (response.headers.get("Content-Type") ?? "").toLowerCase();
+      if (shellType.includes("text/html")) {
+        const html = await response.text();
+        const marked =
+          calendarState === "real"
+            ? html.replace(/\s*data-shipsite-calendar="missing"/, "")
+            : html.replace('data-shipsite-calendar="missing"', `data-shipsite-calendar="${calendarState}"`);
+        response = new Response(marked, { status: response.status, statusText: response.statusText, headers: response.headers });
+      }
+    }
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

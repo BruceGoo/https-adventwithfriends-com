@@ -98,6 +98,8 @@ export default function ContactForm() {
       <p
         className="contact-status"
         data-shipsite-status
+        data-tool-output
+        data-tool-id="contact-form"
         role="status"
         aria-live="polite"
         data-state={status.kind === "ok" ? "ok" : status.kind === "error" ? "error" : "idle"}

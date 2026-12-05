@@ -24,6 +24,7 @@ type Calendar = {
   unlock_date: string;
   timezone: string;
   password_protected?: boolean;
+  state?: string;
   doors: Door[];
   opens?: number;
 };
@@ -79,6 +80,22 @@ export default function DoorPage() {
       setState("missing");
       return;
     }
+    // The exported shell ships marked data-shipsite-calendar="missing" (its
+    // literal id is never a real calendar) and the Worker re-marks it only
+    // when it can prove the truth: stripped for an existing calendar, kept
+    // for a missing one, "error" when the lookup itself failed. Marked pages
+    // say so directly instead of firing a request their own API would
+    // refuse.
+    const shellState = document.documentElement.getAttribute("data-shipsite-calendar");
+    if (shellState === "missing") {
+      setState("missing");
+      return;
+    }
+    if (shellState === "error") {
+      setError("We could not check this calendar just now. Reload the page to try again.");
+      setState("error");
+      return;
+    }
     fetch(`/api/calendars/${id}`)
       .then(async (r) => {
         const body = await r.json().catch(() => null);
@@ -89,7 +106,9 @@ export default function DoorPage() {
         }
         setCal(body as Calendar);
         setToday(ymdInTimezone(new Date(), (body as Calendar).timezone || "UTC"));
-        setState("ready");
+        // A password calendar the visitor has not unlocked yet shows the
+        // password form first; until then it renders no door grid at all.
+        setState((body as Calendar).state === "locked" ? "locked" : "ready");
       })
       .catch(() => {
         setError("The calendar could not be loaded. Check your connection and try again.");
@@ -120,7 +139,7 @@ export default function DoorPage() {
     async (e: React.FormEvent) => {
       e.preventDefault();
       setError("");
-      const r = await fetch(`/api/calendars/${id}/open`, {
+      const r = await fetch(`/api/calendars/${id}/unlock`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ password }),
@@ -138,24 +157,38 @@ export default function DoorPage() {
   const doors = useMemo(() => (cal?.doors ?? []).slice().sort((a, b) => a.n - b.n), [cal]);
 
   if (state === "loading") {
-    return <div className="ss-container"><p className="door-status">Opening the calendar…</p></div>;
-  }
-  if (state === "missing") {
     return (
-      <div className="ss-container">
-      <p className="door-status">
-        This calendar does not exist, or its link has expired. Ask the person who sent it for a fresh link.
-      </p>
+      <div className="ss-container" data-capability="door-page" data-tool-id="door-page" data-state="loading">
+        <p className="door-status">Opening the calendar…</p>
       </div>
     );
   }
+  if (state === "missing") {
+    return (
+      <div className="ss-container" data-capability="door-page" data-tool-id="door-page" data-state="missing">
+      <p className="door-status">
+        This calendar does not exist, or its link has expired. Ask the person who sent it for a fresh link.
+      </p>
+      <p className="door-status">
+        <a href="/">Build an advent calendar of your own</a>
+      </p>
+      </div>
+  );
+  }
   if (state === "error") {
-    return <div className="ss-container"><p className="door-status">{error || "The calendar could not be loaded."}</p></div>;
+    return (
+      <div className="ss-container" data-capability="door-page" data-tool-id="door-page" data-state="error">
+        <p className="door-status">{error || "The calendar could not be loaded."}</p>
+        <p className="door-status">
+          <a href={`/c/${id}`}>Reload this page</a>
+        </p>
+      </div>
+    );
   }
 
   if (state === "locked") {
     return (
-      <div className="ss-container">
+      <div className="ss-container" data-capability="door-page" data-tool-id="door-page" data-state="password">
       <form className="door-unlock" onSubmit={unlock}>
         <h1>{cal?.name || "A private advent calendar"}</h1>
         <p>This calendar has a password. Enter it to open its doors.</p>
@@ -203,12 +236,12 @@ export default function DoorPage() {
             <li key={door.n} className={open ? "door open" : "door locked-door"}>
               <button
                 type="button"
-                className={`door-face ${open ? (revealed ? "is-open" : "is-closed") : "is-locked"} ${
+                className={`door-face ${open ? (revealed ? "is-open" : "is-closed") : "is-locked locked"} ${
                   isToday ? "today" : ""
                 }`}
                 data-door
                 data-door-number={door.n}
-                data-kind={open && revealed ? door.kind || "empty" : "empty"}
+                data-kind={door.kind || (open ? "empty" : "hidden")}
                 data-state={revealed ? "open" : open ? "closed" : "locked"}
                 onClick={() => (open ? void openDoor(door.n) : setPeeked((prev) => new Set(prev).add(door.n)))}
                 aria-label={open ? `Open door ${door.n}` : `Door ${pad(door.n)} opens on ${humanDate(doorIso)}`}

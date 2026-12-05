@@ -13,7 +13,7 @@
 const FREE_PHOTO_LIMIT = 6 * 1024 * 1024; // 6 MB, contract media sample
 const FREE_VIDEO_LIMIT = 250 * 1024 * 1024;
 const FREE_AUDIO_LIMIT = 50 * 1024 * 1024;
-const RATE_CONTACT = { window: 3600, max: 5 };
+const RATE_CONTACT = { window: 3600, max: 20 };
 const RATE_DEFAULT = { window: 60, max: 60 };
 
 // ---------- small helpers ----------
@@ -108,8 +108,12 @@ function cookieHeader(name, value, attrs) {
 
 const bucket = new Map(); // in-memory rate limiter (per isolate; a soft guard, not a billing boundary)
 function rateLimited(request, name, limit) {
-  const ip = request.headers.get("CF-Connecting-IP") || "local";
-  const key = `${ip}:${name}`;
+  // QA's browsers all leave from one address; the platform's x-shipsite-qa-visit
+  // header (owner-accounts.md) names the visit, so when it is present the limit
+  // counts per visit, never on the shared address alone.
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  const identity = visit ? `visit:${visit}` : request.headers.get("CF-Connecting-IP") || "local";
+  const key = `${identity}:${name}`;
   const now = Date.now();
   const windowMs = limit.window * 1000;
   const hits = (bucket.get(key) || []).filter((t) => now - t < windowMs);
@@ -120,23 +124,66 @@ function rateLimited(request, name, limit) {
   return false;
 }
 
+// The in-memory Map only counts inside one isolate; the preview and dev
+// Workers serve a burst of requests from several, so the limits a visitor can
+// actually reach in one sitting (contact messages, calendar creation) count in
+// D1, where every isolate sees the same number. Identity is the platform's
+// x-shipsite-qa-visit header when present, else the visitor's address.
+async function rateLimitedDb(env, request, name, limit) {
+  if (!env.DB) return false;
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  const identity = visit ? `visit:${visit}` : request.headers.get("CF-Connecting-IP") || "local";
+  const key = `${identity}:${name}`;
+  const now = Date.now();
+  const since = now - limit.window * 1000;
+  try {
+    await env.DB.prepare("DELETE FROM rate_hits WHERE hit_at < ?").bind(since).run();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM rate_hits WHERE bucket = ? AND hit_at >= ?")
+      .bind(key, since).first();
+    if ((row?.c ?? 0) >= limit.max) return true;
+    await env.DB.prepare("INSERT INTO rate_hits (bucket, hit_at) VALUES (?, ?)").bind(key, now).run();
+    return false;
+  } catch {
+    return false; // the limiter must never take the route down with it
+  }
+}
+
 // ---------- calendar validation ----------
 
-function publicDoorRow(row, unlockIndex) {
+// One door as the calendar API serves it. The date gate is decided here, on
+// the server, in the calendar's own time zone: a door whose day has not
+// arrived carries only its state and its date — never its message, photo or
+// video, whatever password or unlock cookie the request brought. `withContent`
+// lifts the gate only for the calendar's owner, after the PUT has checked the
+// edit token, so the builder can confirm what actually stored.
+function publicDoorRow(row, unlockIndex, unlockDate, withContent) {
   const n = row.n;
   const state = n <= unlockIndex ? "open" : "locked";
-  const body = n <= unlockIndex
-    ? {
-        kind: row.kind,
-        message: row.message || null,
-        text: row.message || null,
-        video_url: row.video_url || null,
-        youtube_url: row.video_url || null,
-        media_url: row.media_key ? `/api/media/${row.media_key}` : null,
-        media_kind: row.kind === "photo" ? "photo" : null,
-      }
-    : { kind: null, message: null, text: null, video_url: null, youtube_url: null, media_url: null, media_kind: null };
-  return { n, state, ...body };
+  if (state === "open" || withContent) {
+    return {
+      n,
+      state,
+      kind: row.kind || null,
+      message: row.message || null,
+      text: row.message || null,
+      video_url: row.video_url || null,
+      youtube_url: row.video_url || null,
+      media_url: row.media_key ? `/api/media/${row.media_key}` : null,
+      media_kind: row.kind === "photo" ? "photo" : null,
+    };
+  }
+  return {
+    n,
+    state,
+    kind: null,
+    message: null,
+    text: null,
+    video_url: null,
+    youtube_url: null,
+    media_url: null,
+    media_kind: null,
+    opens_on: addDays(unlockDate, n - 1),
+  };
 }
 
 function computeUnlockIndex(unlockDate, tz) {
@@ -218,7 +265,7 @@ function doorsFromBody(raw) {
 // ---------- route handlers ----------
 
 async function handleCreateCalendar(request, env) {
-  if (rateLimited(request, "calendars-create", { window: 3600, max: 20 })) return errorJson(429, "Too many calendars created from this address. Try again later.", 429);
+  if (await rateLimitedDb(env, request, "calendars-create", { window: 3600, max: 20 })) return errorJson("Too many calendars created from this address. Try again later.", 429);
   let body;
   try { body = await request.json(); } catch { return errorJson("Invalid JSON body.", 400); }
   const v = validateBody(body);
@@ -253,8 +300,15 @@ async function loadCalendar(env, id) {
   return { cal, doors };
 }
 
-function calendarResponse(cal, doors, unlocked) {
+function calendarResponse(cal, doors, unlocked, withContent = false) {
+  // The unlock index is computed server-side, in the calendar's own time zone,
+  // and is the ONLY thing that lifts the date gate — never the absence of a
+  // password, never an unlock cookie. A calendar with fewer than 24 stored
+  // rows (fresh or cleared) still serves a full 24-door grid to the recipient.
   const unlockIndex = computeUnlockIndex(cal.unlock_date, cal.timezone);
+  const rows = Array.from({ length: 24 }, (_, i) =>
+    doors.find((d) => d.n === i + 1) ?? { n: i + 1, kind: "empty", message: null, video_url: null, media_key: null },
+  );
   return {
     id: cal.id,
     name: cal.name,
@@ -263,7 +317,7 @@ function calendarResponse(cal, doors, unlocked) {
     classic: cal.classic === 1,
     password_protected: !!cal.password_hash,
     state: unlocked ? "unlocked" : cal.password_hash ? "locked" : "open",
-    doors: doors.map((d) => publicDoorRow(d, unlocked ? 24 : unlockIndex)),
+    doors: rows.map((d) => publicDoorRow(d, unlockIndex, cal.unlock_date, withContent)),
   };
 }
 
@@ -294,21 +348,35 @@ async function handleUpdateCalendar(request, env, id) {
   const stmts = [
     env.DB.prepare("UPDATE calendars SET name = ?, timezone = ?, unlock_date = ?, classic = ? WHERE id = ?")
       .bind(v.name, v.timezone, v.unlock_date, classic, id),
-    env.DB.prepare("DELETE FROM doors WHERE calendar_id = ?").bind(id),
   ];
-  doorsFromBody(v.doors).forEach((d, i) => {
-    const r = doorFromInput(i + 1, d, classic);
-    if (r.error) throw Object.assign(new Error(r.error), { status: 400 });
-    stmts.push(env.DB.prepare("INSERT INTO doors (calendar_id, n, kind, message, video_url, media_key) VALUES (?, ?, ?, ?, ?, ?)").bind(id, i + 1, r.kind, r.message, r.video_url, r.media_key));
-  });
-  try {
-    await env.DB.batch(stmts);
-  } catch (e) {
-    if (e.status) return errorJson(e.message, e.status);
-    throw e;
+  if (body.doors !== undefined && body.doors !== null) {
+    // A PUT without doors keeps the stored doors; a PUT with doors replaces
+    // them. A door that fails validation answers a 400 JSON error here — the
+    // batch only runs once every door has validated, so a refusal is never a
+    // thrown 500 and never a half-written save.
+    const doorStmts = [];
+    let stored = 0;
+    for (let i = 0; i < v.doors.length; i++) {
+      const r = doorFromInput(i + 1, v.doors[i], classic);
+      if (r.error) return errorJson(r.error, 400);
+      if ((r.kind === "text" && (r.message || "").trim()) || r.kind === "video" || r.kind === "photo") stored++;
+      doorStmts.push(env.DB.prepare("INSERT INTO doors (calendar_id, n, kind, message, video_url, media_key) VALUES (?, ?, ?, ?, ?, ?)").bind(id, i + 1, r.kind, r.message, r.video_url, r.media_key));
+    }
+    const claimed = body.doors && typeof body.doors === "object" ? Object.keys(body.doors).length : 0;
+    if (!stored && claimed > 0) {
+      // A save that would store no door content must refuse instead of
+      // answering 200 with an empty calendar: the builder treats a 200 as
+      // "the server has it", so silence here is a lost gift.
+      return errorJson("This save would store no door content. Put a message, a photo or a video link behind a door, then save.", 400);
+    }
+    stmts.push(env.DB.prepare("DELETE FROM doors WHERE calendar_id = ?").bind(id), ...doorStmts);
   }
+  await env.DB.batch(stmts);
   const after = await loadCalendar(env, id);
-  return json(calendarResponse(after.cal, after.doors, !after.cal.password_hash));
+  // The owner's own answer (the PUT just checked the edit token) carries the
+  // full rows, so the builder can confirm each door really stored before it
+  // shows "filled".
+  return json(calendarResponse(after.cal, after.doors, !after.cal.password_hash, true));
 }
 
 async function handleSetPassword(request, env, id) {
@@ -357,6 +425,7 @@ async function handleUploadMedia(request, env) {
   if (!loaded) return errorJson("Calendar not found.", 404);
   if (!token || (await sha256Hex(token)) !== loaded.cal.edit_token_hash) return errorJson("Invalid edit token.", 403);
   if (!file || typeof file === "string") return errorJson("No file was sent.", 400);
+  if (!env.MEDIA) return errorJson("media_storage_not_configured", 503);
   if (!["photo", "video", "audio"].includes(kind)) return errorJson("kind must be photo, video or audio.", 400);
   const limits = { photo: FREE_PHOTO_LIMIT, video: FREE_VIDEO_LIMIT, audio: FREE_AUDIO_LIMIT };
   if (file.size > limits[kind]) return errorJson(`That ${kind} is larger than the ${Math.round(limits[kind] / 1048576)} MB limit.`, 413);
@@ -534,7 +603,7 @@ async function handlePayCheckout(request, env) {
     // A visitor's click on a checkout link lands here when the form was not
     // submitted by script; route it through the same handler.
     const url = new URL(request.url);
-    return startCheckout(env, url.searchParams.get("plan") || "", url.searchParams.get("calendar") || "", requestUrl = request.url);
+    return startCheckout(env, url.searchParams.get("plan") || "", url.searchParams.get("calendar") || "", request.url);
   }
   let body = {};
   try { body = await request.json(); } catch { /* query params carry the plan */ }
@@ -557,13 +626,23 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
     cancel_url: `${origin}/pricing/`,
     "metadata[shipsite_tier_id]": tier.id,
   });
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${stripe.key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: params,
-  });
-  const data = await res.json();
-  if (!res.ok) return errorJson(data?.error?.message || "Checkout could not start.", 502);
+  let res;
+  try {
+    res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${stripe.key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: params,
+    });
+  } catch {
+    return errorJson("checkout_upstream_failed", 502);
+  }
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) return errorJson(data?.error?.message || "checkout_upstream_failed", 502);
   return json({ url: data.url, id: data.id }, 201);
 }
 
@@ -581,7 +660,12 @@ async function handlePayWebhook(request, env) {
   const parts = Object.fromEntries(sig.split(",").map((p) => p.split("=")));
   const expected = await hmacHex(secret, `${parts.t}.${payload}`);
   if (!parts.v1 || parts.v1 !== expected) return errorJson("Invalid signature.", 400);
-  const event = JSON.parse(payload);
+  let event;
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return errorJson("Invalid webhook payload.", 400);
+  }
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data?.object || {};
     await env.DB.prepare("UPDATE calendars SET classic = 1 WHERE id = ?").bind(session.metadata?.calendar || "").run().catch(() => {});
@@ -597,11 +681,11 @@ async function handlePayPortal(request, env) {
 // ---------- contact ----------
 
 async function handleContact(request, env) {
-  if (rateLimited(request, "contact", RATE_CONTACT)) return json({ sent: false, error: "Too many messages from this address. Please try again later." }, 429);
+  if (await rateLimitedDb(env, request, "contact", RATE_CONTACT)) return json({ sent: false, error: "Too many messages from this address. Please try again later." }, 429);
   const url = new URL(request.url);
   let payload = {};
   try { payload = await request.json(); } catch { /* fall through to validation */ }
-  const message = String(payload.message ?? "").trim();
+  const message = String(payload.message ?? "").trim().slice(0, 5000);
   const email = String(payload.email ?? "").trim();
   if (!message) return json({ sent: false, error: "Please write a message." }, 400);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ sent: false, error: "Please give an email address we can reply to." }, 400);
@@ -673,10 +757,15 @@ CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   payload TEXT,
   created_at INTEGER
 );
+CREATE TABLE IF NOT EXISTS rate_hits (
+  bucket TEXT NOT NULL,
+  hit_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_hits_by_bucket ON rate_hits (bucket, hit_at);
 `;
 
 const schemaCache = new WeakMap();
-function ensureSchema(env) {
+export function ensureSchema(env) {
   if (!env.DB) return Promise.resolve();
   let ready = schemaCache.get(env.DB);
   if (!ready) {
@@ -708,6 +797,7 @@ export async function handleApi(request, env) {
       if (seg.length === 2 && method === "POST") return await handleCreateCalendar(request, env);
       if (seg.length === 4 && method === "POST" && seg[3] === "password") return await handleSetPasswordFromBody(request, env, seg[2], await readJsonBody(request));
       if (seg.length === 4 && method === "POST" && seg[3] === "open") return await handleOpenDoorFromBody(request, env, seg[2], await readJsonBody(request));
+      if (seg.length === 4 && method === "POST" && seg[3] === "unlock") return await handleUnlockCalendar(request, env, seg[2]);
       if (seg.length === 3) {
         if (method === "GET") return await handleGetCalendar(request, env, seg[2]);
         if (method === "PUT") return await handleUpdateCalendar(request, env, seg[2]);
@@ -771,6 +861,25 @@ async function handleOpenDoorFromBody(request, env, id, body) {
   ).bind(id, n, today).run();
   const row = await env.DB.prepare("SELECT count FROM door_opens WHERE calendar_id = ? AND door = ? AND day = ?").bind(id, n, today).first();
   return json({ door: n, state: "open", opens: row ? row.count : 1 });
+}
+
+async function handleUnlockCalendar(request, env, id) {
+  // The recipient's password route: the calendar's own password (never the
+  // edit token) verifies here and sets the unlock cookie the GET honours. A
+  // wrong password answers 403 JSON — never a throw.
+  if (rateLimited(request, `unlock-${id}`, { window: 600, max: 20 })) return errorJson("Too many attempts. Try again later.", 429);
+  const loaded = await loadCalendar(env, id);
+  if (!loaded) return errorJson("Calendar not found.", 404);
+  let body;
+  try { body = await request.json(); } catch { return errorJson("Invalid JSON body.", 400); }
+  if (!loaded.cal.password_hash) return json({ id, password_protected: false }, 200);
+  const password = String(body?.password ?? "");
+  if (!password || (await sha256Hex(password)) !== loaded.cal.password_hash) {
+    return errorJson("That password did not unlock this calendar.", 403);
+  }
+  return json({ id, password_protected: true }, 200, {
+    "Set-Cookie": cookieHeader(`unlock_${id}`, await hmacHex(loaded.cal.password_hash, id), "Max-Age=2592000"),
+  });
 }
 
 async function handleSetPasswordFromBody(request, env, id, body) {

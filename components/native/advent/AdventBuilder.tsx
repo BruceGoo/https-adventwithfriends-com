@@ -135,6 +135,25 @@ export default function AdventBuilder({
 
   const ready = name.trim().length > 0;
   const filled = useMemo(() => Object.keys(doors).length, [doors]);
+  // What the tool's output reports for each filled door: the message's own
+  // words, the photo's file name, or the YouTube video id.
+  const savedEntries = useMemo(
+    () =>
+      Object.keys(doors)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map((n) => {
+          const d = doors[String(n)];
+          const text =
+            d.kind === "photo"
+              ? `${strings.photoEntry}${stagedFiles[String(n)] ? `: ${stagedFiles[String(n)].name}` : ""}`
+              : d.kind === "youtube"
+                ? `${strings.youtubeEntry}: ${d.youtube ?? ""}`
+                : (d.message ?? "");
+          return { n, text };
+        }),
+    [doors, stagedFiles, strings.photoEntry, strings.youtubeEntry],
+  );
   const today = cal ? todayDoorIndex(cal.startDate, cal.timezone) : 0;
   const state = error ? "error" : cal ? "success" : "ready";
 
@@ -153,14 +172,25 @@ export default function AdventBuilder({
   // Persist the doors map. Resolves false on any failure (network or server
   // refusal) so callers can report the failed save instead of dropping a door.
   const persistDoors = useCallback(async (calendarId: string, editToken: string, next: Record<string, Door>) => {
-    if (!Object.keys(next).length) return true;
     try {
+      // A door counts as saved only when the PUT's own answer lists it with
+      // real content: a 200 that stored nothing (or a wiped calendar) fails
+      // here, so a tile never shows "filled" on a silent loss. An empty map
+      // is still sent, so clearing the last door reaches the server too.
       const res = await fetch(`/api/calendars/${calendarId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ edit_token: editToken, doors: doorsBody(next) }),
       });
-      return res.ok;
+      if (!res.ok) return false;
+      const body = (await res.json().catch(() => null)) as { doors?: Array<{ n?: number; kind?: string | null }> } | null;
+      const rows = (body && Array.isArray(body.doors) ? body.doors : []) as Array<{ n?: number; kind?: string | null }>;
+      const wanted = Object.keys(next);
+      if (!wanted.length) return true;
+      return wanted.every((k) => {
+        const row = rows.find((r) => String(r?.n) === String(Number(k)));
+        return Boolean(row) && typeof row?.kind === "string" && row.kind !== "empty" && row.kind !== "";
+      });
     } catch {
       return false;
     }
@@ -216,8 +246,13 @@ export default function AdventBuilder({
       }
       const persisted = await persistDoors(data.id, data.edit_token, withKeys);
       if (!persisted) saveFailed = true;
-      setDoors(withKeys);
-      setStagedFiles({});
+      // Tiles only read "filled" once the server confirmed every door: on a
+      // failed save the drafts and the staged photo stay local for a retry,
+      // and nothing pretends the server holds a door it refused.
+      if (persisted) {
+        setDoors(withKeys);
+        setStagedFiles({});
+      }
       setCal({
         id: data.id,
         name: name.trim(),
@@ -379,6 +414,10 @@ export default function AdventBuilder({
   }, []);
 
   const selectDoor = (n: number) => {
+    // The tile is a real toggle: pressing the pressed door unpresses it, and
+    // the pressed state is what aria-pressed shows (the editor keeps the last
+    // selected door either way).
+    setPressedDoor((prev) => (prev === n ? null : n));
     setActiveDoor(n);
     const door = doors[String(n)];
     if (door?.kind === "message") setDoorDraft({ message: door.message ?? "", youtube: "", fileName: "" });
@@ -479,38 +518,60 @@ export default function AdventBuilder({
             {strings.fillLead} {strings.draftNote}
           </p>
         </form>
-      ) : (
-        <div className="capability-actions" data-tool-output data-tool-id="advent-builder" data-state="success">
-          <h3 className="builder-title">
-            {cal.name} — {filled}/24 {strings.filledCount}
-          </h3>
-          {cal.shareUrl ? (
-            <div className="link-row">
-              <label className="link-label" htmlFor="share-link">
-                {strings.shareLink}
-              </label>
-              <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
-              <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
-                {copied === "share" ? strings.copied : strings.copy}
-              </button>
-              <a className="btn btn-ghost" href={cal.shareUrl}>
-                {strings.open}
-              </a>
-            </div>
-          ) : null}
-          {cal.editUrl ? (
-            <div className="link-row">
-              <label className="link-label" htmlFor="edit-link">
-                {strings.editLink}
-              </label>
-              <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
-              <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
-                {copied === "edit" ? strings.copied : strings.copy}
-              </button>
-            </div>
-          ) : null}
-        </div>
-      )}
+      ) : null}
+
+      {/* The tool's output, always in the DOM: share and edit links once the
+          calendar is created, then every filled door with what is behind it. */}
+      <div
+        className="builder-output"
+        data-tool-output
+        data-tool-id="advent-builder"
+        data-state={error ? "error" : cal || filled > 0 ? "success" : "ready"}
+      >
+        {cal ? (
+          <>
+            <h3 className="builder-title">
+              {cal.name} — {filled}/24 {strings.filledCount}
+            </h3>
+            {cal.shareUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="share-link">
+                  {strings.shareLink}
+                </label>
+                <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
+                  {copied === "share" ? strings.copied : strings.copy}
+                </button>
+                <a className="btn btn-ghost" href={cal.shareUrl}>
+                  {strings.open}
+                </a>
+              </div>
+            ) : null}
+            {cal.editUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="edit-link">
+                  {strings.editLink}
+                </label>
+                <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
+                  {copied === "edit" ? strings.copied : strings.copy}
+                </button>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+        {filled > 0 ? (
+          <ul className="builder-output-list">
+            {savedEntries.map((entry) => (
+              <li key={entry.n} data-door-entry={entry.n}>
+                {strings.door} {entry.n} — {entry.text}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="quiet builder-output-empty">{strings.outputEmpty}</p>
+        )}
+      </div>
 
       <div className="door-grid" role="group" aria-label={strings.fillHeading}>
         {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => {
@@ -521,13 +582,13 @@ export default function AdventBuilder({
               key={n}
               type="button"
               className={`door ${door ? "is-filled" : "is-empty"} ${isToday ? "today" : ""} ${
-                n === activeDoor ? "is-active" : ""
+                n === pressedDoor ? "is-active" : ""
               }`}
               data-door
               data-door-number={n}
               data-kind={door?.kind ?? "empty"}
               data-state={door ? "filled" : "empty"}
-              aria-pressed={n === activeDoor}
+              aria-pressed={n === pressedDoor}
               onClick={() => selectDoor(n)}
             >
               <span className="door-num">{n}</span>
