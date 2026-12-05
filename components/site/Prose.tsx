@@ -57,7 +57,17 @@ export function SectionTable({ section }: { section: PageSection }) {
             {table.rows.map((row, i) => (
               <tr key={i}>
                 {row.cells.map((cell, j) => (
-                  <td key={j}>{cell}</td>
+                  <td key={j}>
+                    {cell}
+                    {j === row.cells.length - 1 && row.sourceUrl ? (
+                      <>
+                        {" "}
+                        <a className="table-source" href={row.sourceUrl}>
+                          Source
+                        </a>
+                      </>
+                    ) : null}
+                  </td>
                 ))}
               </tr>
             ))}

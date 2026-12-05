@@ -27,7 +27,7 @@ function IdeaGrid({ items }: { items: NonNullable<PageSection["items"]> }) {
 function homeExtra(section: PageSection) {
   if (section.id === "for-the-recipient") {
     return (
-      <>
+      <div className="ss-container">
         <h2>{section.title}</h2>
         <SectionBody section={section} />
         <figure className="door-figure">
@@ -37,12 +37,12 @@ function homeExtra(section: PageSection) {
           </figcaption>
         </figure>
         {section.items ? <IdeaGrid items={section.items} /> : null}
-      </>
+      </div>
     );
   }
   if (section.id === "calendar-ideas") {
     return (
-      <>
+      <div className="ss-container">
         <h2>{section.title}</h2>
         <SectionBody section={section} />
         <figure className="door-figure">
@@ -59,7 +59,7 @@ function homeExtra(section: PageSection) {
           </figcaption>
         </figure>
         {section.items ? <IdeaGrid items={section.items} /> : null}
-      </>
+      </div>
     );
   }
   return undefined;

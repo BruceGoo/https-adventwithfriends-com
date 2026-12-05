@@ -301,7 +301,8 @@ input[type="file"]::file-selector-button:hover { background: var(--accent-soft);
 }
 
 /* ---------- tables ---------- */
-.table-wrap { overflow-x: auto; border-radius: var(--radius); }
+.table-wrap { overflow-x: auto; border-radius: var(--radius); max-width: 100%; }
+.table-source { color: var(--accent); font-weight: 600; white-space: nowrap; }
 table.ss-table {
   width: 100%; border-collapse: collapse; background: var(--surface);
   border-radius: var(--radius); overflow: hidden; min-width: 560px;

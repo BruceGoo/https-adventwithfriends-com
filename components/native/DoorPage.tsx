@@ -119,21 +119,24 @@ export default function DoorPage() {
   const doors = useMemo(() => (cal?.doors ?? []).slice().sort((a, b) => a.n - b.n), [cal]);
 
   if (state === "loading") {
-    return <p className="door-status">Opening the calendar…</p>;
+    return <div className="ss-container"><p className="door-status">Opening the calendar…</p></div>;
   }
   if (state === "missing") {
     return (
+      <div className="ss-container">
       <p className="door-status">
         This calendar does not exist, or its link has expired. Ask the person who sent it for a fresh link.
       </p>
+      </div>
     );
   }
   if (state === "error") {
-    return <p className="door-status">{error || "The calendar could not be loaded."}</p>;
+    return <div className="ss-container"><p className="door-status">{error || "The calendar could not be loaded."}</p></div>;
   }
 
   if (state === "locked") {
     return (
+      <div className="ss-container">
       <form className="door-unlock" onSubmit={unlock}>
         <h1>{cal?.name || "A private advent calendar"}</h1>
         <p>This calendar has a password. Enter it to open its doors.</p>
@@ -149,6 +152,7 @@ export default function DoorPage() {
         <button type="submit">Open the calendar</button>
         {error ? <p role="alert">{error}</p> : null}
       </form>
+      </div>
     );
   }
 

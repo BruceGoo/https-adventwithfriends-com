@@ -9,6 +9,7 @@ import { Rich, SectionList, SectionFaq } from "@/components/site/Prose";
 function PlanCards({ section }: { section: PageSection }) {
   const items = section.items ?? [];
   return (
+    <div className="ss-container">
     <div className="plan-grid">
       {items.map((item) => {
         const classic = /classic/i.test(item.title);
@@ -32,6 +33,7 @@ function PlanCards({ section }: { section: PageSection }) {
           </div>
         );
       })}
+    </div>
     </div>
   );
 }
