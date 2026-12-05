@@ -40,7 +40,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form data-shipsite-contact className="contact-form" onSubmit={(event) => void submit(event)}>
+    <form data-shipsite-contact data-capability="contact-form" className="contact-form" onSubmit={(event) => void submit(event)}>
       <div className="field">
         <label htmlFor="contact-email">Your email</label>
         <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />

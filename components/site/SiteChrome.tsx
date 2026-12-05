@@ -21,6 +21,8 @@ export function SiteHeader({ config, pathname: pathnameProp, currentPath }: { co
   const nav: { label: string; href: string }[] = config.nav;
   const pathname = usePathname();
   return (
+    <>
+    <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
       <div className="ss-container site-header-inner">
         <Link href="/" className="brand" aria-label={`${config.brandName} — home`}>
@@ -51,6 +53,7 @@ export function SiteHeader({ config, pathname: pathnameProp, currentPath }: { co
         </Link>
       </div>
     </header>
+    </>
   );
 }
 

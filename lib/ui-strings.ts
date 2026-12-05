@@ -51,6 +51,8 @@ const primary = {
   open: "Open",
   error: "Something went wrong saving. Try again.",
   invalidYoutube: "Enter a valid YouTube link.",
+  exampleLabel: "Try an example",
+  exampleCredit: "Example photo: the site's own candlelit-window photograph.",
   doorSelector: "Door being edited",
   doorNumberLabel: "Door number",
   // Contact form
