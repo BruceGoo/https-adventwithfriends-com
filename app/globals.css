@@ -323,7 +323,8 @@ table.ss-table {
 }
 .ss-table th + th, .ss-table td + td { min-width: 170px; }
 @media (max-width: 719px) {
-  .ss-table th + th, .ss-table td + td { min-width: 0; }
+  /* Term columns keep a real width on phones; .table-wrap scrolls instead. */
+  .ss-table th + th, .ss-table td + td { min-width: 160px; }
   .ss-table th, .ss-table td { padding: 10px 10px; }
   .ss-table { word-break: normal; overflow-wrap: anywhere; }
 }
@@ -365,6 +366,14 @@ table.ss-table {
   display: flex; flex-direction: column; gap: 12px;
 }
 .plan-card.plan-paid { background: var(--surface-alt); }
+/* The recommended tier: the plan a visitor can act on today gets the accent
+   frame and an explicit badge, so the choice reads at a glance (P16). */
+.plan-card.plan-featured { border: 2px solid var(--accent); background: var(--surface-alt); }
+.plan-card .plan-badge {
+  margin: -8px 0 0; align-self: flex-start;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 4px 12px;
+}
 .plan-price {
   font-family: var(--font-display); font-size: 2.2rem; font-weight: 700;
   color: var(--accent); line-height: 1;
@@ -514,6 +523,24 @@ table.ss-table {
 .table-wrap th, .ss-table th { min-width: 150px; }
 .door-file-name { margin-top: 4px; font-size: 0.85rem; }
 
+/* The example control and its credit share one row; the door grid gets a
+   visible heading so the tiles read as the calendar's doors, not decoration. */
+.builder-example { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.builder-example .example-credit { margin: 0; font-size: 0.85rem; }
+.builder-workspace .builder-fill { margin-top: 0; }
+.builder-fill-label { margin: 0; font-size: 1.05rem; }
+.builder-fill-hint { margin: 0 0 14px; }
+/* Phone: the create button must sit inside the first screen, so tighten the
+   hero and the setup form's vertical rhythm. */
+@media (max-width: 719px) {
+  .hero { padding-block: 20px 14px; }
+  .hero-promise { font-size: 1rem; margin-top: 12px; }
+  .builder-setup { gap: 12px; }
+  .capability-actions { margin-top: 14px; }
+  .builder-title { margin-bottom: 12px; }
+  .builder-fill-hint { margin-bottom: 10px; }
+}
+
 .link-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   margin-bottom: 12px;
@@ -582,9 +609,10 @@ table.ss-table {
 }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: var(--space-group); }
 .closing-panel {
-  background: var(--surface); border-radius: var(--radius); padding: 30px;
+  padding: 8px 0;
   display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
 }
+.closing-panel .closing-link { padding: 8px 0; }
 .closing-panel h2 { margin: 0; font-size: var(--type-heading); }
 .hero-media { border-radius: var(--radius); width: 100%; height: auto; display: block; }
 figure.ss-figure { margin: 0 0 var(--space-group); }
@@ -642,6 +670,12 @@ figure.ss-figure figcaption {
   color: var(--text); font: inherit; cursor: pointer;
 }
 .door-close:hover { border-color: var(--accent); }
+
+/* ---------- home page's live demo of the recipient door page ---------- */
+.door-demo { margin-top: 4px; }
+.door-demo .door-grid { list-style: none; margin: 0; padding: 0; }
+.door-demo-head { font-weight: 600; margin: 0 0 14px; }
+.door-demo-note { margin-top: 14px; font-size: 0.925rem; max-width: 640px; }
 
 /* ---------- contact teaser on content pages ---------- */
 .contact-teaser .contact-form-card { margin-top: var(--space-related); }

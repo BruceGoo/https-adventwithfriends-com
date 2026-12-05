@@ -515,7 +515,7 @@ export default function AdventBuilder({
             </p>
           </div>
           <p className="quiet tool-hint">
-            {strings.fillLead} {strings.draftNote}
+            {strings.draftNote}
           </p>
         </form>
       ) : null}
@@ -573,7 +573,11 @@ export default function AdventBuilder({
         )}
       </div>
 
-      <div className="door-grid" role="group" aria-label={strings.fillHeading}>
+      <div className="builder-workspace">
+        <div className="builder-fill">
+          <h3 className="builder-fill-label">{strings.fillHeading}</h3>
+          <p className="quiet builder-fill-hint">{strings.fillLead}</p>
+        <div className="door-grid" role="group" aria-label={strings.fillHeading}>
         {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => {
           const door = doors[String(n)];
           const isToday = Boolean(cal) && n === today;
@@ -581,7 +585,7 @@ export default function AdventBuilder({
             <button
               key={n}
               type="button"
-              className={`door ${door ? "is-filled" : "is-empty"} ${isToday ? "today" : ""} ${
+              className={`door ${door ? "is-filled" : "is-empty"} ${isToday ? "is-today" : ""} ${
                 n === pressedDoor ? "is-active" : ""
               }`}
               data-door
@@ -621,9 +625,9 @@ export default function AdventBuilder({
           />
         </div>
         <div className="door-editor-row">
-          <label htmlFor="door-photo-input">{strings.photoLabel}</label>
+          <label htmlFor="door_photo">{strings.photoLabel}</label>
           <input
-            id="door-photo-input"
+            id="door_photo"
             name="door_photo"
             type="file"
             accept="image/*"
@@ -651,13 +655,15 @@ export default function AdventBuilder({
           />
         </div>
         <div className="capability-actions">
-          <button type="button" className="btn btn-primary" data-door-save onClick={() => void saveDoor(activeDoor)}>
+          <button type="button" className="btn btn-tonal" data-door-save onClick={() => void saveDoor(activeDoor)}>
             {strings.saveDoor}
           </button>
           <button type="button" className="btn btn-ghost" onClick={() => void clearDoor()}>
             {strings.clearDoor}
           </button>
         </div>
+      </div>
+      </div>
       </div>
 
       {error ? (

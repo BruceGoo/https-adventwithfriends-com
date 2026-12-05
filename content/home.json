@@ -2,7 +2,7 @@
   "title": "Online Advent Calendar – Free, No Sign-Up, One Share Link",
   "description": "Build a free online advent calendar with 24 doors filled with photos, messages and video doors. No sign-up, no ads on your calendar, one share link for everyone.",
   "h1": "Build a free online advent calendar",
-  "heroText": "Fill 24 doors with photos, messages or public YouTube videos, then save once and send a single share link. Free, no account — it happens right in your browser.",
+  "heroText": "Fill 24 doors with photos, messages or public YouTube videos, then save once and send a single share link. Free, no account — you build it in your browser, and saving keeps the calendar on the site's own server for your recipient.",
   "ctas": [
     {
       "label": "Build my advent calendar",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, and the whole thing happens in your browser. Nothing to install and nothing to register.",
+      "body": "Three steps, built right on this page: saving stores your calendar on the site's own server so the share link opens anywhere. Nothing to install and nothing to register.",
       "items": [
         {
           "title": "Free to start",

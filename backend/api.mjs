@@ -324,8 +324,19 @@ function calendarResponse(cal, doors, unlocked, withContent = false) {
 async function handleGetCalendar(request, env, id) {
   const loaded = await loadCalendar(env, id);
   if (!loaded) return errorJson("Calendar not found.", 404);
-  const unlocked = !loaded.cal.password_hash || getCookie(request, `unlock_${id}`) === (await hmacHex(loaded.cal.password_hash, id));
-  return json(calendarResponse(loaded.cal, loaded.doors, unlocked));
+  // The creator's own read: the edit link carries the edit token (?edit=…, or
+  // the x-edit-token header), and a request that presents the valid token
+  // receives all 24 doors with their content regardless of date. A wrong or
+  // absent token is an ordinary recipient read — it never errors and never
+  // sees more than its date allows.
+  let editToken = new URL(request.url).searchParams.get("edit") || "";
+  if (!editToken) editToken = request.headers.get("x-edit-token") || "";
+  const isCreator = Boolean(editToken) && (await sha256Hex(editToken)) === loaded.cal.edit_token_hash;
+  const unlocked =
+    isCreator ||
+    !loaded.cal.password_hash ||
+    getCookie(request, `unlock_${id}`) === (await hmacHex(loaded.cal.password_hash, id));
+  return json(calendarResponse(loaded.cal, loaded.doors, unlocked, isCreator));
 }
 
 async function handleUpdateCalendar(request, env, id) {

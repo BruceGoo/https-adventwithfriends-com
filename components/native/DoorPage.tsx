@@ -1,14 +1,11 @@
 "use client";
 
 // The recipient's door page — tool spec door-page, operation "open-door".
-// The root carries data-capability/data-operation; every door is a [data-door]
-// tile with data-kind and data-state (locked doors keep their state and show
-// their date on tap); an opened door renders its [data-reveal] card with the
-// date and the content behind the door.
+// The root carries data-capability/data-operation; the 24 [data-door] tiles
+// and their [data-reveal] cards are the shared recipient grid (DoorGrid), the
+// same component the home page's live demo drives.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { uiStringsFor } from "@/lib/ui-strings";
-
-const strings = uiStringsFor("en");
+import DoorGrid, { doorDay } from "@/components/native/advent/DoorGrid";
 
 type Door = {
   n: number;
@@ -29,10 +26,6 @@ type Calendar = {
   opens?: number;
 };
 
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
-
 function ymdInTimezone(date: Date, timeZone: string): string {
   try {
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
@@ -42,31 +35,11 @@ function ymdInTimezone(date: Date, timeZone: string): string {
   }
 }
 
-function localMidnight(dateStr: string): number {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d).getTime();
-}
-
-function youtubeId(url: string): string | null {
-  const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
-  return m ? m[1] : null;
-}
-
-// The door's date the way a reader says it: "5 Dec".
-function humanDate(iso: string): string {
-  if (!iso) return "";
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-}
-
 export default function DoorPage() {
   const [cal, setCal] = useState<Calendar | null>(null);
   const [state, setState] = useState<"loading" | "locked" | "ready" | "missing" | "error">("loading");
   const [error, setError] = useState("");
   const [password, setPassword] = useState("");
-  const [unlocked, setUnlocked] = useState<Set<number>>(new Set());
-  const [peeked, setPeeked] = useState<Set<number>>(new Set());
   const [today, setToday] = useState<string>("");
 
   const id = useMemo(() => {
@@ -96,7 +69,11 @@ export default function DoorPage() {
       setState("error");
       return;
     }
-    fetch(`/api/calendars/${id}`)
+    // The creator's edit link (/c/{id}?edit=…) forwards its token, so the
+    // API's creator read answers; a plain share link fetches the recipient
+    // view exactly as before.
+    const edit = new URLSearchParams(window.location.search).get("edit") || "";
+    fetch(`/api/calendars/${id}${edit ? `?edit=${encodeURIComponent(edit)}` : ""}`)
       .then(async (r) => {
         const body = await r.json().catch(() => null);
         if (!r.ok) {
@@ -119,13 +96,14 @@ export default function DoorPage() {
   // The server already gates content by date in the calendar's time zone, so
   // a door is openable exactly when its date has arrived in that zone.
   const isOpen = useCallback(
-    (door: Door) => Boolean(cal && today && doorDay(cal, door) <= today),
+    (door: Door) => Boolean(cal && today && doorDay(cal, door.n) <= today),
     [cal, today],
   );
 
-  const openDoor = useCallback(
-    async (n: number) => {
-      setUnlocked((prev) => new Set(prev).add(n));
+  // The grid tracks which doors are revealed; this only reports the open
+  // back to the server so the creator's open count stays true.
+  const postOpen = useCallback(
+    (n: number) => {
       fetch(`/api/calendars/${id}/open`, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -225,103 +203,7 @@ export default function DoorPage() {
           {today ? <> — today is {today}</> : null}.
         </p>
       </header>
-      <ol className="door-grid">
-        {doors.map((door) => {
-          const open = isOpen(door);
-          const revealed = unlocked.has(door.n);
-          const doorIso = doorDay(cal, door);
-          const isToday = Boolean(today) && doorIso === today;
-          const yt = door.youtube_url ? youtubeId(door.youtube_url) : null;
-          return (
-            <li key={door.n} className={open ? "door open" : "door locked-door"}>
-              <button
-                type="button"
-                className={`door-face ${open ? (revealed ? "is-open" : "is-closed") : "is-locked locked"} ${
-                  isToday ? "today" : ""
-                }`}
-                data-door
-                data-door-number={door.n}
-                data-kind={door.kind || (open ? "empty" : "hidden")}
-                data-state={revealed ? "open" : open ? "closed" : "locked"}
-                onClick={() => (open ? void openDoor(door.n) : setPeeked((prev) => new Set(prev).add(door.n)))}
-                aria-label={open ? `Open door ${door.n}` : `Door ${pad(door.n)} opens on ${humanDate(doorIso)}`}
-              >
-                <span className="door-num">{pad(door.n)}</span>
-                {!open ? <span className="door-date">{humanDate(doorIso)}</span> : null}
-              </button>
-              {open && revealed ? (
-                <div className="door-content" data-reveal data-reveal-door={door.n}>
-                  <p className="door-content-date">{humanDate(doorIso)}</p>
-                  {door.text ? <p>{door.text}</p> : null}
-                  {door.media_url && door.media_kind === "photo" ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={door.media_url} alt={`Behind door ${door.n}`} loading="lazy" />
-                  ) : null}
-                  {door.media_url && door.media_kind !== "photo" ? (
-                    <audio controls src={door.media_url} aria-label={`Behind door ${door.n}`} />
-                  ) : null}
-                  {yt ? (
-                    // The no-iframe path: a thumbnail facade that opens the
-                    // video on YouTube's own watch page.
-                    <a
-                      className="yt-facade"
-                      href={`https://www.youtube-nocookie.com/watch?v=${yt}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Watch behind door ${door.n} on YouTube`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`}
-                        alt={`Behind door ${door.n}`}
-                        loading="lazy"
-                      />
-                      <span className="yt-facade-label" aria-hidden="true">▶</span>
-                    </a>
-                  ) : null}
-                  <button
-                    type="button"
-                    className="door-close"
-                    onClick={() =>
-                      setUnlocked((prev) => {
-                        const cp = new Set(prev);
-                        cp.delete(door.n);
-                        return cp;
-                      })
-                    }
-                  >
-                    {strings.close}
-                  </button>
-                </div>
-              ) : !open && peeked.has(door.n) ? (
-                <div className="door-content door-content-locked" data-reveal data-reveal-door={door.n}>
-                  <p className="door-content-date">{strings.doorOpens} {humanDate(doorIso)}</p>
-                  <button
-                    type="button"
-                    className="door-close"
-                    onClick={() =>
-                      setPeeked((prev) => {
-                        const cp = new Set(prev);
-                        cp.delete(door.n);
-                        return cp;
-                      })
-                    }
-                  >
-                    {strings.close}
-                  </button>
-                </div>
-              ) : null}
-            </li>
-          );
-        })}
-      </ol>
+      <DoorGrid cal={cal} doors={doors} todayIso={today} onOpenDoor={postOpen} />
     </div>
   );
-}
-
-function doorDay(cal: Calendar | null, door: Door): string {
-  if (!cal) return "";
-  const [y, m, d] = cal.unlock_date.split("-").map(Number);
-  const day = new Date(y, m - 1, d + door.n - 1);
-  return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;
 }

@@ -18,9 +18,9 @@ const primary = {
   // Advent builder
   nameLabel: "Calendar name",
   namePlaceholder: "For Anna",
-  tzLabel: "Time zone",
+  tzLabel: "Time zone (optional)",
   tzHint: "Doors unlock at midnight in this time zone.",
-  dateLabel: "First door opens",
+  dateLabel: "First door opens (optional)",
   notReady: "Name your calendar first",
   ready: "The builder is ready below — name it, pick the date, create.",
   create: "Create my calendar",

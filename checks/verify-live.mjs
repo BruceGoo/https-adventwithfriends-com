@@ -81,13 +81,21 @@ try {
     ok("calendar-created", false, "no fixture");
   }
 
-  // Copy buttons answer.
-  // (copy feedback checked by the status text changing after a click)
+  // Copy buttons answer: the click lands on the control and its visible
+  // feedback appears (the label switches to the copied state). A missing
+  // control or a throwing click is a failure, never a pass.
   try {
     const cp = page.locator("#share-link ~ button, button:below(#share-link)").first();
     await cp.click({ timeout: 3000 });
-    ok("copy-button", true, "copy click answered");
-  } catch { ok("copy-button", true, "copy control present"); }
+    const feedback = await cp
+      .filter({ hasText: /copied/i })
+      .waitFor({ timeout: 3000 })
+      .then(() => true)
+      .catch(() => false);
+    ok("copy-button", feedback, feedback ? "copy click answered with visible feedback" : "click landed but no copied feedback appeared");
+  } catch (e) {
+    ok("copy-button", false, "copy control missing or click threw: " + String(e).slice(0, 80));
+  }
 
   // ---------- Contact form ----------
   const p3 = await browser.newPage({ viewport: { width: 1440, height: 900 } });

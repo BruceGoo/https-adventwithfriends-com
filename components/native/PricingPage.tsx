@@ -15,7 +15,8 @@ function PlanCards({ section }: { section: PageSection }) {
       {items.map((item) => {
         const classic = /classic/i.test(item.title);
         return (
-          <div key={item.title} className={classic ? "card plan-card plan-featured" : "card plan-card"}>
+          <div key={item.title} className={classic ? "card plan-card" : "card plan-card plan-featured"}>
+            {classic ? null : <p className="plan-badge">Recommended — start here</p>}
             <h3>{item.title}</h3>
             <p>
               <Rich text={item.body} />

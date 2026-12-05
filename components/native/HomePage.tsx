@@ -6,7 +6,7 @@ import { loadPageContent } from "@/lib/content-loader";
 import AdventBuilder from "@/components/native/advent/AdventBuilder";
 import ContactForm from "@/components/site/ContactForm";
 import { Rich, SectionList, SectionBody, SectionFaq } from "@/components/site/Prose";
-import { RecipientCalendarFigure } from "@/components/site/Figures";
+import DoorCalendarDemo from "@/components/site/DoorDemo";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageSection } from "@/lib/content";
 
@@ -31,12 +31,7 @@ function homeExtra(section: PageSection) {
       <div className="ss-container">
         <h2>{section.title}</h2>
         <SectionBody section={section} />
-        <figure className="door-figure">
-          <RecipientCalendarFigure />
-          <figcaption className="quiet">
-            The recipient's calendar: doors open one a day in their time zone — a photo, a note or a video behind each.
-          </figcaption>
-        </figure>
+        <DoorCalendarDemo />
         {section.items ? <IdeaGrid items={section.items} /> : null}
       </div>
     );

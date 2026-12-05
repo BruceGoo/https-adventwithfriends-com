@@ -37,10 +37,10 @@ export default async function LegalPage({ route, config, pathname }: { route: Ro
               <div className="closing-panel">
                 <div className="hero-ctas">
                   {content.ctas.map((cta) => (
-                    <a key={cta.label} href={resolveHref(cta.href, config.routes)} className={cta.primary ? "btn btn-primary" : "btn btn-ghost"}>
-                      {cta.label}
-                    </a>
-                  ))}
+                  <a key={cta.label} href={resolveHref(cta.href, config.routes)} className="quiet-link closing-link">
+                    {cta.label}
+                  </a>
+                ))}
                 </div>
               </div>
             </div>
