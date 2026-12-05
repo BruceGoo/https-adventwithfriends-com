@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy – Online Advent Calendar",
+  "description": "What Online Advent Calendar stores when you build a calendar: your photos, messages and video links, the share and edit links, and how to have them deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says what the site keeps, why it keeps it, and how to have it removed. The short version: no account, no sign-up data, only the calendar content you put in.",
+  "ctas": [
+    {
+      "label": "Request deletion",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "When someone builds a virtual advent calendar here, the site stores what they put in it: the calendar's name, each door's unlock date and time zone, and each door's content — uploaded photos and audio, text messages, and public YouTube links. It also stores the share link and the secret edit link that saving returns."
+    },
+    {
+      "id": "no-account",
+      "title": "No account",
+      "body": "You can use the site with no account. There is no sign-up form and no password, so the site holds no name, email address or profile for calendar makers. Visitors who open a calendar need nothing either; a share link is all it takes."
+    },
+    {
+      "id": "how-content-is-used",
+      "title": "How your content is used",
+      "body": "Photos, messages and video links are stored for one purpose: to show them to the people who open the calendar through its share link. They are not published anywhere else and not used for advertising. Recipients who play a door with a YouTube link load that video from YouTube, which applies YouTube's own terms."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "The paid Classic plan is checked out through a payment provider. The payment provider handles the card details; the site itself does not store card numbers. What the plan costs is on [the pricing page](/pricing/), and its terms are in [the terms of service](/terms/)."
+    },
+    {
+      "id": "deletion",
+      "title": "Deleting a calendar",
+      "body": "Ask through [the contact form](/contact/) with the share link or the edit link, and the calendar and everything in it is deleted. Photos are kept only as long as the calendar exists."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

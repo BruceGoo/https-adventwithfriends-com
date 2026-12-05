@@ -1,0 +1,39 @@
+{
+  "title": "Refund Policy – Online Advent Calendar",
+  "description": "Classic is a one-time $9.99 payment, not a subscription: nothing renews. If a calendar does not work for you, request a refund through the contact form.",
+  "h1": "Refund Policy",
+  "heroText": "There is one paid thing on this site, Classic, and it is bought once. This page says what that means for your money and how to ask for it back.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-time-payment",
+      "title": "One payment, no renewals",
+      "body": "Classic costs $9.99 once and covers up to 3 calendars. No subscription runs in the background: after the payment, no card is charged again, and there is nothing to cancel."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through [the contact form](/contact/) with the email address you paid with and the share link of a calendar on the plan. Every request is read and answered. If the plan does not work for you, ask for a refund — every request is read and answered."
+    },
+    {
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "The free plan builds a complete calendar with no card involved, so you can try everything before paying. The difference between the two plans is set out on [the pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

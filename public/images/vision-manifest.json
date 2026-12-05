@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T12:17:34.903Z",
+  "assets": {
+    "/images/hands-photo-prints.png": {
+      "path": "/images/hands-photo-prints.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands holding a stack of small printed photographs over a table with more prints, with shallow depth of field.",
+      "subjectTags": [
+        "hands",
+        "photographs",
+        "prints",
+        "table",
+        "indoors"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T12:17:34.903Z",
+      "sourceEtag": "610f357270d46fe45f7af561bdf2e67c"
+    },
+    "/images/hero-candle-window.png": {
+      "path": "/images/hero-candle-window.png",
+      "width": 1880,
+      "height": 1252,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Illuminated shop window at night filled with small figurines, wreaths, and warm lights; reflections and glowing bulbs across the glass.",
+      "subjectTags": [
+        "night",
+        "window",
+        "warm light",
+        "shop display",
+        "holidays"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T12:17:34.903Z",
+      "sourceEtag": "c3e6ed3dffa29d9b871baf1ac4140a42"
+    },
+    "/images/parcel-paper-string.png": {
+      "path": "/images/parcel-paper-string.png",
+      "width": 866,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A parcel wrapped in brown kraft paper tied with twine and a small note, resting on a dark wooden table with a blurred waterfront background.",
+      "subjectTags": [
+        "parcel",
+        "kraft paper",
+        "string",
+        "wooden table",
+        "still life"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T12:17:34.903Z",
+      "sourceEtag": "260621f968a6eab91bcc564afc10a2b0"
+    },
+    "/images/phone-evening-light.png": {
+      "path": "/images/phone-evening-light.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands holding a smartphone displaying a social media feed with a wine glass photo, silhouetted against a warm orange-lit room with a glowing lamp in the blurred background.",
+      "subjectTags": [
+        "smartphone",
+        "hands",
+        "evening light",
+        "social media",
+        "warm tones",
+        "silhouette"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T12:17:34.903Z",
+      "sourceEtag": "78a0ebbb17092a7ecddcf23ed041a56a"
+    },
+    "/images/street-lights-evening.png": {
+      "path": "/images/street-lights-evening.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Snowy city sidewalk at dusk with two pedestrians, tram poles, car headlights, and festive light decorations strung above the street.",
+      "subjectTags": [
+        "evening",
+        "snow",
+        "street lights",
+        "festive lights",
+        "pedestrians",
+        "winter"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T12:17:34.903Z",
+      "sourceEtag": "23795933004f021c23baedd1a5d65f0f"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-04T12:17:34.903Z"
+  }
+}

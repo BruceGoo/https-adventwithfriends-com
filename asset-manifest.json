@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/hands-photo-prints.png",
+    "/images/hero-candle-window.png",
+    "/images/parcel-paper-string.png",
+    "/images/phone-evening-light.png",
+    "/images/street-lights-evening.png",
+    "/images/vision-manifest.json",
+    "/images/entities/home-fvp-doors.svg",
+    "/images/entities/home-fvp-media.svg",
+    "/images/entities/home-fvp-password.svg",
+    "/images/entities/home-fvp-style.svg",
+    "/images/entities/home-fvp-ads.svg",
+    "/images/entities/price-cmp-doors.svg",
+    "/images/entities/price-cmp-video.svg",
+    "/images/entities/price-cmp-audio.svg",
+    "/images/entities/price-cmp-password.svg",
+    "/images/entities/price-cmp-style.svg",
+    "/images/entities/price-cmp-count.svg",
+    "/images/entities/price-cmp-ads.svg",
+    "/images/entities/price-cmp-price.svg"
+  ],
+  "missing": []
+}
