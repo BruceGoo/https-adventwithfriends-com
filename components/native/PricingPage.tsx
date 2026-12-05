@@ -36,19 +36,22 @@ function PlanCards({ section }: { section: PageSection }) {
   );
 }
 
-function customSection(section: PageSection) {
-  if (section.id === "plans") return <PlanCards section={section} />;
+function customSection(section: PageSection, content: PageContent) {
+  if (section.id === "plans")
+    return (
+      <div className="ss-container">
+        <h2>{section.title}</h2>
+        <PlanCards section={section} />
+      </div>
+    );
   if (section.id === "faq")
     return (
-      <>
-        <SectionFaqContent />
-      </>
+      <div className="ss-container">
+        <h2>{section.title}</h2>
+        <SectionFaq content={content} />
+      </div>
     );
   return undefined;
-}
-
-function SectionFaqContent() {
-  return null;
 }
 
 export default async function PricingPage({ route, config, pathname }: { route: Route; config: SiteConfig; pathname?: string }) {
@@ -76,13 +79,7 @@ export default async function PricingPage({ route, config, pathname }: { route: 
             </div>
           </div>
         </div>
-        <SectionList content={content} extra={customSection} />
-        <section className="section" aria-label="Pricing questions">
-          <div className="ss-container">
-            <h2>Pricing questions</h2>
-            <SectionFaq content={content} />
-          </div>
-        </section>
+        <SectionList content={content} extra={(s: PageSection) => customSection(s, content)} />
       </main>
       <SiteFooter config={config} />
     </>
