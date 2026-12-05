@@ -105,12 +105,15 @@ strong { color: var(--text); }
 ::placeholder { color: rgba(242, 182, 60, 0.55); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .skip-link {
-  position: absolute; left: -9999px; top: 0;
+  position: absolute; left: 0; top: 0;
+  /* Hidden above the viewport's top edge while unfocused: never past the
+     left or right edge, so no layout probe reads it as horizontal overflow. */
+  transform: translateY(-130%);
   background: var(--accent); color: var(--on-accent);
   padding: 12px 20px; border-radius: 0 0 10px 0; z-index: 60;
   font-weight: 600; text-decoration: none;
 }
-.skip-link:focus { left: 0; }
+.skip-link:focus { transform: none; }
 
 .ss-container {
   max-width: 1120px;
@@ -222,11 +225,11 @@ strong { color: var(--text); }
 }
 
 .field { display: block; }
-.field > label {
+.field > label, .door-editor-row > label {
   display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px;
 }
-.field input, .field select, .field textarea {
-  width: 100%; box-sizing: border-box;
+.field input, .field select, .field textarea, .door-editor-row input, .door-editor-row textarea {
+  width: 100%; box-sizing: border-box; min-width: 0;
   background: #4a1526; color: var(--text);
   border: 1.5px solid var(--accent-line); border-radius: 8px;
   min-height: 48px; padding: 10px 14px;
@@ -284,7 +287,7 @@ input[type="file"]::file-selector-button:hover { background: var(--accent-soft);
 }
 @media (min-width: 900px) {
   .hero-contact-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "copy panel";
     align-items: start;
   }
@@ -293,6 +296,9 @@ input[type="file"]::file-selector-button:hover { background: var(--accent-soft);
   display: grid; gap: 8px 18px;
   grid-template-columns: 48px 1fr; align-items: start;
 }
+/* A step whose title carries its own number renders no .step-num, so the body
+   div would fall into the 48px number column and be crushed to 48px wide. */
+.step > div:last-child { grid-column: 2; min-width: 0; }
 .step-num {
   font-family: var(--font-display); font-weight: 700; font-size: 1.5rem;
   color: var(--accent); background: var(--accent-soft);
@@ -381,9 +387,13 @@ table.ss-table {
   font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
   margin-bottom: var(--space-group);
 }
-.builder-setup { display: grid; gap: var(--space-related); margin-bottom: var(--space-group); }
-.builder-setup-row { display: grid; gap: var(--space-related); }
-@media (min-width: 720px) { .builder-setup-row { grid-template-columns: repeat(3, 1fr); } }
+.builder-setup {
+  display: grid; gap: var(--space-related); margin-bottom: var(--space-group);
+  grid-template-columns: minmax(0, 1fr);
+}
+.builder-setup > *, .builder-setup-row > * { min-width: 0; }
+.builder-setup-row { display: grid; gap: var(--space-related); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .builder-setup-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .capability-actions { margin-top: var(--space-group); }
 .btn-create { width: 100%; font-size: 1.1rem; }
 .tool-hint { margin-top: 10px; font-size: 0.9rem; }
@@ -459,6 +469,39 @@ table.ss-table {
   display: block;
 }
 .door-editor-row { margin-bottom: var(--space-related); }
+.door-editor-row textarea { min-height: 72px; resize: vertical; }
+.door-editor-row input[type="text"], .door-editor-row input[type="url"] { min-height: 48px; }
+/* Tonal secondary action: the tool's one solid accent button is Create. */
+.btn-tonal {
+  background: var(--accent-soft); border: 2px solid var(--accent-line);
+  color: var(--text); font-weight: 600;
+}
+/* The workspace: door grid and door editor side by side on desktop so the
+   whole loop — set up, fill, save, share — stays inside one screen. */
+.builder-workspace { display: grid; gap: var(--space-group); }
+.builder-workspace > * { min-width: 0; }
+@media (min-width: 1000px) {
+  .builder-workspace { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: start; }
+  .builder-workspace .door-editor { margin-top: 0; }
+}
+/* Builder doors are outlined and tonal, never solid accent fill; the pressed
+   door changes paint clearly (border, fill and ring all move together). */
+.tool-card [data-door] {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(53, 16, 28, 0.15);
+}
+.tool-card [data-door][data-state="filled"] { background: var(--accent-soft); }
+.tool-card [data-door]:hover { background: var(--accent-soft); }
+.tool-card .door-num { color: var(--text); }
+.tool-card .door.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.saved-doors-list { margin: 8px 0 0; padding-left: 1.2em; }
+.saved-doors-list li { margin-bottom: 4px; }
+/* A pricing table's term column must not collapse to a word per line. */
+.table-wrap th, .ss-table th { min-width: 150px; }
 .door-file-name { margin-top: 4px; font-size: 0.85rem; }
 
 .link-row {
@@ -504,8 +547,12 @@ table.ss-table {
 .hero { padding-block: 36px 24px; }
 .home-hero-grid {
   display: grid; gap: var(--space-group);
+  /* The track is the container's width, never an item's min-content: the
+     timezone select's longest option must not set the column width. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "title" "tool" "lede" "ctas";
 }
+.home-hero-grid > * { min-width: 0; }
 .home-hero-grid .hero-title { grid-area: title; }
 .home-hero-grid .hero-lede { grid-area: lede; }
 .home-hero-grid .hero-ctas { grid-area: ctas; }
@@ -534,3 +581,57 @@ figure.ss-figure { margin: 0 0 var(--space-group); }
 figure.ss-figure figcaption {
   font-size: 0.9rem; color: var(--text-muted); padding-top: 8px;
 }
+
+/* ---------- hero promise band (the frozen-copy promises, first screen) ---------- */
+.hero-promise {
+  margin-top: var(--space-group);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  font-weight: 600;
+  max-width: 62ch;
+}
+
+/* ---------- builder example control ---------- */
+.builder-example { margin-top: var(--space-related); }
+.example-btn {
+  background: none; border: none; padding: 6px 0; min-height: 24px;
+  font: inherit; font-weight: 700; color: var(--accent-line);
+  text-decoration: underline; cursor: pointer;
+}
+.example-btn:hover { color: var(--accent); }
+.example-credit { margin-top: 6px; font-size: 0.85rem; }
+.example-credit a { color: inherit; }
+
+/* ---------- recipient door page ---------- */
+.door-page { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+.door-head { margin-bottom: var(--space-group); }
+.door-head h1 { font-size: var(--type-heading); }
+.door-page .door-grid { list-style: none; margin: 0; padding: 0; }
+.door-face {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 4px;
+}
+.door-face:focus-visible { border-color: var(--accent); outline: none; }
+.door-face.is-open { border-color: var(--accent); }
+.door-face.is-locked { opacity: 0.72; }
+.door-page .door-num { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.door-date { font-size: 0.66rem; color: var(--text-muted); }
+.door-content {
+  position: fixed; inset: 0; margin: auto; z-index: 40;
+  width: min(680px, 92vw); max-height: 76vh; height: fit-content; overflow: auto;
+  padding: 22px; box-sizing: border-box;
+  background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.door-content img { max-width: 100%; border-radius: 8px; display: block; }
+.door-content-date { margin: 0 0 10px; font-weight: 700; color: var(--accent); font-size: 1rem; }
+.door-close {
+  margin-top: 14px; min-height: 44px; padding: 8px 18px;
+  background: none; border: 1.5px solid var(--accent-line); border-radius: 8px;
+  color: var(--text); font: inherit; cursor: pointer;
+}
+.door-close:hover { border-color: var(--accent); }
+
+/* ---------- contact teaser on content pages ---------- */
+.contact-teaser .contact-form-card { margin-top: var(--space-related); }

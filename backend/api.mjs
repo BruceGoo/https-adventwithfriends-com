@@ -49,7 +49,11 @@ function errorJson(message, status = 400, res) {
 }
 
 function siteOrigin(env, requestUrl) {
-  if (env.NEXT_PUBLIC_SITE_URL) return env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  // Share, edit, auth and payment-return links point at the host that served
+  // this request, so a link handed out on the preview opens on the preview and
+  // one handed out on the production domain opens there. NEXT_PUBLIC_SITE_URL
+  // can name a host this request was not served from, so it is never used here.
+  void env;
   return new URL(requestUrl).origin;
 }
 
@@ -393,7 +397,16 @@ function redirectUri(env, requestUrl) {
 async function handleAuthStart(request, env) {
   if (!env.GOOGLE_CLIENT_ID) {
     const acceptsHtml = (request.headers.get("Accept") || "").includes("text/html");
-    if (acceptsHtml) return Response.redirect(`${siteOrigin(env, request.url)}/contact/?signin=unavailable`, 302);
+    if (acceptsHtml) {
+      // Sign-in is not set up: answer the browser with a same-site redirect.
+      // A relative Location keeps the visitor on the host that served this
+      // request (a preview included) instead of jumping to a fixed origin,
+      // which may not answer at all.
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/contact/?signin=unavailable", "Cache-Control": "no-store" },
+      });
+    }
     return errorJson("google_auth_not_configured", 409);
   }
   const state = randomHex(16);

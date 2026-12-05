@@ -4,6 +4,7 @@ import { contentFromRoute, resolveHref } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { loadPageContent } from "@/lib/content-loader";
 import AdventBuilder from "@/components/native/advent/AdventBuilder";
+import ContactForm from "@/components/site/ContactForm";
 import { Rich, SectionList, SectionBody, SectionFaq } from "@/components/site/Prose";
 import { RecipientCalendarFigure } from "@/components/site/Figures";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -78,6 +79,11 @@ export default async function HomePage({ route, config, pathname }: { route: Rou
           <div className="ss-container home-hero-grid">
             <div className="hero-title">
               <h1>{content.h1}</h1>
+              <p className="hero-promise">
+                {strings.promiseComplete}
+                <br />
+                {strings.promiseValid}
+              </p>
             </div>
             <div className="hero-tool">
               <AdventBuilder strings={uiStringsFor("en")} />
@@ -101,6 +107,12 @@ export default async function HomePage({ route, config, pathname }: { route: Rou
           <div className="ss-container">
             <h2>Frequently asked questions</h2>
             <SectionFaq content={content} />
+          </div>
+        </section>
+        <section className="section contact-teaser" aria-label="Write to us">
+          <div className="ss-container">
+            <h2>Questions? Write to us</h2>
+            <ContactForm />
           </div>
         </section>
         {closing ? (

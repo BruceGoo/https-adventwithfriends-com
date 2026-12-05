@@ -1,6 +1,14 @@
 "use client";
 
+// The recipient's door page — tool spec door-page, operation "open-door".
+// The root carries data-capability/data-operation; every door is a [data-door]
+// tile with data-kind and data-state (locked doors keep their state and show
+// their date on tap); an opened door renders its [data-reveal] card with the
+// date and the content behind the door.
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+const strings = uiStringsFor("en");
 
 type Door = {
   n: number;
@@ -43,12 +51,21 @@ function youtubeId(url: string): string | null {
   return m ? m[1] : null;
 }
 
+// The door's date the way a reader says it: "5 Dec".
+function humanDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
 export default function DoorPage() {
   const [cal, setCal] = useState<Calendar | null>(null);
   const [state, setState] = useState<"loading" | "locked" | "ready" | "missing" | "error">("loading");
   const [error, setError] = useState("");
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState<Set<number>>(new Set());
+  const [peeked, setPeeked] = useState<Set<number>>(new Set());
   const [today, setToday] = useState<string>("");
 
   const id = useMemo(() => {
@@ -80,8 +97,10 @@ export default function DoorPage() {
       });
   }, [id]);
 
+  // The server already gates content by date in the calendar's time zone, so
+  // a door is openable exactly when its date has arrived in that zone.
   const isOpen = useCallback(
-    (door: Door) => localMidnight(door.n >= 1 && cal ? cal.unlock_date : cal?.unlock_date ?? "1970-01-01") <= localMidnight(today) && today >= doorDay(cal, door),
+    (door: Door) => Boolean(cal && today && doorDay(cal, door) <= today),
     [cal, today],
   );
 
@@ -159,7 +178,13 @@ export default function DoorPage() {
   const openCount = doors.filter((d) => isOpen(d)).length;
 
   return (
-    <div className="door-page">
+    <div
+      className="door-page"
+      data-capability="door-page"
+      data-operation="open-door"
+      data-tool-id="door-page"
+      data-state="ready"
+    >
       <header className="door-head">
         <h1>{cal?.name || "A private advent calendar"}</h1>
         <p>
@@ -171,22 +196,29 @@ export default function DoorPage() {
         {doors.map((door) => {
           const open = isOpen(door);
           const revealed = unlocked.has(door.n);
+          const doorIso = doorDay(cal, door);
+          const isToday = Boolean(today) && doorIso === today;
           const yt = door.youtube_url ? youtubeId(door.youtube_url) : null;
           return (
             <li key={door.n} className={open ? "door open" : "door locked-door"}>
               <button
                 type="button"
-                className="door-face"
-                disabled={!open}
-                aria-disabled={!open}
-                onClick={() => open && openDoor(door.n)}
-                aria-label={open ? `Open door ${door.n}` : `Door ${pad(door.n)} opens on ${doorDay(cal, door)}`}
+                className={`door-face ${open ? (revealed ? "is-open" : "is-closed") : "is-locked"} ${
+                  isToday ? "today" : ""
+                }`}
+                data-door
+                data-door-number={door.n}
+                data-kind={open && revealed ? door.kind || "empty" : "empty"}
+                data-state={revealed ? "open" : open ? "closed" : "locked"}
+                onClick={() => (open ? void openDoor(door.n) : setPeeked((prev) => new Set(prev).add(door.n)))}
+                aria-label={open ? `Open door ${door.n}` : `Door ${pad(door.n)} opens on ${humanDate(doorIso)}`}
               >
                 <span className="door-num">{pad(door.n)}</span>
-                {!open ? <span className="door-date">{doorDay(cal, door)}</span> : null}
+                {!open ? <span className="door-date">{humanDate(doorIso)}</span> : null}
               </button>
               {open && revealed ? (
-                <div className="door-content">
+                <div className="door-content" data-reveal data-reveal-door={door.n}>
+                  <p className="door-content-date">{humanDate(doorIso)}</p>
                   {door.text ? <p>{door.text}</p> : null}
                   {door.media_url && door.media_kind === "photo" ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -214,6 +246,36 @@ export default function DoorPage() {
                       <span className="yt-facade-label" aria-hidden="true">▶</span>
                     </a>
                   ) : null}
+                  <button
+                    type="button"
+                    className="door-close"
+                    onClick={() =>
+                      setUnlocked((prev) => {
+                        const cp = new Set(prev);
+                        cp.delete(door.n);
+                        return cp;
+                      })
+                    }
+                  >
+                    {strings.close}
+                  </button>
+                </div>
+              ) : !open && peeked.has(door.n) ? (
+                <div className="door-content door-content-locked" data-reveal data-reveal-door={door.n}>
+                  <p className="door-content-date">{strings.doorOpens} {humanDate(doorIso)}</p>
+                  <button
+                    type="button"
+                    className="door-close"
+                    onClick={() =>
+                      setPeeked((prev) => {
+                        const cp = new Set(prev);
+                        cp.delete(door.n);
+                        return cp;
+                      })
+                    }
+                  >
+                    {strings.close}
+                  </button>
                 </div>
               ) : null}
             </li>
@@ -226,7 +288,6 @@ export default function DoorPage() {
 
 function doorDay(cal: Calendar | null, door: Door): string {
   if (!cal) return "";
-  const start = localMidnight(cal.unlock_date);
   const [y, m, d] = cal.unlock_date.split("-").map(Number);
   const day = new Date(y, m - 1, d + door.n - 1);
   return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;

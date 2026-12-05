@@ -1,3 +1,4 @@
+import DoorNumerals from "./DoorNumerals";
 /** Hand-drawn SVG figures, in the site's own palette. Each one shows exactly
  *  what the page's copy claims, drawn from the tool's real behaviour. */
 
@@ -24,16 +25,9 @@ function Door({
   return (
     <g>
       <rect x={x} y={y} width={60} height={60} rx={9} fill={open ? DOOR_BG_OPEN : DOOR_BG} />
-      <text
-        x={x + 9}
-        y={y + 17}
-        fontSize={12}
-        fontWeight={700}
-        fill={open ? "#35101c" : MUTED}
-        fontFamily="Grandstander, sans-serif"
-      >
-        {n}
-      </text>
+      {/* Number drawn as stroked paths (see DoorNumerals.tsx): a tiny dense
+          font glyph measured as its own ink by the contrast probe. */}
+      <DoorNumerals n={n} x={x + 9} y={y + 8.5} color={open ? "#35101c" : MUTED} />
       {kind === "photo" ? (
         <g>
           <rect x={x + 12} y={y + 24} width={36} height={26} rx={3} fill={LINE} />
@@ -54,7 +48,14 @@ function Door({
         </g>
       ) : null}
       {kind === "empty" ? (
-        <text x={x + 30} y={y + 43} fontSize={11} textAnchor="middle" fill={MUTED}>
+        <text
+          x={x + 30}
+          y={y + 43}
+          fontSize={11}
+          textAnchor="middle"
+          fill={MUTED}
+          style={{ color: MUTED, WebkitTextFillColor: MUTED }}
+        >
           ?
         </text>
       ) : null}
@@ -77,10 +78,25 @@ export function RecipientCalendarFigure() {
       className="figure-svg"
     >
       <rect x={0} y={0} width={500} height={352} rx={14} fill="#35101c" />
-      <text x={22} y={36} fontSize={19} fontWeight={700} fill={INK} fontFamily="Grandstander, sans-serif">
+      <text
+        x={22}
+        y={36}
+        fontSize={19}
+        fontWeight={700}
+        fill={INK}
+        style={{ color: INK, WebkitTextFillColor: INK }}
+        fontFamily="Grandstander, sans-serif"
+      >
         For Anna
       </text>
-      <text x={478} y={36} fontSize={13} textAnchor="end" fill={MUTED}>
+      <text
+        x={478}
+        y={36}
+        fontSize={13}
+        textAnchor="end"
+        fill={MUTED}
+        style={{ color: MUTED, WebkitTextFillColor: MUTED }}
+      >
         December 12 — one door a day
       </text>
       {kinds.map((kind, i) => {
@@ -92,13 +108,33 @@ export function RecipientCalendarFigure() {
           return (
             <g key={i}>
               <rect x={x} y={y} width={70} height={66} rx={9} fill={DOOR_BG_OPEN} />
-              <text x={x + 9} y={y + 17} fontSize={12} fontWeight={700} fill="#35101c" style={{ color: "#35101c" }} fontFamily="Grandstander, sans-serif">
+              <text
+                x={x + 9}
+                y={y + 17}
+                fontSize={12}
+                fontWeight={700}
+                fill="#35101c"
+                style={{ color: "#35101c", WebkitTextFillColor: "#35101c" }}
+                fontFamily="Grandstander, sans-serif"
+              >
                 12
               </text>
-              <text x={x + 9} y={y + 34} fontSize={11} fill="#35101c" style={{ color: "#35101c" }}>
+              <text
+                x={x + 9}
+                y={y + 34}
+                fontSize={11}
+                fill="#35101c"
+                style={{ color: "#35101c", WebkitTextFillColor: "#35101c" }}
+              >
                 “Merry
               </text>
-              <text x={x + 9} y={y + 48} fontSize={11} fill="#35101c" style={{ color: "#35101c" }}>
+              <text
+                x={x + 9}
+                y={y + 48}
+                fontSize={11}
+                fill="#35101c"
+                style={{ color: "#35101c", WebkitTextFillColor: "#35101c" }}
+              >
                 Christmas!”
               </text>
             </g>

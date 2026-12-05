@@ -51,8 +51,12 @@ const primary = {
   open: "Open",
   error: "Something went wrong saving. Try again.",
   invalidYoutube: "Enter a valid YouTube link.",
+  dateInvalid: "Type the first door's date as Dec 1 or 2026-12-01.",
+  saveError: "This door did not save — the server said no. Nothing is lost; try again.",
+  draftNote: "Doors you fill now are saved with the calendar when you create it.",
   exampleLabel: "Try an example",
-  exampleCredit: "Example photo: the site's own candlelit-window photograph.",
+  exampleMessage: "Day two, and the house already smells of cinnamon. One small light each evening until you are here. Merry December, Anna.",
+  exampleCredit: "Example photo: “Advent calendar” (CC0 1.0) by ",
   doorSelector: "Door being edited",
   doorNumberLabel: "Door number",
   // Contact form
@@ -62,13 +66,20 @@ const primary = {
   contactMessagePlaceholder: "Include the calendar link and which door misbehaved.",
   send: "Send message",
   sending: "Sending…",
-  contactSent: "Thank you — your message is with us. We read every one.",
+  contactSent: "Thank you — your message is sent. It is stored and will be read, and we answer within a couple of days.",
   contactError: "The message did not go through. Please try again.",
   contactRequired: "Please add your email and a message.",
+  contactNeedMessage: "Please write a message.",
+  contactNeedEmail: "Please add a valid email address so we can reply.",
   // Door page
   doorLocked: "Locked",
   doorOpens: "Opens",
+  close: "Close",
   today: "Today",
+  // The two promises the frozen copy commits to, in one place so the home and
+  // pricing pages state them identically and the retention fact holds.
+  promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads.",
+  promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

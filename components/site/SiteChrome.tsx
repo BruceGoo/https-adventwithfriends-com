@@ -88,7 +88,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <p className="quiet site-footer-note">{config.footerNote}</p>
         <p className="quiet site-footer-note">
           Pages last updated{" "}
-          <time dateTime="2026-12-05">5 December 2026</time>.
+          <time dateTime="2026-12-05">5 December 2026</time>. Made with{" "}
+          <a href="https://shipsite.ai">ShipSite.ai</a>.
         </p>
       </div>
     </footer>

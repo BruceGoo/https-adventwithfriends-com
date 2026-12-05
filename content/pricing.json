@@ -2,7 +2,7 @@
   "title": "Online advent calendar pricing — Free Calendar or Classic at $9.99",
   "description": "Build your online advent calendar free with no sign-up, or take Classic at $9.99 once: your own video and audio doors, a password, premium styling and 3 calendars.",
   "h1": "Pricing: free, or Classic once at $9.99",
-  "heroText": "Every calendar starts free and complete — 24 doors, photos, messages, video doors, one share link, no ads, no account. Classic is the single paid unlock, charged once per calendar, for people who want their own videos and voice messages behind the doors, a password on the link, or more than one calendar.",
+  "heroText": "Every calendar starts free and complete — 24 doors, photos, messages, video doors, one share link, no ads, no account. Classic is the single paid unlock, charged once and covering up to 3 calendars, for people who want their own videos and voice messages behind the doors, a password on the link, or more than one calendar.",
   "ctas": [
     {
       "label": "Build my advent calendar",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Two plans, one price, no subscription. Classic is charged once per calendar and never renews. Payment runs through Stripe Checkout, and the [refund policy](/refund/) states the refund terms in full.",
+      "body": "Two plans, one price, no subscription. Classic is charged once — one payment covers up to 3 calendars — and never renews. Payment runs through Stripe Checkout, and the [refund policy](/refund/) states the refund terms in full.",
       "items": [
         {
           "title": "Free — $0",
@@ -140,7 +140,7 @@
             "cells": [
               "Price",
               "$0",
-              "$9.99, one-time per calendar"
+              "$9.99, one-time — covers up to 3 calendars"
             ],
             "status": "working",
             "recordKey": "price-cmp-price",
@@ -173,7 +173,7 @@
   "faq": [
     {
       "question": "When does Classic expire?",
-      "answer": "Never. Classic is a one-time payment of $9.99 per calendar, not a subscription, and the calendars it covers do not expire. There is no renewal to cancel."
+      "answer": "Never. Classic is a one-time payment of $9.99 that covers up to 3 calendars, not a subscription, and those calendars never expire. There is no renewal to cancel."
     },
     {
       "question": "How do refunds work?",

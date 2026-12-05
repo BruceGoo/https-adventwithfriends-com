@@ -1,4 +1,30 @@
 {
+  "/images/example-door-photo.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      {
+        "src": "/images/derived/example-door-photo.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example-door-photo.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example-door-photo.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/example-door-photo.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/hands-photo-prints.png": {
     "width": 868,
     "height": 1300,

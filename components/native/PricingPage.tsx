@@ -4,6 +4,8 @@ import { contentFromRoute, resolveHref } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { loadPageContent } from "@/lib/content-loader";
 import { Rich, SectionList, SectionFaq } from "@/components/site/Prose";
+import ContactForm from "@/components/site/ContactForm";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 
 function PlanCards({ section }: { section: PageSection }) {
@@ -56,6 +58,7 @@ function customSection(section: PageSection, content: PageContent) {
 
 export default async function PricingPage({ route, config, pathname }: { route: Route; config: SiteConfig; pathname?: string }) {
   const content: PageContent = (await loadPageContent(route.contentKey)) ?? contentFromRoute(route);
+  const strings = uiStringsFor("en");
   return (
     <>
       <SiteHeader config={config} pathname={pathname} />
@@ -65,6 +68,11 @@ export default async function PricingPage({ route, config, pathname }: { route: 
             <h1>{content.h1}</h1>
             <p className="hero-lede">
               <Rich text={content.heroText} />
+            </p>
+            <p className="hero-promise">
+              {strings.promiseComplete}
+              <br />
+              {strings.promiseValid}
             </p>
             <div className="hero-ctas">
               {content.ctas.map((cta) => (
@@ -80,6 +88,12 @@ export default async function PricingPage({ route, config, pathname }: { route: 
           </div>
         </div>
         <SectionList content={content} extra={(s: PageSection) => customSection(s, content)} />
+        <section className="section contact-teaser" aria-label="Write to us">
+          <div className="ss-container">
+            <h2>Questions about plans? Write to us</h2>
+            <ContactForm />
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
