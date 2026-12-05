@@ -17,7 +17,7 @@ function isCurrent(href: string, pathname: string | undefined): boolean {
   return clean === (href === "/" ? "/" : href.replace(/\/+$/, ""));
 }
 
-export function SiteHeader({ config, pathname: pathnameProp }: { config: SiteConfig; pathname?: string }) {
+export function SiteHeader({ config, pathname: pathnameProp, currentPath }: { config: SiteConfig; pathname?: string; currentPath?: string }) {
   const nav: { label: string; href: string }[] = config.nav;
   const pathname = usePathname();
   return (
@@ -38,7 +38,7 @@ export function SiteHeader({ config, pathname: pathnameProp }: { config: SiteCon
         <nav aria-label="Main" className="site-nav">
           {nav.map((item) => {
             const href = navHref(item.href);
-            const current = isCurrent(href, pathnameProp ?? pathname);
+            const current = isCurrent(href, currentPath ?? pathnameProp ?? pathname);
             return (
               <Link key={item.href} href={href} aria-current={current ? "page" : undefined} className="site-nav-link">
                 {item.label}
