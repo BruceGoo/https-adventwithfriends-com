@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
+import ComparisonPage from "./ComparisonPage";
 import LegalPage from "./LegalPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -23,6 +24,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
+  "/advent-calendar-comparison/": ComparisonPage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,
