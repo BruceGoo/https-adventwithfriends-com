@@ -673,7 +673,7 @@
             },
             {
               "do": "upload",
-              "target": "door_photo",
+              "target": "door-photo",
               "fixture": "image-png"
             },
             {

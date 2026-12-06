@@ -625,10 +625,10 @@ export default function AdventBuilder({
           />
         </div>
         <div className="door-editor-row">
-          <label htmlFor="door_photo">{strings.photoLabel}</label>
+          <label htmlFor="door-photo">{strings.photoLabel}</label>
           <input
-            id="door_photo"
-            name="door_photo"
+            id="door-photo"
+            name="door-photo"
             type="file"
             accept="image/*"
             onChange={(e) => {
@@ -636,7 +636,7 @@ export default function AdventBuilder({
               setDoorFile(f);
               setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
             }}
-            data-tool-input="door_photo"
+            data-tool-input="door-photo"
             data-door-photo
           />
           {doorDraft.fileName ? <p className="door-file-name">{doorDraft.fileName}</p> : null}
