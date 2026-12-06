@@ -41,7 +41,7 @@ export default function DoorCalendarDemo() {
       <DoorGrid cal={DEMO_CAL} doors={[...OPEN_DOORS, ...LOCKED_DOORS]} todayIso={DEMO_TODAY} />
       <p className="quiet door-demo-note">
         This is what your recipient's link opens as: today's door (5) gives up its secret, the locked doors
-        show only their dates until their day comes. Example photo: {strings.exampleCredit}
+        show only their dates until their day comes. {strings.exampleCredit}
         <a href="https://www.rawpixel.com/image/6072426/free-public-domain-cc0-photo" target="_blank" rel="noopener noreferrer">
           rawpixel.com
         </a>.

@@ -74,11 +74,10 @@ export default async function HomePage({ route, config, pathname }: { route: Rou
           <div className="ss-container home-hero-grid">
             <div className="hero-title">
               <h1>{content.h1}</h1>
-              <p className="hero-promise">
-                {strings.promiseComplete}
-                <br />
-                {strings.promiseValid}
-              </p>
+              {/* promiseComplete is stated once on this page, in the
+                  free-vs-paid section where the visitor decides; the hero
+                  keeps only the retention fact. */}
+              <p className="hero-promise">{strings.promiseValid}</p>
             </div>
             <div className="hero-tool">
               <AdventBuilder strings={uiStringsFor("en")} />

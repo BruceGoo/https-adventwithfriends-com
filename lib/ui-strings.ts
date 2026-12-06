@@ -26,7 +26,7 @@ const primary = {
   create: "Create my calendar",
   creating: "Creating…",
   fillHeading: "Fill the 24 doors",
-  fillLead: "Photos, messages or public YouTube videos behind each door.",
+  fillLead: "Pick any door to open its editor.",
   door: "Door",
   filledCount: "doors filled",
   outputEmpty: "No doors filled yet — pick a door below and put something behind it.",
@@ -79,8 +79,10 @@ const primary = {
   doorOpens: "Opens",
   close: "Close",
   today: "Today",
-  // The two promises the frozen copy commits to, in one place so the home and
-  // pricing pages state them identically and the retention fact holds.
+  // The two promises the frozen copy commits to, in one place so they are
+  // worded identically everywhere they appear: promiseValid in the home hero
+  // and on pricing, promiseComplete on pricing and in home's free-vs-paid
+  // section — never twice on the same page.
   promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads.",
   promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
 } satisfies Record<string, string>;
