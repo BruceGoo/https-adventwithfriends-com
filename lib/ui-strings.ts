@@ -39,7 +39,7 @@ const primary = {
   youtube: "YouTube",
   messageLabel: "Message for this door",
   messagePlaceholder: "Something kind for December",
-  photoLabel: "Photo for this door",
+  photoLabel: "Door photo",
   videoLabel: "Public YouTube link",
   videoPlaceholder: "https://www.youtube.com/watch?v=…",
   saveDoor: "Save this door",

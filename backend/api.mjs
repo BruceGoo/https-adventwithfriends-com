@@ -583,8 +583,21 @@ async function handlePayStatus(env) {
   return json({ keysBound: !!stripe, mode: stripe ? stripe.mode : "test" });
 }
 
+// GET /api/pay/plan — the caller's plan state plus every tier's enforced
+// numbers, so the page, the tools and QA's metered checks read one source.
+// Free use needs no account (owner decision 2026-12-02: Cloudflare storage at
+// zero marginal cost): an anonymous caller sits on the free tier and nothing
+// is metered against an identity, so `used` stays empty.
 async function handlePayPlan() {
-  return json({ plans: PRICING_PLANS, offers: [] });
+  const [free] = PRICING_PLANS;
+  return json({
+    paid: false,
+    plan: "free",
+    limits: { ...free.limits },
+    used: {},
+    plans: Object.fromEntries(PRICING_PLANS.map((p) => [p.id, { limits: { ...p.limits } }])),
+    offers: [],
+  });
 }
 
 // Site analytics events (the page's own counters). Purchase and checkout

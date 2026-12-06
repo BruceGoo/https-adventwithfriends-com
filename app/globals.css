@@ -471,14 +471,14 @@ table.ss-table {
 }
 .door-editor {
   margin-top: var(--space-group); background: var(--surface-alt);
-  border-radius: var(--radius); padding: 20px;
+  border-radius: var(--radius); padding: 16px;
 }
 .door-editor-title {
   font-family: var(--font-display); font-weight: 700; margin-bottom: 12px;
   display: block;
 }
 .door-editor-row { margin-bottom: var(--space-related); }
-.door-editor-row textarea { min-height: 72px; resize: vertical; }
+.door-editor-row textarea { min-height: 56px; resize: vertical; }
 .door-editor-row input[type="text"], .door-editor-row input[type="url"] { min-height: 48px; }
 /* Tonal secondary action: the tool's one solid accent button is Create. */
 .btn-tonal {
@@ -490,8 +490,27 @@ table.ss-table {
 .builder-workspace { display: grid; gap: var(--space-group); }
 .builder-workspace > * { min-width: 0; }
 @media (min-width: 1000px) {
-  .builder-workspace { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: start; }
+  .builder-workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 16px; }
   .builder-workspace .door-editor { margin-top: 0; }
+  /* Three rows of eight: the 24-door fill loop stays inside one 900px screen. */
+  .tool-card .door-grid { grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .tool-card .door-grid [data-door] { aspect-ratio: 1 / 1; border-radius: 8px; }
+  .tool-card .builder-setup { margin-bottom: 14px; }
+  .tool-card .capability-actions { margin-top: 12px; }
+  .tool-card .builder-example { margin-top: 10px; }
+  .tool-card .builder-fill-hint { margin-bottom: 8px; }
+  /* The editor: message full width, photo and video side by side, so the
+     whole loop — set up, fill, save, share — fits inside one 900px screen. */
+  .tool-card .door-editor { margin-top: 0; padding: 12px; }
+  .tool-card .door-editor-title { margin-bottom: 8px; }
+  .tool-card .door-editor-row { margin-bottom: 8px; }
+  .tool-card .door-editor .capability-actions { margin-top: 8px; }
+  .tool-card .door-editor-row textarea { min-height: 44px; }
+  .tool-card .door-editor-row input[type="text"], .tool-card .door-editor-row input[type="url"] { min-height: 44px; }
+  .tool-card [data-tool-output] { margin-top: 14px; padding: 12px 16px; }
+  .tool-card .builder-output { gap: 8px 16px; }
+  .tool-card .builder-title { margin-bottom: 10px; }
+  .tool-card .builder-output-list { columns: 2; column-gap: 24px; }
 }
 /* Builder doors are outlined and tonal, never solid accent fill; the pressed
    door changes paint clearly (border, fill and ring all move together). */
@@ -559,10 +578,19 @@ table.ss-table {
 
 /* result plaque */
 [data-tool-output] {
-  margin-top: var(--space-group);
+  margin-top: 20px;
   background: var(--accent-soft); border: 2px solid var(--accent);
-  border-radius: var(--radius); padding: 20px;
+  border-radius: var(--radius); padding: 16px 20px;
   animation: door-glow 500ms ease;
+}
+.builder-output .builder-title { margin-bottom: 10px; }
+@media (min-width: 1000px) {
+  /* The two share links sit side by side with their labels inline so the
+     saved state never pushes the fill loop below the fold. */
+  .builder-output { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; align-items: center; }
+  .builder-output > .builder-title, .builder-output > ul, .builder-output > p { grid-column: 1 / -1; }
+  .builder-output .link-row { margin-bottom: 0; }
+  .builder-output .link-row label { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
 }
 [data-tool-output] h3 { color: var(--accent); }
 @keyframes door-glow {

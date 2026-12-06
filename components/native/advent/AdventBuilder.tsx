@@ -636,7 +636,7 @@ export default function AdventBuilder({
               setDoorFile(f);
               setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
             }}
-            data-tool-input="door-photo"
+            data-tool-input="door_photo"
             data-door-photo
           />
           {doorDraft.fileName ? <p className="door-file-name">{doorDraft.fileName}</p> : null}

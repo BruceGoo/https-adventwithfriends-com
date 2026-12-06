@@ -1,6 +1,6 @@
 {
   "title": "Contact Online Advent Calendar",
-  "description": "Write to the person who runs Online Advent Calendar: a calendar that will not open, a billing question about Classic, or a request to delete your photos and messages.",
+  "description": "Write to the person who runs Online Advent Calendar: a calendar that will not open, a question about the Classic plan that is coming soon, or a request to delete your photos and messages.",
   "h1": "Contact Online Advent Calendar",
   "heroText": "Online Advent Calendar is an independent site run by its owner. The message form below goes straight to that person. Most messages get an answer within a couple of days.",
   "ctas": [
@@ -22,7 +22,7 @@
         },
         {
           "title": "Billing and the paid plan",
-          "body": "Questions about Classic, the one-time $9.99 plan, go here too. Include the email address you paid with. What the plan includes is on [the pricing page](/pricing/)."
+          "body": "Questions about Classic, the one-time $9.99 plan that is coming soon, go here too. What the plan will include is on [the pricing page](/pricing/)."
         },
         {
           "title": "A privacy request",
