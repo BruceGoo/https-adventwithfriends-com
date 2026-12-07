@@ -1,15 +1,19 @@
 "use client";
 
 // The site's own event reporting, posted to this site's Worker route
-// /api/_site/events (which stores the rows in D1). Three kinds:
+// /api/_site/events (which stores the rows in D1). Four kinds:
 // - page_view, marking the first view of a tab — or an arrival from another
 //   host — as an entrance;
+// - use, marking the visitor's first real action inside a tool (a door
+//   opened, an example loaded, a calendar created or a door saved) — fired
+//   once per page, never on page view;
 // - task_error, reporting a core action failing, with the reason;
 // - tool_job, reporting one job's outcome (success/error) with its duration,
 //   flushed at the visitor's next action after the result, or when the tab
 //   closes (sendBeacon).
 
 let sentPageView = false;
+let sentUse = false;
 let flushInstalled = false;
 let active: { job: string; start: number } | null = null;
 let pending: { job: string; outcome: "success" | "error"; reason?: string; ms: number } | null = null;
@@ -46,6 +50,13 @@ export function reportPageView(): void {
     } catch {}
   }
   reportEvent("page_view", { entrance });
+}
+
+// Fired at the tool's own use points, once per page.
+export function reportUse(tool: string, action: string): void {
+  if (sentUse) return;
+  sentUse = true;
+  reportEvent("use", { tool, action });
 }
 
 export function beginJob(job: string): void {

@@ -10,7 +10,7 @@
 // answer and reports a failed save instead of dropping a door silently.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { beginJob, endJob, installJobFlush, reportPageView, reportTaskError } from "@/lib/analytics";
+import { beginJob, endJob, installJobFlush, reportPageView, reportTaskError, reportUse } from "@/lib/analytics";
 
 type DoorKind = "message" | "photo" | "youtube";
 
@@ -227,6 +227,7 @@ export default function AdventBuilder({
         edit_url: string;
         edit_token: string;
       };
+      reportUse("advent-builder", "create");
       // Photos staged before the calendar existed upload now; then every
       // filled door persists. A failed save is reported, never swallowed.
       let saveFailed = false;
@@ -345,6 +346,8 @@ export default function AdventBuilder({
         }
       }
       setDoors(next);
+      // The door is genuinely saved (or staged pre-create): report use once.
+      reportUse("advent-builder", "save-door");
       setStagedFiles((prev) => {
         if (staged) return { ...prev, [String(index)]: staged };
         if (!(String(index) in prev)) return prev;
@@ -384,6 +387,7 @@ export default function AdventBuilder({
   // "Try an example" fills the builder with the real sample: the CC0 photo on
   // door 1, the sample message on door 2, the editor showing door 2's message.
   const loadExample = useCallback(async () => {
+    reportUse("advent-builder", "example");
     setError(null);
     try {
       const res = await fetch(EXAMPLE_PHOTO_URL);
@@ -414,6 +418,9 @@ export default function AdventBuilder({
   }, []);
 
   const selectDoor = (n: number) => {
+    // Opening a door tile is the tool's first real use: report it once (the
+    // "use" funnel step), not on page view.
+    reportUse("advent-builder", "open-door");
     // The tile is a real toggle: pressing the pressed door unpresses it, and
     // the pressed state is what aria-pressed shows (the editor keeps the last
     // selected door either way).
