@@ -1,0 +1,683 @@
+"use client";
+
+// Advent calendar builder (tool spec advent-builder, execution "server").
+// One screen, one tool surface: the setup fields, all 24 doors and the door
+// editor (photo file input included) are visible from the first paint, so a
+// visitor can fill doors before creating and the marked inputs the platform's
+// steps drive are reachable right away. Doors filled before the calendar
+// exists are staged locally; creating the calendar then uploads the staged
+// photos and persists every filled door. Every save checks the server's
+// answer and reports a failed save instead of dropping a door silently.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import { beginJob, endJob, installJobFlush, reportPageView, reportTaskError, reportUse } from "@/lib/analytics";
+
+type DoorKind = "message" | "photo" | "youtube";
+
+type Door = { kind: DoorKind; message?: string; mediaKey?: string; mediaUrl?: string; youtube?: string };
+
+type Calendar = {
+  id: string;
+  name: string;
+  timezone: string;
+  startDate: string;
+  doors: Record<string, Door>;
+  shareUrl?: string;
+  editUrl?: string;
+  editToken?: string;
+};
+
+const TIMEZONES = [
+  { value: "Europe/London", label: "UK & Ireland (GMT)" },
+  { value: "Europe/Berlin", label: "Central Europe (CET)" },
+  { value: "America/New_York", label: "US East (New York)" },
+  { value: "America/Los_Angeles", label: "US West (Los Angeles)" },
+  { value: "Asia/Shanghai", label: "China (Beijing)" },
+  { value: "Australia/Sydney", label: "Australia (Sydney)" },
+];
+
+// The example that ships with the tool: a real CC0 photograph served from this
+// site plus a real sample message, so "Try an example" fills door 1 with the
+// photo and door 2 with the message and the visitor sees a real result.
+const EXAMPLE_PHOTO_URL = "/images/example-door-photo.jpg";
+
+function defaultStartDate(): string {
+  const now = new Date();
+  const candidate = new Date(Date.UTC(now.getFullYear(), 11, 1));
+  if (now.getTime() > candidate.getTime() + 86400000) return `${now.getFullYear() + 1}-12-01`;
+  return `${now.getFullYear()}-12-01`;
+}
+
+function todayDoorIndex(startDate: string, timezone: string): number {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const start = new Date(`${startDate}T00:00:00Z`);
+    const today = new Date(`${parts}T00:00:00Z`);
+    const day = Math.round((today.getTime() - start.getTime()) / 86400000) + 1;
+    return day >= 1 && day <= 24 ? day : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function doorDate(startDate: string, index: number): string {
+  const start = new Date(`${startDate}T00:00:00Z`);
+  if (Number.isNaN(start.getTime())) return "";
+  const d = new Date(start.getTime() + (index - 1) * 86400000);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
+function youtubeId(url: string): string | null {
+  const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+// The date field takes what a visitor types ("Dec 1", "1 Dec", "December 1,
+// 2026", "2026-12-01") and hands the server the ISO date it means.
+function normalizeStartDate(raw: string): string | null {
+  const s = raw.trim().replace(/\s+/g, " ").replace(/(\d)(st|nd|rd|th)\b/gi, "$1");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    return Number.isNaN(Date.parse(`${s}T00:00:00Z`)) ? null : s;
+  }
+  const year = new Date().getFullYear();
+  for (const y of [year, year + 1]) {
+    for (const form of [`${s} ${y}`, `${y} ${s}`]) {
+      const t = Date.parse(`${form} 12:00:00 UTC`);
+      if (!Number.isNaN(t)) return new Date(t).toISOString().slice(0, 10);
+    }
+  }
+  return null;
+}
+
+// The server's door shape (backend/api.mjs doorFromInput).
+function doorsBody(doors: Record<string, Door>) {
+  const body: Record<string, { kind: DoorKind; message?: string; media_key?: string; video_url?: string }> = {};
+  for (const [n, door] of Object.entries(doors)) {
+    if (door.kind === "photo" && door.mediaKey) body[n] = { kind: "photo", media_key: door.mediaKey };
+    else if (door.kind === "youtube" && door.youtube) body[n] = { kind: "youtube", video_url: door.youtube };
+    else if (door.kind === "message" && door.message) body[n] = { kind: "message", message: door.message };
+  }
+  return body;
+}
+
+export default function AdventBuilder({
+  strings,
+  initial,
+}: {
+  strings: UiStrings;
+  initial?: Partial<Calendar>;
+}) {
+  const [name, setName] = useState(initial?.name ?? "For Anna");
+  const [timezone, setTimezone] = useState(initial?.timezone ?? "Europe/Berlin");
+  const [startDate, setStartDate] = useState(initial?.startDate ?? defaultStartDate());
+  const [cal, setCal] = useState<Calendar | null>(initial?.id ? (initial as Calendar) : null);
+  const [doors, setDoors] = useState<Record<string, Door>>(() => ({ ...(initial?.doors ?? {}) }));
+  const [stagedFiles, setStagedFiles] = useState<Record<string, File>>({});
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [activeDoor, setActiveDoor] = useState(1);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [doorDraft, setDoorDraft] = useState({ message: "", youtube: "", fileName: "" });
+  const [doorFile, setDoorFile] = useState<File | null>(null);
+  // Which door is pressed (aria-pressed). Clicking the pressed door unpresses
+  // it — a real toggle — while the editor stays on the last selected door.
+  const [pressedDoor, setPressedDoor] = useState<number | null>(null);
+
+  useEffect(() => {
+    reportPageView();
+    installJobFlush();
+  }, []);
+
+  const ready = name.trim().length > 0;
+  const filled = useMemo(() => Object.keys(doors).length, [doors]);
+  // What the tool's output reports for each filled door: the message's own
+  // words, the photo's file name, or the YouTube video id.
+  const savedEntries = useMemo(
+    () =>
+      Object.keys(doors)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map((n) => {
+          const d = doors[String(n)];
+          const text =
+            d.kind === "photo"
+              ? `${strings.photoEntry}${stagedFiles[String(n)] ? `: ${stagedFiles[String(n)].name}` : ""}`
+              : d.kind === "youtube"
+                ? `${strings.youtubeEntry}: ${d.youtube ?? ""}`
+                : (d.message ?? "");
+          return { n, text };
+        }),
+    [doors, stagedFiles, strings.photoEntry, strings.youtubeEntry],
+  );
+  const today = cal ? todayDoorIndex(cal.startDate, cal.timezone) : 0;
+  const state = error ? "error" : cal ? "success" : "ready";
+
+  const uploadPhoto = useCallback(async (calendarId: string, editToken: string, index: number, file: File) => {
+    const form = new FormData();
+    form.set("calendar_id", calendarId);
+    form.set("edit_token", editToken);
+    form.set("door", String(index));
+    form.set("kind", "photo");
+    form.set("file", file);
+    const res = await fetch("/api/media", { method: "POST", body: form });
+    if (!res.ok) throw new Error(String(res.status));
+    return (await res.json()) as { media_key: string; url: string };
+  }, []);
+
+  // Persist the doors map. Resolves false on any failure (network or server
+  // refusal) so callers can report the failed save instead of dropping a door.
+  const persistDoors = useCallback(async (calendarId: string, editToken: string, next: Record<string, Door>) => {
+    try {
+      // A door counts as saved only when the PUT's own answer lists it with
+      // real content: a 200 that stored nothing (or a wiped calendar) fails
+      // here, so a tile never shows "filled" on a silent loss. An empty map
+      // is still sent, so clearing the last door reaches the server too.
+      const res = await fetch(`/api/calendars/${calendarId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ edit_token: editToken, doors: doorsBody(next) }),
+      });
+      if (!res.ok) return false;
+      const body = (await res.json().catch(() => null)) as { doors?: Array<{ n?: number; kind?: string | null }> } | null;
+      const rows = (body && Array.isArray(body.doors) ? body.doors : []) as Array<{ n?: number; kind?: string | null }>;
+      const wanted = Object.keys(next);
+      if (!wanted.length) return true;
+      return wanted.every((k) => {
+        const row = rows.find((r) => String(r?.n) === String(Number(k)));
+        return Boolean(row) && typeof row?.kind === "string" && row.kind !== "empty" && row.kind !== "";
+      });
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const create = useCallback(async () => {
+    setError(null);
+    if (busy) return;
+    beginJob("create-calendar");
+    if (!ready) {
+      setError(strings.notReady);
+      return;
+    }
+    if (doorDraft.youtube.trim() && !youtubeId(doorDraft.youtube.trim())) {
+      setError(strings.invalidYoutube);
+      return;
+    }
+    const normalizedStart = normalizeStartDate(startDate);
+    if (!normalizedStart) {
+      setError(strings.dateInvalid);
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch("/api/calendars", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name.trim(), timezone, start_date: normalizedStart }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json()) as {
+        id: string;
+        share_url: string;
+        edit_url: string;
+        edit_token: string;
+      };
+      reportUse("advent-builder", "create");
+      // Photos staged before the calendar existed upload now; then every
+      // filled door persists. A failed save is reported, never swallowed.
+      let saveFailed = false;
+      const withKeys: Record<string, Door> = {};
+      for (const [n, door] of Object.entries(doors)) {
+        if (door.kind === "photo" && !door.mediaKey && stagedFiles[n]) {
+          try {
+            const media = await uploadPhoto(data.id, data.edit_token, Number(n), stagedFiles[n]);
+            withKeys[n] = { ...door, mediaKey: media.media_key, mediaUrl: media.url };
+          } catch {
+            saveFailed = true;
+            withKeys[n] = door;
+          }
+        } else {
+          withKeys[n] = door;
+        }
+      }
+      const persisted = await persistDoors(data.id, data.edit_token, withKeys);
+      if (!persisted) saveFailed = true;
+      // Tiles only read "filled" once the server confirmed every door: on a
+      // failed save the drafts and the staged photo stay local for a retry,
+      // and nothing pretends the server holds a door it refused.
+      if (persisted) {
+        setDoors(withKeys);
+        setStagedFiles({});
+      }
+      setCal({
+        id: data.id,
+        name: name.trim(),
+        timezone,
+        startDate: normalizedStart,
+        doors: withKeys,
+        shareUrl: data.share_url,
+        editUrl: data.edit_url,
+        editToken: data.edit_token,
+      });
+      try {
+        localStorage.setItem(
+          `advent-edit-${data.id}`,
+          JSON.stringify({ editUrl: data.edit_url, editToken: data.edit_token }),
+        );
+      } catch {}
+      if (saveFailed) {
+        setError(strings.saveError);
+        reportTaskError("calendar-create-save-failed");
+        endJob("create-calendar", "error", "calendar-create-save-failed");
+      } else {
+        endJob("create-calendar", "success");
+      }
+    } catch {
+      setError(strings.error);
+      reportTaskError("calendar-create-failed");
+      endJob("create-calendar", "error", "calendar-create-failed");
+    } finally {
+      setBusy(false);
+    }
+  }, [
+    busy,
+    ready,
+    doorDraft.youtube,
+    strings.notReady,
+    strings.invalidYoutube,
+    strings.dateInvalid,
+    strings.saveError,
+    strings.error,
+    name,
+    timezone,
+    startDate,
+    doors,
+    stagedFiles,
+    uploadPhoto,
+    persistDoors,
+  ]);
+
+  const saveDoor = useCallback(
+    async (index: number) => {
+      setError(null);
+      let door: Door;
+      let staged: File | null = null;
+      if (doorFile) {
+        if (cal) {
+          // The calendar exists: the photo uploads now and the door only
+          // counts as saved once the server holds both photo and door.
+          try {
+            const media = await uploadPhoto(cal.id, cal.editToken ?? "", index, doorFile);
+            door = { kind: "photo", mediaKey: media.media_key, mediaUrl: media.url };
+          } catch {
+            setError(strings.error);
+            return;
+          }
+        } else {
+          // No calendar yet: stage the photo, it uploads at the create step.
+          staged = doorFile;
+          door = { kind: "photo", mediaUrl: URL.createObjectURL(doorFile) };
+        }
+      } else if (doorDraft.youtube.trim()) {
+        const id = youtubeId(doorDraft.youtube.trim());
+        if (!id) {
+          setError(strings.invalidYoutube);
+          return;
+        }
+        door = { kind: "youtube", youtube: id };
+      } else if (doorDraft.message.trim()) {
+        door = { kind: "message", message: doorDraft.message.trim() };
+      } else {
+        return;
+      }
+      const next = { ...doors, [String(index)]: door };
+      if (cal) {
+        const ok = await persistDoors(cal.id, cal.editToken ?? "", next);
+        if (!ok) {
+          // Not shown as saved unless the server has it: no silent loss. The
+          // editor keeps the draft so the visitor can simply try again.
+          setError(strings.saveError);
+          return;
+        }
+      }
+      setDoors(next);
+      // The door is genuinely saved (or staged pre-create): report use once.
+      reportUse("advent-builder", "save-door");
+      setStagedFiles((prev) => {
+        if (staged) return { ...prev, [String(index)]: staged };
+        if (!(String(index) in prev)) return prev;
+        const cp = { ...prev };
+        delete cp[String(index)];
+        return cp;
+      });
+      setDoorDraft({ message: "", youtube: "", fileName: "" });
+      setDoorFile(null);
+    },
+    [cal, doors, doorDraft, doorFile, strings.error, strings.invalidYoutube, strings.saveError, uploadPhoto, persistDoors],
+  );
+
+  const clearDoor = useCallback(async () => {
+    setError(null);
+    setDoorDraft({ message: "", youtube: "", fileName: "" });
+    setDoorFile(null);
+    if (!(String(activeDoor) in doors)) return;
+    const next = { ...doors };
+    delete next[String(activeDoor)];
+    if (cal) {
+      const ok = await persistDoors(cal.id, cal.editToken ?? "", next);
+      if (!ok) {
+        setError(strings.saveError);
+        return;
+      }
+    }
+    setStagedFiles((prev) => {
+      if (!(String(activeDoor) in prev)) return prev;
+      const cp = { ...prev };
+      delete cp[String(activeDoor)];
+      return cp;
+    });
+    setDoors(next);
+  }, [activeDoor, doors, cal, strings.saveError, persistDoors]);
+
+  // "Try an example" fills the builder with the real sample: the CC0 photo on
+  // door 1, the sample message on door 2, the editor showing door 2's message.
+  const loadExample = useCallback(async () => {
+    reportUse("advent-builder", "example");
+    setError(null);
+    try {
+      const res = await fetch(EXAMPLE_PHOTO_URL);
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      const file = new File([blob], "example-door-photo.jpg", { type: "image/jpeg" });
+      const next: Record<string, Door> = {
+        ...doors,
+        "1": { kind: "photo", mediaUrl: URL.createObjectURL(blob) },
+        "2": { kind: "message", message: strings.exampleMessage },
+      };
+      setDoors(next);
+      setStagedFiles((prev) => ({ ...prev, "1": file }));
+      setActiveDoor(2);
+      setDoorFile(null);
+      setDoorDraft({ message: strings.exampleMessage, youtube: "", fileName: "" });
+    } catch {
+      setError(strings.error);
+    }
+  }, [doors, strings.error, strings.exampleMessage]);
+
+  const copy = useCallback(async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {}
+  }, []);
+
+  const selectDoor = (n: number) => {
+    // Opening a door tile is the tool's first real use: report it once (the
+    // "use" funnel step), not on page view.
+    reportUse("advent-builder", "open-door");
+    // The tile is a real toggle: pressing the pressed door unpresses it, and
+    // the pressed state is what aria-pressed shows (the editor keeps the last
+    // selected door either way).
+    setPressedDoor((prev) => (prev === n ? null : n));
+    setActiveDoor(n);
+    const door = doors[String(n)];
+    if (door?.kind === "message") setDoorDraft({ message: door.message ?? "", youtube: "", fileName: "" });
+    else if (door?.kind === "youtube")
+      setDoorDraft({
+        message: "",
+        youtube: door.youtube ? `https://www.youtube.com/watch?v=${door.youtube}` : "",
+        fileName: "",
+      });
+    else setDoorDraft({ message: "", youtube: "", fileName: "" });
+    setDoorFile(null);
+  };
+
+  return (
+    <div
+      className="capability tool-card"
+      data-capability="advent-builder"
+      data-operation="tool-spec"
+      data-state={state}
+      data-tool-id="advent-builder"
+      id="builder"
+    >
+      {!cal ? (
+        <form
+          className="builder-setup"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void create();
+          }}
+        >
+          <div className="field">
+            <label htmlFor="cal-name">{strings.nameLabel}</label>
+            <input
+              id="cal-name"
+              name="name"
+              type="text"
+              value={name}
+              placeholder={strings.namePlaceholder}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={80}
+              data-tool-input="name"
+            />
+          </div>
+          <div className="builder-setup-row">
+            <div className="field">
+              <label htmlFor="cal-tz">{strings.tzLabel}</label>
+              <select
+                id="cal-tz"
+                name="timezone"
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                data-tool-input="timezone"
+              >
+                {TIMEZONES.map((tz) => (
+                  <option key={tz.value} value={tz.value}>
+                    {tz.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="cal-date">{strings.dateLabel}</label>
+              <input
+                id="cal-date"
+                name="unlock-date"
+                type="text"
+                value={startDate}
+                placeholder="Dec 1"
+                onChange={(e) => setStartDate(e.target.value)}
+                data-tool-input="unlock-date"
+              />
+            </div>
+          </div>
+          <div className="capability-actions">
+            <button
+              type="submit"
+              className="btn btn-primary btn-create primary"
+              data-jtbd-action="create-and-share-a-calendar"
+              aria-disabled={ready && !busy ? undefined : true}
+              aria-busy={busy}
+              data-tool-primary
+            >
+              {busy ? strings.creating : strings.create}
+            </button>
+          </div>
+          <div className="builder-example">
+            <button type="button" className="example-btn" data-shipsite-example onClick={() => void loadExample()}>
+              {strings.exampleLabel}
+            </button>
+            <p className="quiet example-credit" data-shipsite-example-credit>
+              {strings.exampleCredit}
+              <a href="https://www.rawpixel.com/image/6072426/free-public-domain-cc0-photo" target="_blank" rel="noopener noreferrer">
+                rawpixel.com
+              </a>
+            </p>
+          </div>
+          <p className="quiet tool-hint">
+            {strings.draftNote}
+          </p>
+        </form>
+      ) : null}
+
+      {/* The tool's output, always in the DOM: share and edit links once the
+          calendar is created, then every filled door with what is behind it. */}
+      <div
+        className="builder-output"
+        data-tool-output
+        data-tool-id="advent-builder"
+        data-state={error ? "error" : cal || filled > 0 ? "success" : "ready"}
+      >
+        {cal ? (
+          <>
+            <h3 className="builder-title">
+              {cal.name} — {filled}/24 {strings.filledCount}
+            </h3>
+            {cal.shareUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="share-link">
+                  {strings.shareLink}
+                </label>
+                <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
+                  {copied === "share" ? strings.copied : strings.copy}
+                </button>
+                <a className="btn btn-ghost" href={cal.shareUrl}>
+                  {strings.open}
+                </a>
+              </div>
+            ) : null}
+            {cal.editUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="edit-link">
+                  {strings.editLink}
+                </label>
+                <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
+                  {copied === "edit" ? strings.copied : strings.copy}
+                </button>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+        {filled > 0 ? (
+          <ul className="builder-output-list">
+            {savedEntries.map((entry) => (
+              <li key={entry.n} data-door-entry={entry.n}>
+                {strings.door} {entry.n} — {entry.text}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="quiet builder-output-empty">{strings.outputEmpty}</p>
+        )}
+      </div>
+
+      <div className="builder-workspace">
+        <div className="builder-fill">
+          <h3 className="builder-fill-label">{strings.fillHeading}</h3>
+          <p className="quiet builder-fill-hint">{strings.fillLead}</p>
+        <div className="door-grid" role="group" aria-label={strings.fillHeading}>
+        {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => {
+          const door = doors[String(n)];
+          const isToday = Boolean(cal) && n === today;
+          return (
+            <button
+              key={n}
+              type="button"
+              className={`door ${door ? "is-filled" : "is-empty"} ${isToday ? "is-today" : ""} ${
+                n === pressedDoor ? "is-active" : ""
+              }`}
+              data-door
+              data-door-number={n}
+              data-kind={door?.kind ?? "empty"}
+              data-state={door ? "filled" : "empty"}
+              aria-pressed={n === pressedDoor}
+              onClick={() => selectDoor(n)}
+            >
+              <span className="door-num">{n}</span>
+              {door?.kind === "photo" && door.mediaUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={door.mediaUrl} alt={`Door ${n}`} className="door-photo" />
+              ) : null}
+              {door?.kind === "message" ? <span className="door-note">✉</span> : null}
+              {door?.kind === "youtube" ? <span className="door-note">▶</span> : null}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="door-editor" data-door-editor role="group" aria-label={`${strings.door} ${activeDoor}`}>
+        <h4 className="door-editor-title">
+          {strings.door} {activeDoor} · {doorDate(startDate, activeDoor)}
+        </h4>
+        <div className="door-editor-row">
+          <label htmlFor="door-message">{strings.messageLabel}</label>
+          <textarea
+            id="door-message"
+            name="door_message"
+            rows={3}
+            value={doorDraft.message}
+            placeholder={strings.messagePlaceholder}
+            onChange={(e) => setDoorDraft({ ...doorDraft, message: e.target.value })}
+            data-tool-input="door-message"
+            data-door-message
+          />
+        </div>
+        <div className="door-editor-row">
+          <label htmlFor="door-photo">{strings.photoLabel}</label>
+          <input
+            id="door-photo"
+            name="door-photo"
+            type="file"
+            accept="image/*"
+            onChange={(e) => {
+              const f = e.target.files?.[0] ?? null;
+              setDoorFile(f);
+              setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
+            }}
+            data-tool-input="door-photo"
+            data-door-photo
+          />
+          {doorDraft.fileName ? <p className="door-file-name">{doorDraft.fileName}</p> : null}
+        </div>
+        <div className="door-editor-row">
+          <label htmlFor="door-video">{strings.videoLabel}</label>
+          <input
+            id="door-video"
+            name="door_video"
+            type="url"
+            value={doorDraft.youtube}
+            placeholder={strings.videoPlaceholder}
+            onChange={(e) => setDoorDraft({ ...doorDraft, youtube: e.target.value })}
+            data-tool-input="door-video"
+            data-door-video
+          />
+        </div>
+        <div className="capability-actions">
+          <button type="button" className="btn btn-tonal" data-door-save onClick={() => void saveDoor(activeDoor)}>
+            {strings.saveDoor}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => void clearDoor()}>
+            {strings.clearDoor}
+          </button>
+        </div>
+      </div>
+      </div>
+      </div>
+
+      {error ? (
+        <p className="tool-error" role="alert" data-tool-error>
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

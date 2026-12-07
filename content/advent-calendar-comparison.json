@@ -1,0 +1,106 @@
+{
+  "title": "Online Advent Calendar Comparison: Test Before You Choose",
+  "description": "An honest online advent calendar comparison built on our own real calendar output: what the free tier actually does, what one-time unlock adds, and no hidden limits.",
+  "h1": "Online Advent Calendar Comparison",
+  "heroText": "The quickest way to choose an online advent calendar is to stop reading comparisons and open a real calendar. The example below is live output from our own tool — a finished December you can open right now, with no sign-up. Every cell in the table is something you can verify in minutes, here or on any tool you're weighing against it.",
+  "ctas": [
+    {
+      "label": "Open the example calendar",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Build my advent calendar",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "compare-table",
+      "title": "The comparison, at a glance",
+      "body": "Start with what you get and what to look for. The last column doesn't tell you what other tools do — we quote no competitor prices, limits or claims. It names what to verify, so nothing here asks for your trust that you can't check yourself. If a tool can't show you these things before you sign up, that is its answer."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Try it in three steps",
+      "body": "Each step below runs in the same creator your real calendar would use — nothing here is a sandbox.",
+      "items": [
+        {
+          "title": "1. Open the example calendar",
+          "body": "Look at it the way your recipient will: straight to the doors, on your phone. [Open the example](/)."
+        },
+        {
+          "title": "2. Build your own",
+          "body": "The creator sits at the top of the home page — free, no account. Fill every door and you're done building."
+        },
+        {
+          "title": "3. Share one link",
+          "body": "Send it to your person. They tap a door a day, straight from their phone."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "The evidence: a before and after from our own tool",
+      "body": "This isn't a paraphrase of some ranking article's feature list. It is our own engine's output: the blank calendar is what the creator hands you, the finished one is what the free tier produced — and the example calendar link is that finished output, live for you to open.",
+      "items": [
+        {
+          "title": "Before — a blank calendar",
+          "body": "Open the creator and you start with empty doors and a December to fill. Nothing teased behind a paywall, nothing waiting for a card number."
+        },
+        {
+          "title": "After — a finished free calendar",
+          "body": "The example calendar: photos behind some doors, written messages behind others, public videos embedded in the rest, opening one door per day, reachable by a single link. It was made entirely on the free tier — no purchase involved."
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "title": "Want more behind the doors? One unlock",
+      "body": "If the finished calendar makes you want your own voice or your own video behind a door, this is the moment for Classic — the one-time unlock. It's charged once, never a subscription, and one purchase covers up to 3 calendars. The price and full terms live on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "where-we-lose",
+      "title": "Where another tool wins",
+      "body": "A comparison that can't say where it loses isn't a comparison. Three places another tool beats this one:",
+      "items": [
+        {
+          "title": "No app",
+          "body": "This is a browser tool: recipients open your link in a browser, there's nothing to install. If you want a calendar that lives in an app store, pick that instead."
+        },
+        {
+          "title": "Classic isn't live yet",
+          "body": "The one-time unlock is announced, not on sale — the pricing page says it's coming soon. A tool already selling uploaded video and audio doors today wins that point today."
+        },
+        {
+          "title": "Nothing to wrap",
+          "body": "A paper advent calendar can go under the tree. Ours can't. If the gift needs to be physical, this isn't it."
+        }
+      ]
+    },
+    {
+      "id": "methodology",
+      "title": "How this comparison was made",
+      "body": "Everything claimed about this site comes from our own running calendar engine: the example calendar is real output, produced by the same free tier you'd build with. We list only criteria you can re-verify yourself, in minutes — open the example, build a test calendar, open it on a phone. For any other tool, the table names what to check, not what they do: verifying it there is your step, and we quote none of their prices, limits or claims."
+    },
+    {
+      "id": "start-yours",
+      "title": "Settled? Build yours",
+      "body": "The comparison ends at the tool. The creator sits at the top of the home page: open it, fill your doors, share the one link — then open the example one more time, as the person receiving yours will. [Build my advent calendar](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What should I check before picking any online advent calendar tool?",
+      "answer": "Open a real calendar from that tool as a recipient would, on your phone, before you build anything. Then run the table above: door count and door types, the unlock rule, recipient view caps, ads, whether building needs an account, and the price. Anything a tool won't show you until you've signed up is worth treating as an answer in itself."
+    },
+    {
+      "question": "Does the free tier really complete the whole job?",
+      "answer": "Yes — and you don't have to take our word for it. The example calendar on this page is free-tier output, running now: open it, then build and share your own the same way. If any part of the job turned out to need payment, it would show in the table above, not in a footnote."
+    },
+    {
+      "question": "How long does a shared calendar link stay open?",
+      "answer": "For as long as the calendar is up. Classic carries a written no-expiry commitment: those calendars don't expire. Free calendars have no set deletion date — the [pricing page](/pricing/) is where our plan terms are stated, and any change would show up there first."
+    }
+  ]
+}

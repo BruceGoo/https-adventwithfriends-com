@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Service – Online Advent Calendar",
+  "description": "The terms for using Online Advent Calendar: what you may put in a calendar, who owns it, how the paid Classic plan works, and what the site is not responsible for.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover building a calendar here, opening one through a share link, and paying for the Classic plan. Using the site means you accept them.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "You keep the rights to the photos, messages and video links you put in your calendar. You are responsible for having permission to share what you upload — family photos, music-linked videos, anything that belongs to someone else. The site may remove a calendar that carries material it has no right to host."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the site to share illegal material, to harass anyone, or to run anything that looks like the site's own product. Calendars built here are for the people you share the link with."
+    },
+    {
+      "id": "the-paid-plan",
+      "title": "The paid plan",
+      "body": "Classic is a one-time payment, not a subscription. Nothing renews and no card is charged again. What it includes is on [the pricing page](/pricing/); cancellations and money back are covered in [the refund policy](/refund/)."
+    },
+    {
+      "id": "availability",
+      "title": "Availability",
+      "body": "The site is offered as it is. If a calendar cannot be opened or a door does not load, write through [the contact form](/contact/) and the problem will be looked into."
+    },
+    {
+      "id": "who-runs-this",
+      "title": "Who runs this",
+      "body": "Online Advent Calendar is an independent site run by its owner. It is not affiliated with YouTube or with any other advent calendar maker."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

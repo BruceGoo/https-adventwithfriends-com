@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy — Online Advent Calendar",
+  "description": "Refund Policy for Online Advent Calendar: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Online Advent Calendar. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-qualifies-for-a-refund-failed-unlock-conten",
+      "title": "What Qualifies For A Refund (Failed Unlock, Content Not Saved As Promised)",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A one-off purchase takes effect when the payment succeeds and does not renew. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "how-to-request-via-the-contact-channel",
+      "title": "How To Request Via The Contact Channel",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "Online Advent Calendar is an independent site run by its owner. It is not affiliated with, sponsored by, or endorsed by YouTube or any other advent calendar service. All trademarks belong to their respective owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-05"
+  }
+}

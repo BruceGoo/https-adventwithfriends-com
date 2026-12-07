@@ -1,0 +1,58 @@
+{
+  "title": "Contact Online Advent Calendar",
+  "description": "Write to the person who runs Online Advent Calendar: a calendar that will not open, a Classic plan question, or a request to delete your data.",
+  "h1": "Contact Online Advent Calendar",
+  "heroText": "Online Advent Calendar is an independent site run by its owner. The message form below goes straight to that person. Most messages get an answer within a couple of days.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "People usually write for one of three reasons. Pick the one that fits and include what is listed, so the answer comes fast.",
+      "items": [
+        {
+          "title": "A calendar that will not open",
+          "body": "Send the share link of the calendar, the date you tried it, and what you expected to happen. If a door stays locked or a photo does not load, that link is the first thing checked."
+        },
+        {
+          "title": "Billing and the paid plan",
+          "body": "Questions about Classic, the one-time $9.99 plan that is coming soon, go here too. What the plan will include is on [the pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask to delete a calendar and every photo, message and video link in it. Include the share link or the edit link. How your content is stored is explained in [the privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests have no answer, and it is fair to say so before you write.",
+      "items": [
+        {
+          "title": "A lost edit link",
+          "body": "There is no account to sign in to, so a lost secret edit link cannot be recovered or reissued. Keep it somewhere safe when you make your calendar."
+        },
+        {
+          "title": "Building a calendar for you",
+          "body": "The site offers the tool, not a service. If you want ideas for what to put behind your photo doors, [the guide on the homepage](/) has worked examples for partners, families and friends."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Online Advent Calendar",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

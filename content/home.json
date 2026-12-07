@@ -1,0 +1,238 @@
+{
+  "title": "Online Advent Calendar – Free, No Sign-Up, One Share Link",
+  "description": "Build a free online advent calendar with 24 doors filled with photos, messages and video doors. No sign-up, no ads on your calendar, one share link for everyone.",
+  "h1": "Build a free online advent calendar",
+  "heroText": "Fill 24 doors with photos, messages or public YouTube videos, then save once and send a single share link. Free, no account — you build it in your browser, and saving keeps the calendar on the site's own server for your recipient.",
+  "ctas": [
+    {
+      "label": "Build my advent calendar",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, built right on this page: saving stores your calendar on the site's own server so the share link opens anywhere. Nothing to install and nothing to register.",
+      "items": [
+        {
+          "title": "Free to start",
+          "body": "Building a free advent calendar needs no account here, and recipients open it free too."
+        }
+      ],
+      "steps": [
+        {
+          "title": "1. Name your calendar",
+          "body": "Give it a title and pick its time zone. Doors unlock one per day by that time zone, so December 1 arrives for the recipient when it is actually December 1 where they live."
+        },
+        {
+          "title": "2. Fill the 24 doors",
+          "body": "Behind each door goes a photo, a text message or a public YouTube link. Video doors play right on the door page."
+        },
+        {
+          "title": "3. Share one link",
+          "body": "Saving returns one share link and one secret edit link. Send the share link to your person; keep the edit link so only you can change what is behind the doors."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free and the one-time upgrade, side by side",
+      "body": "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads. What the paid plan adds is your own uploaded media, a password on the link and a few extras — priced once, not monthly.",
+      "items": [
+        {
+          "title": "How other tools gate their free tier",
+          "body": "MyAdvent's free tier shows ads and locks your own video and audio uploads, password and music; its Pro and Pro+ unlocks cost €5.99 and €11.99 per calendar and each purchase lasts 3 months ([myadvent.net](https://www.myadvent.net/en/), as of 2 Dec 2026)."
+        },
+        {
+          "title": "Where Classic sits in the market",
+          "body": "DailyReveal's free tier needs an account and caps you at 2 calendars; its one-time purchase starts at €3.90 ([dailyreveal.app](https://dailyreveal.app/en), as of 2 Dec 2026). Classic bundles what MyAdvent splits over two tiers, at $9.99 once for up to 3 calendars."
+        },
+        {
+          "title": "Where the details live",
+          "body": "Prices, limits and refund terms are spelled out on the [pricing page](/pricing/) and in the [refund policy](/refund/)."
+        }
+      ],
+      "table": {
+        "caption": "What free does and what Classic at $9.99 once adds",
+        "columns": [
+          "Free",
+          "Classic ($9.99, one-time)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Doors with photos, messages, public YouTube video",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "home-fvp-doors",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          },
+          {
+            "cells": [
+              "Your own uploaded video doors (250 MB) and audio doors (50 MB)",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "home-fvp-media",
+            "evidenceRefs": [
+              "ev_067"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          },
+          {
+            "cells": [
+              "Password on the share link",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "home-fvp-password",
+            "evidenceRefs": [
+              "ev_067"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          },
+          {
+            "cells": [
+              "Premium themes, door animations, calendar music, recipient comments",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "home-fvp-style",
+            "evidenceRefs": [
+              "ev_067"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          },
+          {
+            "cells": [
+              "Ads on your calendar",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "home-fvp-ads",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "for-the-recipient",
+      "title": "What your person sees",
+      "body": "They open your share link on any phone or computer and get a calendar with 24 numbered doors, nothing to install and no account to make.",
+      "items": [
+        {
+          "title": "One door at a time",
+          "body": "A locked door shows its date and opens nothing; today's door shows the photo, message or video you hid behind it."
+        },
+        {
+          "title": "Opens anywhere",
+          "body": "The door page works on phones, tablets and computers, so a partner in another country, a child or a grandparent all open the same calendar without help."
+        },
+        {
+          "title": "If something looks wrong",
+          "body": "Tell us through the [contact page](/contact/): include the calendar link, what the door showed, and what you expected, and we will look into it."
+        }
+      ]
+    },
+    {
+      "id": "calendar-ideas",
+      "title": "Advent calendar ideas to put behind the doors",
+      "body": "The best digital advent calendars mix small daily notes with a few bigger surprises. A few ideas that work behind 24 doors:",
+      "items": [
+        {
+          "title": "One line a day",
+          "body": "A short note per door: something you love about them, an inside joke, a memory from the year. Cheap to write, and the daily rhythm is what makes an advent calendar land."
+        },
+        {
+          "title": "Photos they have not seen",
+          "body": "Photos from your camera roll: trips, screenshots of old chats, pictures of the two of you. One per door stretches a year of photos nicely."
+        },
+        {
+          "title": "A few video doors",
+          "body": "Use a public YouTube link for bigger moments — a song, a clip, a video message someone else recorded. Save these for the doors you most want remembered."
+        },
+        {
+          "title": "Count down to a day",
+          "body": "Aim the biggest door at December 24: a longer letter, a collage of photos, or the video door that says what the small ones could not."
+        },
+        {
+          "title": "Split the work",
+          "body": "Families can build one calendar together: each person takes a week of doors. You fill them in the same editor and send one share link."
+        }
+      ]
+    },
+    {
+      "id": "start-yours",
+      "title": "Start your calendar now",
+      "body": "The builder is on the first screen: name it, pick the time zone, fill the doors, share the link."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get back into my calendar to edit it?",
+      "answer": "The secret edit link you got when you saved is your way back in, so store it like a password. If it is lost, contact us through the [contact page](/contact/) with your share link and what happened, and we will help you regain access."
+    },
+    {
+      "question": "Is the share link private?",
+      "answer": "Yes. The calendar is reachable only by people who have the link; it is not published or searchable, and nothing about you is collected to open it — the [privacy policy](/privacy/) lists what the site stores. If you want the link to require a code as well, the coming Classic plan will add password protection on top."
+    },
+    {
+      "question": "Can I build the whole calendar before December?",
+      "answer": "Yes. Fill all 24 doors now, or fill one a day during December — your choice. Doors stay shut on the recipient's side until their date arrives, so finishing the calendar early changes nothing for the person opening it."
+    },
+    {
+      "question": "Can I make calendars for more than one person?",
+      "answer": "The free calendar covers one gift. Classic is coming soon: it will include up to 3 calendars for a single payment, so one for a partner and one for each set of parents will cost nothing extra — the pricing page lists what each plan will include."
+    },
+    {
+      "question": "Will a door open at the right hour in another country?",
+      "answer": "The calendar's time zone is fixed when you build it. Example: choose Central European Time for a recipient in Germany and their door turns over at midnight German time, even though you built the calendar from somewhere else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Online Advent Calendar",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Online Advent Calendar",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Online Advent Calendar",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD"
+        },
+        "description": "Build a free digital advent calendar with 24 doors filled with photos, messages and video doors, and share it with one link."
+      }
+    ]
+  }
+}

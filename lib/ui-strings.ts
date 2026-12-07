@@ -1,0 +1,120 @@
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, placeholders, progress and result
+// states, error messages and their fixes, aria-labels, the header's and the
+// footer's own words. A component never writes a sentence inline.
+//
+// How a page uses it: the page (a server component) knows its language
+// (the resolved locale's code, or siteConfig.language) and passes
+// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
+// renders `t.someKey`. This module imports nothing, so a client component
+// that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+
+/** Every string the site's own code uses, in the primary language. */
+const primary = {
+  // Advent builder
+  nameLabel: "Calendar name",
+  namePlaceholder: "For Anna",
+  tzLabel: "Time zone (optional)",
+  tzHint: "Doors unlock at midnight in this time zone.",
+  dateLabel: "First door opens (optional)",
+  notReady: "Name your calendar first",
+  ready: "The builder is ready below — name it, pick the date, create.",
+  create: "Create my calendar",
+  creating: "Creating…",
+  fillHeading: "Fill the 24 doors",
+  fillLead: "Pick any door to open its editor.",
+  door: "Door",
+  filledCount: "doors filled",
+  outputEmpty: "No doors filled yet — pick a door below and put something behind it.",
+  photoEntry: "Photo",
+  youtubeEntry: "YouTube video",
+  empty: "empty",
+  filled: "filled",
+  message: "Message",
+  photo: "Photo",
+  youtube: "YouTube",
+  messageLabel: "Message for this door",
+  messagePlaceholder: "Something kind for December",
+  photoLabel: "Door photo",
+  videoLabel: "Public YouTube link",
+  videoPlaceholder: "https://www.youtube.com/watch?v=…",
+  saveDoor: "Save this door",
+  saved: "Saved",
+  clearDoor: "Clear this door",
+  shareHeading: "Your calendar is saved",
+  shareLead: "Send the share link to your person; keep the edit link to yourself.",
+  shareLink: "Share link",
+  editLink: "Secret edit link",
+  copy: "Copy",
+  copied: "Copied",
+  open: "Open",
+  error: "Something went wrong saving. Try again.",
+  invalidYoutube: "Enter a valid YouTube link.",
+  dateInvalid: "Type the first door's date as Dec 1 or 2026-12-01.",
+  saveError: "This door did not save — the server said no. Nothing is lost; try again.",
+  draftNote: "Doors you fill now are saved with the calendar when you create it.",
+  exampleLabel: "Try an example",
+  exampleMessage: "Day two, and the house already smells of cinnamon. One small light each evening until you are here. Merry December, Anna.",
+  exampleCredit: "Example photo: “Advent calendar” (CC0 1.0) by ",
+  doorSelector: "Door being edited",
+  doorNumberLabel: "Door number",
+  // Contact form
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactMessagePlaceholder: "Include the calendar link and which door misbehaved.",
+  send: "Send message",
+  sending: "Sending…",
+  contactSent: "Thank you — your message is sent. It is stored and will be read, and we answer within a couple of days.",
+  contactError: "The message did not go through. Please try again.",
+  contactRequired: "Please add your email and a message.",
+  contactNeedMessage: "Please write a message.",
+  contactNeedEmail: "Please add a valid email address so we can reply.",
+  // Door page
+  doorLocked: "Locked",
+  doorOpens: "Opens",
+  close: "Close",
+  today: "Today",
+  // The two promises the frozen copy commits to, in one place so they are
+  // worded identically everywhere they appear: promiseValid in the home hero
+  // and on pricing, promiseComplete on pricing and in home's free-vs-paid
+  // section — never twice on the same page.
+  promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads.",
+  promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
+};
+
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}

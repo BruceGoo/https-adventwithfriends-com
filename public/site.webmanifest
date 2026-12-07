@@ -1,0 +1,16 @@
+{
+  "name": "Online Advent Calendar",
+  "short_name": "Online Advent Calendar",
+  "description": "Make a free online advent calendar in minutes: photo, text and YouTube video doors, one share link, a door opens every day. No account, no ads, no view limits.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#35101c",
+  "theme_color": "#35101c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
