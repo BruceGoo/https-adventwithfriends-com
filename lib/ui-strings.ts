@@ -59,6 +59,7 @@ const primary = {
   invalidYoutube: "Enter a valid YouTube link.",
   dateInvalid: "Type the first door's date as Dec 1 or 2026-12-01.",
   saveError: "This door did not save — the server said no. Nothing is lost; try again.",
+  localSaveNote: "Saved on this device only — our server was unreachable just now. The share link opens on this browser; create the calendar again once you are back online to keep it on our server.",
   draftNote: "Doors you fill now are saved with the calendar when you create it.",
   exampleLabel: "Try an example",
   builderHeading: "Build your calendar",

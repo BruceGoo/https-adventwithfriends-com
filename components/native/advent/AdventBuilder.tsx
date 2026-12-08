@@ -108,6 +108,28 @@ function doorsBody(doors: Record<string, Door>) {
   return body;
 }
 
+// An unguessable id for a calendar saved on this device only, and the token
+// its edit link carries — the same shape the server issues.
+function randomKey(length: number): string {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (const b of bytes) out += alphabet[b % alphabet.length];
+  return out;
+}
+
+// A staged photo becomes a data URL so a device-only calendar still shows its
+// picture after a reload (a blob URL dies with the page).
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function AdventBuilder({
   strings,
   initial,
@@ -136,6 +158,9 @@ export default function AdventBuilder({
   // The creator's name (optional): stored with the calendar and shown on the
   // recipient's page ("from Tom"). Kept in sync with the your-name field.
   const [creator, setCreator] = useState("");
+  // True when the calendar could not reach the server and was saved on this
+  // device instead: the links are real, the note says so plainly.
+  const [localOnly, setLocalOnly] = useState(false);
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.
   const SAMPLE_PREVIEW_DOORS: Record<string, Door> = {
@@ -260,7 +285,63 @@ export default function AdventBuilder({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: name.trim(), creator: creator.trim(), timezone, start_date: normalizedStart }),
-      });
+      }).catch(() => null);
+      // No backend reachable (offline, or the page was served without one):
+      // the calendar is still created, on this device, with the same two
+      // links — the share link opens the local draft on this browser, and a
+      // note says so plainly. A server that answered but refused is a real
+      // error, never silently turned into a device-only save.
+      if (!res || res.status === 404 || res.status >= 500) {
+        const id = randomKey(10);
+        const editToken = randomKey(24);
+        const localDoors: Record<string, Door> = {};
+        for (const [n, door] of Object.entries(doors)) {
+          if (door.kind === "photo" && !door.mediaKey && stagedFiles[n] && stagedFiles[n].size <= 2_000_000) {
+            try {
+              localDoors[n] = { ...door, mediaUrl: await fileToDataUrl(stagedFiles[n]) };
+            } catch {
+              localDoors[n] = door;
+            }
+          } else {
+            localDoors[n] = door;
+          }
+        }
+        try {
+          localStorage.setItem(
+            `advent-edit-${id}`,
+            JSON.stringify({ editUrl: `/c/${id}?edit=${editToken}`, editToken }),
+          );
+          localStorage.setItem(
+            `advent-local-${id}`,
+            JSON.stringify({
+              id,
+              name: name.trim(),
+              timezone,
+              unlock_date: normalizedStart,
+              doors: Object.entries(localDoors).map(([n, d]) => ({
+                n: Number(n),
+                kind: d.kind,
+                text: d.kind === "message" ? d.message ?? null : null,
+                media_url: d.kind === "photo" ? d.mediaUrl ?? null : null,
+                youtube_url: d.kind === "youtube" ? d.youtube ?? null : null,
+              })),
+            }),
+          );
+        } catch {}
+        setCal({
+          id,
+          name: name.trim(),
+          timezone,
+          startDate: normalizedStart,
+          doors,
+          shareUrl: `/c/${id}`,
+          editUrl: `/c/${id}?edit=${editToken}`,
+          editToken,
+        });
+        setLocalOnly(true);
+        endJob("create-calendar", "success");
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as {
         id: string;
@@ -315,6 +396,7 @@ export default function AdventBuilder({
         reportTaskError("calendar-create-save-failed");
         endJob("create-calendar", "error", "calendar-create-save-failed");
       } else {
+        setLocalOnly(false);
         endJob("create-calendar", "success");
       }
     } catch {
@@ -615,6 +697,11 @@ export default function AdventBuilder({
                   {copied === "edit" ? strings.copied : strings.copy}
                 </button>
               </div>
+            ) : null}
+            {localOnly ? (
+              <p className="quiet tool-hint" data-local-save-note>
+                {strings.localSaveNote}
+              </p>
             ) : null}
           </>
         ) : null}

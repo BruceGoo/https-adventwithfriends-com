@@ -48,6 +48,24 @@ export default function DoorPage() {
     return m ? m[1] : "";
   }, []);
 
+  // A calendar created while the server was unreachable lives only in this
+  // browser's storage; its share link renders the saved draft instead of a
+  // "does not exist" dead end.
+  const useLocalDraft = (): boolean => {
+    try {
+      const raw = localStorage.getItem(`advent-local-${id}`);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw) as Calendar | null;
+      if (!parsed || parsed.id !== id || !Array.isArray(parsed.doors)) return false;
+      setCal(parsed);
+      setToday(ymdInTimezone(new Date(), parsed.timezone || "UTC"));
+      setState("ready");
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   useEffect(() => {
     if (!id) {
       setState("missing");
@@ -61,6 +79,7 @@ export default function DoorPage() {
     // refuse.
     const shellState = document.documentElement.getAttribute("data-shipsite-calendar");
     if (shellState === "missing") {
+      if (useLocalDraft()) return;
       setState("missing");
       return;
     }
@@ -78,6 +97,7 @@ export default function DoorPage() {
         const body = await r.json().catch(() => null);
         if (!r.ok) {
           if (body?.error) setError(String(body.error));
+          if (r.status === 404 && useLocalDraft()) return;
           setState(r.status === 404 ? "missing" : "error");
           return;
         }
@@ -88,9 +108,11 @@ export default function DoorPage() {
         setState((body as Calendar).state === "locked" ? "locked" : "ready");
       })
       .catch(() => {
+        if (useLocalDraft()) return;
         setError("The calendar could not be loaded. Check your connection and try again.");
         setState("error");
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   // The server already gates content by date in the calendar's time zone, so
