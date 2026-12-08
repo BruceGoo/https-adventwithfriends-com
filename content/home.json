@@ -1,11 +1,11 @@
 {
-  "title": "Online Advent Calendar – Free, No Sign-Up, One Share Link",
-  "description": "Build a free online advent calendar with 24 doors filled with photos, messages and video doors. No sign-up, no ads on your calendar, one share link for everyone.",
-  "h1": "Build a free online advent calendar",
-  "heroText": "Fill 24 doors with photos, messages or public YouTube videos, then save once and send a single share link. Free, no account — you build it in your browser, and saving keeps the calendar on the site's own server for your recipient.",
+  "title": "Online Advent Calendar – Free Maker, No Account, No Limits",
+  "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits. Share one link; a door opens each day until Christmas.",
+  "h1": "Build your online advent calendar",
+  "heroText": "Online Advent Calendar turns 24 days of December into a gift you make in your browser. Fill each door with a photo, a message or a public YouTube video, send one share link, and your person opens one door a day — no account, no ads, no limit on how often they look. The calendar is built entirely free.",
   "ctas": [
     {
-      "label": "Build my advent calendar",
+      "label": "Build a calendar free",
       "href": "/",
       "primary": true
     },
@@ -19,193 +19,155 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, built right on this page: saving stores your calendar on the site's own server so the share link opens anywhere. Nothing to install and nothing to register.",
-      "items": [
-        {
-          "title": "Free to start",
-          "body": "Building a free advent calendar needs no account here, and recipients open it free too."
-        }
-      ],
+      "body": "Three steps, and the first screen of this page is the tool itself. Everything happens in your browser; nothing to install.",
       "steps": [
         {
-          "title": "1. Name your calendar",
-          "body": "Give it a title and pick its time zone. Doors unlock one per day by that time zone, so December 1 arrives for the recipient when it is actually December 1 where they live."
+          "title": "1. Fill the doors",
+          "body": "Name your advent calendar, pick its time zone and unlock date, then give each of the 24 doors a photo upload, a text message or a public YouTube link. Mix them freely — a voice-of-the-day photo behind door 3, a song behind door 12."
         },
         {
-          "title": "2. Fill the 24 doors",
-          "body": "Behind each door goes a photo, a text message or a public YouTube link. Video doors play right on the door page."
+          "title": "2. Preview any day",
+          "body": "Before you send anything, open a preview with a date picker: it shows any door exactly as your recipient will see it on that date, in your calendar's time zone. Check the surprise works before December starts."
         },
         {
-          "title": "3. Share one link",
-          "body": "Saving returns one share link and one secret edit link. Send the share link to your person; keep the edit link so only you can change what is behind the doors."
+          "title": "3. Send one link",
+          "body": "Saving gives you one share link for your recipient and one secret edit link for you. They open doors on their phone or computer, one per day; you can still fix a typo in door 19 from your edit link."
+        }
+      ],
+      "image": {
+        "src": "/images/parcel-paper-string.png",
+        "alt": "A parcel tied with string, wrapped as a gift",
+        "caption": "A daily gift, wrapped once.",
+        "credit": "Flaneur via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/package-tied-with-string-19363683/"
+      }
+    },
+    {
+      "id": "door-ideas",
+      "title": "What goes behind the doors",
+      "body": "A door can hold three things, and the best calendars mix all of them. If you are short on advent calendar ideas, these are the ones gift-givers fill first.",
+      "items": [
+        {
+          "title": "Photo doors",
+          "body": "A picture a day: last year's trip, the two of you, the dog in a santa hat. Upload straight from your phone."
+        },
+        {
+          "title": "Message doors",
+          "body": "A short note per day. People save a line they know is coming: a memory, an inside joke, one reason you are glad they exist."
+        },
+        {
+          "title": "Video doors",
+          "body": "Link a public YouTube video — a clip you uploaded, a song that is yours together, a film scene. It opens right on the day's door."
+        },
+        {
+          "title": "More advent calendar ideas",
+          "body": "Hide a date idea behind each door for couples, a recipe for family far away, one photo per year for a 24-year friendship, a scrambled photo that completes itself by Christmas Eve."
+        }
+      ],
+      "table": {
+        "caption": "One calendar, three kinds of doors",
+        "columns": [
+          "Door holds",
+          "You give it",
+          "Recipient sees"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photo door",
+              "an uploaded picture",
+              "the photo, from that day's date onward"
+            ],
+            "status": "working",
+            "recordKey": "door-photo",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Message door",
+              "a text you wrote",
+              "the note, readable once the day arrives"
+            ],
+            "status": "working",
+            "recordKey": "door-text",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Video door",
+              "a public YouTube link",
+              "the video playing on the door page"
+            ],
+            "status": "working",
+            "recordKey": "door-video",
+            "observedAt": "2026-12-02"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Made for real gift-givers",
+      "body": "This is a tool for people giving a calendar to one specific person, not a marketing widget.",
+      "items": [
+        {
+          "title": "Couples",
+          "body": "Count down together from two cities. A door opens at the same minute for both of you, wherever December finds you."
+        },
+        {
+          "title": "Families far apart",
+          "body": "Grandparents open a photo of the grandchildren every morning. Children count down to Christmas with a small surprise a day."
+        },
+        {
+          "title": "Friends",
+          "body": "One group chat, one link: everyone opens the same door and argues about day 17's song choice by breakfast."
         }
       ]
     },
     {
       "id": "free-vs-paid",
-      "title": "Free and the one-time upgrade, side by side",
-      "body": "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads. What the paid plan adds is your own uploaded media, a password on the link and a few extras — priced once, not monthly.",
+      "title": "Free, or the paid unlock",
+      "body": "The free calendar is the whole product, not a trial: all 24 doors, photo, text and video doors, shared with one link, recipients open with no account and no view limit, and your calendar carries no ads. It is a free advent calendar in the plain sense — you can finish and send it without ever paying.",
       "items": [
         {
-          "title": "How other tools gate their free tier",
-          "body": "MyAdvent's free tier shows ads and locks your own video and audio uploads, password and music; its Pro and Pro+ unlocks cost €5.99 and €11.99 per calendar and each purchase lasts 3 months ([myadvent.net](https://www.myadvent.net/en/), as of 2 Dec 2026)."
-        },
-        {
-          "title": "Where Classic sits in the market",
-          "body": "DailyReveal's free tier needs an account and caps you at 2 calendars; its one-time purchase starts at €3.90 ([dailyreveal.app](https://dailyreveal.app/en), as of 2 Dec 2026). Classic bundles what MyAdvent splits over two tiers, at $9.99 once for up to 3 calendars."
-        },
-        {
-          "title": "Where the details live",
-          "body": "Prices, limits and refund terms are spelled out on the [pricing page](/pricing/) and in the [refund policy](/refund/)."
+          "title": "What Classic adds",
+          "body": "The paid plan is one unlock called Classic, paid once per calendar: your own uploaded video and audio doors behind the doors, a password on the share link, premium themes, door animations and calendar music, replies from your recipients, and up to 3 calendars. See the Classic price on the pricing page."
         }
       ],
-      "table": {
-        "caption": "What free does and what Classic at $9.99 once adds",
-        "columns": [
-          "Free",
-          "Classic ($9.99, one-time)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Doors with photos, messages, public YouTube video",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "home-fvp-doors",
-            "evidenceRefs": [
-              "ev_044"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
-          },
-          {
-            "cells": [
-              "Your own uploaded video doors (250 MB) and audio doors (50 MB)",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "home-fvp-media",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
-          },
-          {
-            "cells": [
-              "Password on the share link",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "home-fvp-password",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
-          },
-          {
-            "cells": [
-              "Premium themes, door animations, calendar music, recipient comments",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "home-fvp-style",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
-          },
-          {
-            "cells": [
-              "Ads on your calendar",
-              "None"
-            ],
-            "status": "working",
-            "recordKey": "home-fvp-ads",
-            "evidenceRefs": [
-              "ev_044"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
-          }
-        ]
+      "image": {
+        "src": "/images/street-lights-evening.png",
+        "alt": "A snowy sidewalk under street lights in the evening",
+        "credit": "Alin Serban via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/sidewalk-in-snow-19792733/"
       }
     },
     {
-      "id": "for-the-recipient",
-      "title": "What your person sees",
-      "body": "They open your share link on any phone or computer and get a calendar with 24 numbered doors, nothing to install and no account to make.",
-      "items": [
-        {
-          "title": "One door at a time",
-          "body": "A locked door shows its date and opens nothing; today's door shows the photo, message or video you hid behind it."
-        },
-        {
-          "title": "Opens anywhere",
-          "body": "The door page works on phones, tablets and computers, so a partner in another country, a child or a grandparent all open the same calendar without help."
-        },
-        {
-          "title": "If something looks wrong",
-          "body": "Tell us through the [contact page](/contact/): include the calendar link, what the door showed, and what you expected, and we will look into it."
-        }
-      ]
-    },
-    {
-      "id": "calendar-ideas",
-      "title": "Advent calendar ideas to put behind the doors",
-      "body": "The best digital advent calendars mix small daily notes with a few bigger surprises. A few ideas that work behind 24 doors:",
-      "items": [
-        {
-          "title": "One line a day",
-          "body": "A short note per door: something you love about them, an inside joke, a memory from the year. Cheap to write, and the daily rhythm is what makes an advent calendar land."
-        },
-        {
-          "title": "Photos they have not seen",
-          "body": "Photos from your camera roll: trips, screenshots of old chats, pictures of the two of you. One per door stretches a year of photos nicely."
-        },
-        {
-          "title": "A few video doors",
-          "body": "Use a public YouTube link for bigger moments — a song, a clip, a video message someone else recorded. Save these for the doors you most want remembered."
-        },
-        {
-          "title": "Count down to a day",
-          "body": "Aim the biggest door at December 24: a longer letter, a collage of photos, or the video door that says what the small ones could not."
-        },
-        {
-          "title": "Split the work",
-          "body": "Families can build one calendar together: each person takes a week of doors. You fill them in the same editor and send one share link."
-        }
-      ]
-    },
-    {
-      "id": "start-yours",
-      "title": "Start your calendar now",
-      "body": "The builder is on the first screen: name it, pick the time zone, fill the doors, share the link."
+      "id": "start-tonight",
+      "title": "Start tonight",
+      "body": "Doors are filled in minutes, and the calendar is ready long before December 1st."
     }
   ],
   "faq": [
     {
-      "question": "How do I get back into my calendar to edit it?",
-      "answer": "The secret edit link you got when you saved is your way back in, so store it like a password. If it is lost, contact us through the [contact page](/contact/) with your share link and what happened, and we will help you regain access."
+      "question": "Does my recipient need an account to open the doors?",
+      "answer": "No. You send one link; they open it in any browser, on a phone or computer, and each day's door opens by itself. There is no sign-up, no app and no view limit — they can re-open yesterday's door as often as they like."
     },
     {
-      "question": "Is the share link private?",
-      "answer": "Yes. The calendar is reachable only by people who have the link; it is not published or searchable, and nothing about you is collected to open it — the [privacy policy](/privacy/) lists what the site stores. If you want the link to require a code as well, the coming Classic plan will add password protection on top."
+      "question": "What does a locked door show before its day comes?",
+      "answer": "The date, and nothing else. The photo, message or video behind it stays hidden until that day arrives in the calendar's own time zone, so the surprise holds even if your recipient opens the link early or lives abroad."
     },
     {
-      "question": "Can I build the whole calendar before December?",
-      "answer": "Yes. Fill all 24 doors now, or fill one a day during December — your choice. Doors stay shut on the recipient's side until their date arrives, so finishing the calendar early changes nothing for the person opening it."
+      "question": "Can I edit the calendar after I send the link?",
+      "answer": "Yes. Saving your calendar gives you a secret edit link alongside the share link. Use it to fix a typo, swap a photo or fill a door you left for later — the same share link keeps working."
     },
     {
-      "question": "Can I make calendars for more than one person?",
-      "answer": "The free calendar covers one gift. Classic is coming soon: it will include up to 3 calendars for a single payment, so one for a partner and one for each set of parents will cost nothing extra — the pricing page lists what each plan will include."
+      "question": "How long does my calendar stay online?",
+      "answer": "Calendars stay up through the season and beyond; nothing on the free plan expires. The paid Classic plan states its no-expiry promise in writing on the pricing page, which also shows exactly what one unlock includes."
     },
     {
-      "question": "Will a door open at the right hour in another country?",
-      "answer": "The calendar's time zone is fixed when you build it. Example: choose Central European Time for a recipient in Germany and their door turns over at midnight German time, even though you built the calendar from somewhere else."
+      "question": "Is this a virtual advent calendar or a real one with chocolate?",
+      "answer": "A virtual one: the doors open on a web page instead of a cardboard sheet. Each door still holds one small daily gift — a picture, a note or a video — so the ritual of opening one door a day works exactly the same."
     }
   ],
   "schema": {
@@ -226,13 +188,30 @@
         "name": "Online Advent Calendar",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "9.99",
-          "priceCurrency": "USD"
-        },
-        "description": "Build a free digital advent calendar with 24 doors filled with photos, messages and video doors, and share it with one link."
+        "url": "https://site.example/",
+        "description": "Build a free online advent calendar with photo, message and video doors and share it with one link.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Classic",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          }
+        ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/hero-candle-window.png",
+    "alt": "A festive window display with candles glowing in the evening",
+    "caption": "A door a day, from December 1st to Christmas Eve.",
+    "credit": "Primitive Spaces via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/festive-window-display-with-cozy-holiday-decor-30535193/"
   }
 }

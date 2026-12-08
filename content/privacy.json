@@ -1,51 +1,44 @@
 {
   "title": "Privacy Policy – Online Advent Calendar",
-  "description": "What Online Advent Calendar stores when you build a calendar: your photos, messages and video links, the share and edit links, and how to have them deleted.",
+  "description": "What an advent calendar made here stores: the doors you fill, the links you receive, and how to have it deleted.",
   "h1": "Privacy Policy",
-  "heroText": "This page says what the site keeps, why it keeps it, and how to have it removed. The short version: no account, no sign-up data, only the calendar content you put in.",
-  "ctas": [
-    {
-      "label": "Request deletion",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This policy explains what the site keeps when you build a calendar, what a recipient sees, and how to have anything removed.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "When someone builds a virtual advent calendar here, the site stores what they put in it: the calendar's name, each door's unlock date and time zone, and each door's content — uploaded photos and audio, text messages, and public YouTube links. It also stores the share link and the secret edit link that saving returns."
+      "id": "what-we-store",
+      "title": "What the site stores",
+      "body": "When you build a calendar, the site keeps what you put in it, so the calendar can be served to its recipient.",
+      "items": [
+        {
+          "title": "Calendar content",
+          "body": "The calendar's name, unlock date and time zone, and what sits behind each of the 24 doors: the photos you upload, the text messages you write, and the public YouTube links you add."
+        },
+        {
+          "title": "Your links",
+          "body": "Saving a calendar returns one share link and one secret edit link. The site holds no account and no password for you on the free tier; the edit link is what proves you made the calendar."
+        },
+        {
+          "title": "Purchases",
+          "body": "If you buy the Classic plan, the site keeps the record needed to identify your purchase if you write about it later."
+        }
+      ]
     },
     {
-      "id": "no-account",
-      "title": "No account",
-      "body": "You can use the site with no account. There is no sign-up form and no password, so the site holds no name, email address or profile for calendar makers. Visitors who open a calendar need nothing either; a share link is all it takes."
+      "id": "what-recipients-see",
+      "title": "What a recipient sees",
+      "body": "A recipient who opens your share link sees the calendar's doors on their unlock dates and nothing else: no maker identity beyond what you wrote in the calendar, no other visitor's activity. A locked door shows its date and opens nothing."
     },
     {
-      "id": "how-content-is-used",
-      "title": "How your content is used",
-      "body": "Photos, messages and video links are stored for one purpose: to show them to the people who open the calendar through its share link. They are not published anywhere else and not used for advertising. Recipients who play a door with a YouTube link load that video from YouTube, which applies YouTube's own terms."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "The paid Classic plan is checked out through a payment provider. The payment provider handles the card details; the site itself does not store card numbers. What the plan costs is on [the pricing page](/pricing/), and its terms are in [the terms of service](/terms/)."
-    },
-    {
-      "id": "deletion",
-      "title": "Deleting a calendar",
-      "body": "Ask through [the contact form](/contact/) with the share link or the edit link, and the calendar and everything in it is deleted. Photos are kept only as long as the calendar exists."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Uploading a photo or recording stores that file with its calendar, so your recipient can open the door; it stays until you delete the calendar or that door. The site records only an anonymous summary of each job (such as its size, format and whether it succeeded), never a file's contents."
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can stop sharing by keeping the share link private, and you can ask for a calendar to be deleted through the form on the contact page; include the share or edit link so the right calendar is found. Questions about this policy go through the same form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Online Advent Calendar",
     "publisher": {
       "@type": "Organization",
       "name": "Online Advent Calendar"

@@ -1,191 +1,154 @@
 {
-  "title": "Online advent calendar pricing — free now, Classic coming soon",
-  "description": "Build your online advent calendar free with no sign-up. Classic — your own video and audio doors, a password, premium styling and 3 calendars — is coming soon.",
-  "h1": "Pricing: free, or Classic once at $9.99",
-  "heroText": "Every calendar starts free and complete — 24 doors, photos, messages, video doors, one share link, no ads, no account. Classic is the single paid unlock, charged once and covering up to 3 calendars, for people who want their own videos and voice messages behind the doors, a password on the link, or more than one calendar.",
+  "title": "Pricing – Online Advent Calendar, One-Time Per Calendar",
+  "description": "One clear price: build and share a full advent calendar free, no account. Classic unlocks video and audio doors, a password, themes and 3 calendars for $9.99 once.",
+  "h1": "Pricing: one payment per calendar, then it is yours",
+  "heroText": "You are here to make a Christmas countdown for one person, so the plans are sized for that. The free plan finishes the whole job. Classic adds your own video and voice behind the doors, a protected link and the full festive look — paid once, never a subscription.",
   "ctas": [
     {
-      "label": "Build my advent calendar",
+      "label": "Build a calendar free",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Unlock Classic — $9.99 once",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "classic",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Two plans, one price, no subscription. Classic is charged once — one payment covers up to 3 calendars — and never renews. Payment runs through Stripe Checkout, and the [refund policy](/refund/) states the refund terms in full.",
+      "title": "The two plans",
+      "body": "Pick by what you want behind the doors, not by a monthly bill. There is none.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "A complete 24-door calendar with photo, text and public video doors. One share link, no view cap for recipients, no ads. No account needed."
+          "body": "For your first calendar, with no account needed. One complete 24-door calendar with photo and text doors, plus video doors via public YouTube links. Recipients open with no view limit and your calendar shows no ads. The first screen of the home page is the tool — start there."
         },
         {
-          "title": "Classic — $9.99, one-time",
-          "body": "Everything in Free, plus doors with your own uploaded video (up to 250 MB) and audio (up to 50 MB), a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars with no expiry."
+          "title": "Classic — $9.99 once",
+          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry. One-time per calendar, refunds honoured under our refund policy."
         }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One row decides most purchases: whether your own video and voice recordings belong behind the doors. Weighing us against other tools? Read the [online advent calendar comparison](/advent-calendar-comparison/) before you choose.",
+      ],
       "table": {
-        "caption": "Free vs Classic",
+        "caption": "What separates the plans",
         "columns": [
-          "Feature",
           "Free",
           "Classic"
         ],
         "rows": [
           {
             "cells": [
-              "24 doors with photo, text and public video doors",
-              "Yes",
-              "Yes"
+              "Calendars",
+              "1"
             ],
             "status": "working",
-            "recordKey": "price-cmp-doors",
-            "evidenceRefs": [
-              "ev_044"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-calendars",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Your own video doors, up to 250 MB",
-              "No",
-              "Yes"
+              "Your own uploaded video doors",
+              "—"
             ],
             "status": "working",
-            "recordKey": "price-cmp-video",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-video",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Your own audio doors, up to 50 MB",
-              "No",
-              "Yes"
+              "Your own audio doors",
+              "—"
             ],
             "status": "working",
-            "recordKey": "price-cmp-audio",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-audio",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
               "Password on the share link",
-              "No",
-              "Yes"
+              "—"
             ],
             "status": "working",
-            "recordKey": "price-cmp-password",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-password",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Premium themes, animations, music, comments",
-              "No",
-              "Yes"
+              "Premium themes, animations, music",
+              "—"
             ],
             "status": "working",
-            "recordKey": "price-cmp-style",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-themes",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Calendars included",
-              "1",
-              "3, no expiry"
+              "Recipient comments",
+              "—"
             ],
             "status": "working",
-            "recordKey": "price-cmp-count",
-            "evidenceRefs": [
-              "ev_066"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://dailyreveal.app/en"
+            "recordKey": "limit-comments",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Ads on your calendar",
-              "None",
-              "None"
+              "Photo, text and public video doors",
+              "yes"
             ],
             "status": "working",
-            "recordKey": "price-cmp-ads",
-            "evidenceRefs": [
-              "ev_044"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-free-doors",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Price",
-              "$0",
-              "$9.99, one-time — covers up to 3 calendars"
+              "View limit for recipients",
+              "none"
             ],
             "status": "working",
-            "recordKey": "price-cmp-price",
-            "evidenceRefs": [
-              "ev_067"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.myadvent.net/en/"
+            "recordKey": "limit-views",
+            "observedAt": "2026-12-02"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "What the price is measured against",
+      "body": "Every rival in this category charges for the same job. Their free tiers set view limits, add ads or lock uploads; our free plan is the complete tool. The dated price table on the comparison page shows what each competitor charges per calendar, read and dated this season.",
+      "image": {
+        "src": "/images/hands-photo-prints.png",
+        "alt": "Hands holding printed photos",
+        "credit": "PNW Production via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/photos-in-hand-9219062/"
       }
     },
     {
       "id": "faq",
-      "title": "Pricing questions",
-      "body": "Billing, cancelling and refunds, in plain words. The answers below cover what people ask before paying; the full refund terms live in the [refund policy](/refund/)."
-    },
-    {
-      "id": "checkout-note",
-      "title": "Before you pay",
-      "body": "One thing worth knowing before the charge.",
-      "items": [
-        {
-          "title": "Secure checkout",
-          "body": "Payment runs on Stripe Checkout, and Classic is a one-time charge — nothing renews and nothing auto-bills. Questions before you pay? Write through the [contact page](/contact/)."
-        }
-      ]
+      "title": "Billing questions",
+      "body": "The questions above are the ones buyers ask before paying. Anything about how the tool itself works is answered on the home page, where the calendar is built."
     }
   ],
   "faq": [
     {
-      "question": "When does Classic expire?",
-      "answer": "Never. Classic is a one-time payment of $9.99 that covers up to 3 calendars, not a subscription, and those calendars never expire. There is no renewal to cancel."
+      "question": "How is Classic charged?",
+      "answer": "Once, $9.99 per calendar, through secure checkout. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "The refund terms are stated in our refund policy, linked beside the buy button and in the footer. If a purchase went wrong or you were charged twice, contact us with the payment date and what happened, and we will sort it out."
+      "question": "What happens if I already sent the free link and then buy Classic?",
+      "answer": "The same share link keeps working. The upload, password, theme and comment options open in the calendar you were editing, and your recipient sees the upgraded doors from the next day onward with no new link."
     },
     {
-      "question": "Do I have to pay to make a calendar?",
-      "answer": "No. A full 24-door calendar with photos, messages and public video doors is free to build and free to open, with no account. Classic only adds your own uploaded media, a password, premium styling and extra calendars."
+      "question": "Can I get a refund?",
+      "answer": "Yes. If a calendar you paid for does not work as described, ask through the contact form and the terms on our refund policy page apply."
     },
     {
-      "question": "Can I use Classic on a calendar I already made?",
-      "answer": "Not yet — Classic is coming soon. When it arrives, upgrading will unlock the editor on your existing calendar: uploaded video and audio doors, the password option and premium styling switch on, and the same one-time payment covers up to 3 calendars."
+      "question": "Do I need an account for either plan?",
+      "answer": "The free plan needs no account at all. For Classic you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
     }
   ],
   "schema": {
@@ -194,18 +157,21 @@
     "name": "Online Advent Calendar",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Web",
+    "url": "https://site.example/pricing/",
     "offers": [
       {
         "@type": "Offer",
         "name": "Free",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "description": "One complete 24-door calendar, photo, text and public video doors, no account, no ads."
       },
       {
         "@type": "Offer",
         "name": "Classic",
         "price": "9.99",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "description": "Uploaded video and audio doors, password protection, premium styling, comments, 3 calendars. One-time per calendar."
       }
     ]
   }

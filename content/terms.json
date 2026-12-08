@@ -1,49 +1,64 @@
 {
   "title": "Terms of Service – Online Advent Calendar",
-  "description": "The terms for using Online Advent Calendar: what you may put in a calendar, who owns it, how the paid Classic plan works, and what the site is not responsible for.",
+  "description": "The rules for using Online Advent Calendar: what the free maker gives you, what the Classic plan costs, and what we expect from the content you upload.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover building a calendar here, opening one through a share link, and paying for the Classic plan. Using the site means you accept them.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Read the refund policy",
-      "href": "/refund/",
+      "label": "Make your advent calendar",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "Online Advent Calendar is an independent site run by its owner. It gives you a free advent calendar maker that runs in your browser: you fill 24 photo doors, text messages or public YouTube links, one per day, and saving returns one share link for recipients and one secret edit link for you. There is no account to create and no sign-in. You use the service as it is; you are responsible for the content you put behind each door and for keeping your edit link safe."
+    },
+    {
       "id": "your-content",
       "title": "Your content",
-      "body": "You keep the rights to the photos, messages and video links you put in your calendar. You are responsible for having permission to share what you upload — family photos, music-linked videos, anything that belongs to someone else. The site may remove a calendar that carries material it has no right to host."
+      "body": "The photos, messages and videos you place in a calendar stay yours. You grant us only what is needed to serve your calendar to the people you share it with. Do not upload content you have no right to share, content that breaks the law, or content that targets another person. We can remove a calendar that is reported to us and clearly unlawful. If a public YouTube link behind a door stops working, the door shows its date and message but not that video."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the site to share illegal material, to harass anyone, or to run anything that looks like the site's own product. Calendars built here are for the people you share the link with."
-    },
-    {
-      "id": "the-paid-plan",
-      "title": "The paid plan",
-      "body": "Classic is a one-time payment, not a subscription. Nothing renews and no card is charged again. What it includes is on [the pricing page](/pricing/); cancellations and money back are covered in [the refund policy](/refund/)."
+      "id": "paid-plans",
+      "title": "Paid plans and payment",
+      "body": "The free tool needs no payment. The Classic plan is a one-time payment of $9.99 per calendar; it is not a subscription and nothing renews. Its limits are stated on the pricing page. Payments are handled by Stripe, and we never see your card details."
     },
     {
       "id": "availability",
-      "title": "Availability",
-      "body": "The site is offered as it is. If a calendar cannot be opened or a door does not load, write through [the contact form](/contact/) and the problem will be looked into."
+      "title": "Availability and changes",
+      "body": "We aim to keep calendars reachable through the whole countdown to Christmas and after it, but the service is offered without a guarantee that it will never be unavailable. If we have to change these terms in a way that matters, we will note the change on this page with its date."
     },
     {
-      "id": "who-runs-this",
-      "title": "Who runs this",
-      "body": "Online Advent Calendar is an independent site run by its owner. It is not affiliated with YouTube or with any other advent calendar maker."
+      "id": "liability",
+      "title": "Liability",
+      "body": "We are not liable for lost calendars where the share link or edit link was never saved, for content the uploader had no right to share, or for indirect losses arising from the service. Where law gives you rights that cannot be waived, those rights apply."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the calendar maker?",
+      "answer": "No. The maker works with no account and no sign-in. When you save a calendar you get two links: a share link for the recipients and a secret edit link. Save the edit link somewhere safe, because it is the only way back into your calendar."
+    },
+    {
+      "question": "Is a free advent calendar really free, with no limit?",
+      "answer": "Yes. Making and sharing one calendar is free, with no stated cap on this site. The one-time Classic plan is for people who want more per calendar, such as bigger video uploads; its exact extras are on the pricing page."
+    },
+    {
+      "question": "Can I use photos of other people behind the doors?",
+      "answer": "Only if they are fine with it. You are responsible for having the right to share everything you upload, including photos of family, friends or anyone else."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Service",
+    "headline": "Terms of Service – Online Advent Calendar",
     "publisher": {
       "@type": "Organization",
       "name": "Online Advent Calendar"
-    }
+    },
+    "url": "https://site.example/terms/"
   }
 }
