@@ -6,770 +6,313 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Online Advent Calendar – Free Maker, No Account, No Limits",
-    "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits. Share one link; a door opens each day until Christmas.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ebc2f58b64dd8ef4a07038faa177c2792cdbc88b3fe86781f1368d7fb8ca8b68",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d6e3523584a1c8c6ce52e9cc1a9d7be262084478a3a4309990149d18751b1ac8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Online Advent Calendar, One-Time Per Calendar",
-    "description": "One clear price: build and share a full advent calendar free, no account. Classic unlocks video and audio doors, a password, themes and 3 calendars for $9.99 once.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d6160a4da60f18be65dd84dcedbc01396348363700c974e2a0303260894e5752",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:58b4e1541ea02a01143f1bf952a4dd7e22e2b49ea36bcbc6dd50c17b00f2970c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/advent-calendar-comparison/",
-    "contentKey": "advent-calendar-comparison",
-    "title": "Online Advent Calendar Comparison – Prices & Free Tiers, Dated",
-    "description": "Five online advent calendar makers compared: free tiers, one-time prices, sign-up rules and daily unlock behaviour, checked on 2 December 2026.",
-    "index": true,
-    "canonical": "/advent-calendar-comparison/",
-    "navLabel": "Comparison",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/advent-calendar-comparison/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "519acc1e23584da35f5b2b143c89ca142e55ee9d83c8fc8fe396cb45182a5c89",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ab8ed49ce5d03c0332cb181ebfd5aa2fd25737cb9b04388d3e146dc43e6dfda5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Online Advent Calendar",
-    "description": "Lost your calendar link, a result that looks wrong, a billing question or a deletion request — write through the form and know what to include.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b2bcafbbb313656ffdac4b62785ed73f981d685320b36ad267d864da22bec0cc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4ec30ecc13faba8de42c4956470a911929a225edcfb4341f09f6a45776c88b8f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Online Advent Calendar",
-    "description": "What an advent calendar made here stores: the doors you fill, the links you receive, and how to have it deleted.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "56e9312a47cff5e9db9f33ca92f1b4cafb73082b3e73b2680abb62012442548c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:12316840a9f50ae6cc55d8f26db1a54da4c14f4bf832f37a6b8c781d00033744",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Online Advent Calendar",
-    "description": "The rules for using Online Advent Calendar: what the free maker gives you, what the Classic plan costs, and what we expect from the content you upload.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "72fcec06e0bc42b9d4be126c0fe6b1cfff8d028aeb18037b97dfb8f9f8b23939",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c64420c73be190b104a978af9526dcd734a3130f9a7674c4a87f41b1cff567de",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Online Advent Calendar",
-    "description": "How refunds work on Online Advent Calendar: the Classic plan is a one-time $9.99 payment, and you can ask for a refund within 14 days through the contact form.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "32d4310f9ec1529ec947933d065ad926dfec4da2740fcfe762b6e74ca69ae869",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:aaf2f9d0d1c91e8a905024f410794f5681e7864acc0b90c920ffb8a47cb075d5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Online Advent Calendar – Free Maker, No Account, No Limits",
+      "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits. Share one link; a door opens each day until Christmas.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ebc2f58b64dd8ef4a07038faa177c2792cdbc88b3fe86781f1368d7fb8ca8b68",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d6e3523584a1c8c6ce52e9cc1a9d7be262084478a3a4309990149d18751b1ac8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Online Advent Calendar, One-Time Per Calendar",
+      "description": "One clear price: build and share a full advent calendar free, no account. Classic unlocks video and audio doors, a password, themes and 3 calendars for $9.99 once.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d6160a4da60f18be65dd84dcedbc01396348363700c974e2a0303260894e5752",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:58b4e1541ea02a01143f1bf952a4dd7e22e2b49ea36bcbc6dd50c17b00f2970c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/advent-calendar-comparison/",
+      "contentKey": "advent-calendar-comparison",
+      "title": "Online Advent Calendar Comparison – Prices & Free Tiers, Dated",
+      "description": "Five online advent calendar makers compared: free tiers, one-time prices, sign-up rules and daily unlock behaviour, checked on 2 December 2026.",
+      "index": true,
+      "canonical": "/advent-calendar-comparison/",
+      "navLabel": "Comparison",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/advent-calendar-comparison/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "519acc1e23584da35f5b2b143c89ca142e55ee9d83c8fc8fe396cb45182a5c89",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ab8ed49ce5d03c0332cb181ebfd5aa2fd25737cb9b04388d3e146dc43e6dfda5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Online Advent Calendar",
+      "description": "Lost your calendar link, a result that looks wrong, a billing question or a deletion request — write through the form and know what to include.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b2bcafbbb313656ffdac4b62785ed73f981d685320b36ad267d864da22bec0cc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4ec30ecc13faba8de42c4956470a911929a225edcfb4341f09f6a45776c88b8f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Online Advent Calendar",
+      "description": "What an advent calendar made here stores: the doors you fill, the links you receive, and how to have it deleted.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "56e9312a47cff5e9db9f33ca92f1b4cafb73082b3e73b2680abb62012442548c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:12316840a9f50ae6cc55d8f26db1a54da4c14f4bf832f37a6b8c781d00033744",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Online Advent Calendar",
+      "description": "The rules for using Online Advent Calendar: what the free maker gives you, what the Classic plan costs, and what we expect from the content you upload.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "72fcec06e0bc42b9d4be126c0fe6b1cfff8d028aeb18037b97dfb8f9f8b23939",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c64420c73be190b104a978af9526dcd734a3130f9a7674c4a87f41b1cff567de",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Online Advent Calendar",
+      "description": "How refunds work on Online Advent Calendar: the Classic plan is a one-time $9.99 payment, and you can ask for a refund within 14 days through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "32d4310f9ec1529ec947933d065ad926dfec4da2740fcfe762b6e74ca69ae869",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aaf2f9d0d1c91e8a905024f410794f5681e7864acc0b90c920ffb8a47cb075d5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Comparison",
-    "href": "/advent-calendar-comparison/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Comparison",
+      "href": "/advent-calendar-comparison/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#153026",
-  "surface": "#1e4033",
-  "text": "#f4eddb",
-  "accent": "#e6a83c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One 1160px container; the tool stage first, then a two-colum",
-  "navigationModel": "A single quiet header: brand mark left, four links grouped r",
-  "heroComposition": "Split: display headline and lede on the left fifth of the pa",
-  "radiusFamily": "Doors and mini-grid tiles 6px, controls 8px, cards and the t",
-  "buttonGeometry": "Filled rectangles, 48px minimum height, 8px corners; exactly",
-  "surfaceTreatment": "Cards are one lightness step of spruce above the ground with",
-  "backgroundTexture": "None: the ground is a flat deep spruce night; the warmth com",
-  "dataDisplay": "Real bordered tables for comparisons (Free/Classic, five mak",
-  "iconLanguage": "Sparse 1.5px-stroke glyphs drawn in code in the text colour;",
-  "sectionSequence": [
-    "tool-stage",
-    "how-it-works",
-    "what-goes-behind-the-doors",
-    "who-it-is-for",
-    "free-vs-paid",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "door flip 320ms ease-out on open/close, still frame under pr",
-    "result links fade-slide in 250ms when saving completes",
-    "buttons answer press by deepening one tone step"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 500,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#153026",
     "surface": "#1e4033",
     "text": "#f4eddb",
     "accent": "#e6a83c",
-    "secondary": "#a8cbb4",
-    "gradient": {
-      "angle": 195,
-      "from": "#2e3e29",
-      "to": "#54542d"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One 1160px container; the tool stage first, then a two-colum",
+    "navigationModel": "A single quiet header: brand mark left, four links grouped r",
+    "heroComposition": "Split: display headline and lede on the left fifth of the pa",
+    "radiusFamily": "Doors and mini-grid tiles 6px, controls 8px, cards and the t",
+    "buttonGeometry": "Filled rectangles, 48px minimum height, 8px corners; exactly",
+    "surfaceTreatment": "Cards are one lightness step of spruce above the ground with",
+    "backgroundTexture": "None: the ground is a flat deep spruce night; the warmth com",
+    "dataDisplay": "Real bordered tables for comparisons (Free/Classic, five mak",
+    "iconLanguage": "Sparse 1.5px-stroke glyphs drawn in code in the text colour;",
+    "sectionSequence": [
+      "tool-stage",
+      "how-it-works",
+      "what-goes-behind-the-doors",
+      "who-it-is-for",
+      "free-vs-paid",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "door flip 320ms ease-out on open/close, still frame under pr",
+      "result links fade-slide in 250ms when saving completes",
+      "buttons answer press by deepening one tone step"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#153026",
+      "surface": "#1e4033",
+      "text": "#f4eddb",
+      "accent": "#e6a83c",
+      "secondary": "#a8cbb4",
+      "gradient": {
+        "angle": 195,
+        "from": "#2e3e29",
+        "to": "#54542d"
+      },
+      "font": "Karla, 'Segoe UI', sans-serif",
+      "headingFont": "'Young Serif', Georgia, serif"
     },
-    "font": "Karla, 'Segoe UI', sans-serif",
-    "headingFont": "'Young Serif', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Two-line display headline, one lede, no eyebrow, no badges,",
-    "tool": "One bounded creator card on the spruce ground; fields in a 2",
-    "cards": "Flat panels one tone step above the ground, equal tops, no i",
-    "faq": "Question rows that expand on click, one style site-wide.",
-    "table": "Bordered real table with the design's field edge colour; lab"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "Two-line display headline, one lede, no eyebrow, no badges,",
+      "tool": "One bounded creator card on the spruce ground; fields in a 2",
+      "cards": "Flat panels one tone step above the ground, equal tops, no i",
+      "faq": "Question rows that expand on click, one style site-wide.",
+      "table": "Bordered real table with the design's field edge colour; lab"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Build your online advent calendar",
-    "lede": "Fill 24 doors with photos, messages and videos, send one link — your person opens a door a day until Christmas."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "brand mark left; Home, Pricing, Comparison, Contact grouped"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line display h1, one lede, no badges, no picture competi",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "creator card: title, your name, start date and time zone fie",
-                "capability": "calendar-builder"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "three steps numbered plainly at text size on one left edge",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media",
-                "variant": "framed parcel figure with caption and credit, like a gift ph",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "four flat panels, no icons, one tone step above the ground",
-                "source": "door-ideas"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "table",
-                "variant": "the three door kinds as a real bordered table, mobilePresent",
-                "source": "door-ideas"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three quiet panels for couples, families, friends",
-                "source": "who-it-is-for"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "gallery",
-                "variant": "one tall photograph of a phone in evening light — the recipi",
-                "source": "who-it-is-for"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "two panels: what free finishes, what Classic adds, one line",
-                "source": "free-vs-paid"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media",
-                "variant": "snowy street-lights photograph set as a lit evening scene",
-                "source": "free-vs-paid"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "actions",
-                "variant": "one link in the tool's own verb, 'Build the calendar', smoot",
-                "source": "start-tonight"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "two tier cards side by side, Free quieter, Classic with the",
-                  "source": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "the plan-separating table, Free and Classic columns",
-                  "source": "comparison"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "what the price is measured against, set as scannable prose",
-                  "source": "comparison"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "hands holding printed photos — the analogue calendar this re",
-                  "source": "comparison"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "the trust line under one checkout link"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Build your online advent calendar",
+      "lede": "Fill 24 doors with photos, messages and videos, send one link — your person opens a door a day until Christmas."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/advent-calendar-comparison/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "five makers side by side with checked dates, mobilePresentat",
-                  "source": "comparison-table"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-to-choose"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "methodology"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one link back to the maker in the tool's own verb",
-          "source": "how-to-choose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "four short panels: what to include for each kind of message",
-                  "source": "what-to-write-about"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help-with"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-store"
-        },
-        {
-          "type": "prose",
-          "source": "what-recipients-see"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-service"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "paid-plans"
-        },
-        {
-          "type": "prose",
-          "source": "availability"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "refund-policy"
-        },
-        {
-          "type": "prose",
-          "source": "refunds-after-14-days"
-        },
-        {
-          "type": "actions",
-          "variant": "one link to the contact form"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -933,679 +476,1159 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two tier cards side by side, Free quieter, Classic with the",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "the plan-separating table, Free and Classic columns",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "what the price is measured against, set as scannable prose",
+                    "source": "comparison"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "hands holding printed photos — the analogue calendar this re",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "the trust line under one checkout link"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/advent-calendar-comparison/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "five makers side by side with checked dates, mobilePresentat",
+                    "source": "comparison-table"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-choose"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "methodology"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one link back to the maker in the tool's own verb",
+            "source": "how-to-choose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four short panels: what to include for each kind of message",
+                    "source": "what-to-write-about"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "what-recipients-see"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans"
+          },
+          {
+            "type": "prose",
+            "source": "availability"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "refund-policy"
+          },
+          {
+            "type": "prose",
+            "source": "refunds-after-14-days"
+          },
+          {
+            "type": "actions",
+            "variant": "one link to the contact form"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "brand mark left; Home, Pricing, Comparison, Contact grouped"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "two-line display h1, one lede, no badges, no picture competi",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "creator card: title, your name, start date and time zone fie",
+                    "capability": "calendar-builder"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three steps numbered plainly at text size on one left edge",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "framed parcel figure with caption and credit, like a gift ph",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four flat panels, no icons, one tone step above the ground",
+                    "source": "door-ideas"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "the three door kinds as a real bordered table, mobilePresent",
+                    "source": "door-ideas"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "three quiet panels for couples, families, friends",
+                    "source": "who-it-is-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "gallery",
+                    "variant": "one tall photograph of a phone in evening light — the recipi",
+                    "source": "who-it-is-for"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two panels: what free finishes, what Classic adds, one line",
+                    "source": "free-vs-paid"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "snowy street-lights photograph set as a lit evening scene",
+                    "source": "free-vs-paid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one link in the tool's own verb, 'Build the calendar', smoot",
+                    "source": "start-tonight"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "calendar-builder",
-    "title": "Advent calendar creator",
-    "jtbd": "Builds a 24-door advent calendar in the visitor's browser: name, unlock date and time zone, each door filled with a photo upload, a text message or a public YouTube link; saving returns one share link and one secret edit link.",
-    "inputs": [
-      {
-        "id": "title",
-        "kind": "text",
-        "label": "Calendar name"
+    {
+      "id": "calendar-builder",
+      "title": "Advent calendar creator",
+      "jtbd": "Builds a 24-door advent calendar in the visitor's browser: name, unlock date and time zone, each door filled with a photo upload, a text message or a public YouTube link; saving returns one share link and one secret edit link.",
+      "inputs": [
+        {
+          "id": "title",
+          "kind": "text",
+          "label": "Calendar name"
+        },
+        {
+          "id": "your-name",
+          "kind": "text",
+          "label": "Your name"
+        },
+        {
+          "id": "start-date",
+          "kind": "text",
+          "label": "First door opens"
+        },
+        {
+          "id": "timezone",
+          "kind": "select",
+          "label": "Time zone",
+          "options": [
+            {
+              "value": "Europe/London",
+              "label": "Europe/London"
+            },
+            {
+              "value": "Europe/Berlin",
+              "label": "Europe/Berlin"
+            },
+            {
+              "value": "America/New_York",
+              "label": "America/New_York"
+            },
+            {
+              "value": "America/Los_Angeles",
+              "label": "America/Los_Angeles"
+            },
+            {
+              "value": "Asia/Shanghai",
+              "label": "Asia/Shanghai"
+            },
+            {
+              "value": "Australia/Sydney",
+              "label": "Australia/Sydney"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Your two links: one share link (/c/{id}) for the recipient and one secret edit l"
       },
-      {
-        "id": "your-name",
-        "kind": "text",
-        "label": "Your name"
-      },
-      {
-        "id": "start-date",
-        "kind": "text",
-        "label": "First door opens"
-      },
-      {
-        "id": "timezone",
-        "kind": "select",
-        "label": "Time zone",
-        "options": [
-          {
-            "value": "Europe/London",
-            "label": "Europe/London"
+      "acceptance": [
+        {
+          "id": "create-basic",
+          "given": {
+            "start-date": "2026-12-01",
+            "timezone": "Europe/London",
+            "title": "For Anna",
+            "your-name": "Tom"
           },
-          {
-            "value": "Europe/Berlin",
-            "label": "Europe/Berlin"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "For Anna"
+            },
+            {
+              "kind": "contains",
+              "value": "/c/"
+            },
+            {
+              "kind": "contains",
+              "value": "edit"
+            }
+          ]
+        },
+        {
+          "id": "create-second",
+          "given": {
+            "start-date": "2026-12-01",
+            "timezone": "Europe/Berlin",
+            "title": "Merry Christmas Mum",
+            "your-name": "Ella"
           },
-          {
-            "value": "America/New_York",
-            "label": "America/New_York"
-          },
-          {
-            "value": "America/Los_Angeles",
-            "label": "America/Los_Angeles"
-          },
-          {
-            "value": "Asia/Shanghai",
-            "label": "Asia/Shanghai"
-          },
-          {
-            "value": "Australia/Sydney",
-            "label": "Australia/Sydney"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Your two links: one share link (/c/{id}) for the recipient and one secret edit l"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Merry Christmas Mum"
+            },
+            {
+              "kind": "contains",
+              "value": "/c/"
+            },
+            {
+              "kind": "contains",
+              "value": "edit"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The form is filled in the browser; saving stores the calendar on the site's own Cloudflare storage under an unguessable id — no account is created."
     },
-    "acceptance": [
-      {
-        "id": "create-basic",
-        "given": {
-          "start-date": "2026-12-01",
-          "timezone": "Europe/London",
-          "title": "For Anna",
-          "your-name": "Tom"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "For Anna"
-          },
-          {
-            "kind": "contains",
-            "value": "/c/"
-          },
-          {
-            "kind": "contains",
-            "value": "edit"
-          }
-        ]
+    {
+      "id": "door-page-demo",
+      "title": "Example calendar (recipient door page)",
+      "jtbd": "Serves the recipient door page at /c/{id}: doors unlock one per day by the calendar's chosen time zone; a locked door shows its date and opens nothing; today's door shows its photo, message or embedded YouTube video.",
+      "inputs": [
+        {
+          "id": "door",
+          "kind": "select",
+          "label": "Door",
+          "options": [
+            {
+              "value": "1",
+              "label": "Door 1"
+            },
+            {
+              "value": "2",
+              "label": "Door 2"
+            },
+            {
+              "value": "3",
+              "label": "Door 3"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The opened door: a reveal card with the door's photo, message or embedded YouTub"
       },
-      {
-        "id": "create-second",
-        "given": {
-          "start-date": "2026-12-01",
-          "timezone": "Europe/Berlin",
-          "title": "Merry Christmas Mum",
-          "your-name": "Ella"
+      "acceptance": [
+        {
+          "id": "open-demo-door",
+          "given": {
+            "door": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "snowy walk"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Merry Christmas Mum"
+        {
+          "id": "open-demo-door-one",
+          "given": {
+            "door": "1"
           },
-          {
-            "kind": "contains",
-            "value": "/c/"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Door 1"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "On the home page this promise runs against the site's own filled example calendar, so a visitor can try the recipient experience before building; nothing the visitor does here is stored."
+    },
+    {
+      "id": "recipient-preview",
+      "title": "Recipient preview",
+      "jtbd": "Recipient preview in the editor: a preview mode with a date picker that opens any door exactly as its recipient will see it on that date in the calendar's time zone, before the share link is sent.",
+      "inputs": [
+        {
+          "id": "preview-date",
+          "kind": "text",
+          "label": "Preview date"
+        }
+      ],
+      "output": {
+        "label": "The door as your recipient sees it: the door's content for that date, or the loc"
+      },
+      "acceptance": [
+        {
+          "id": "preview-open-day",
+          "given": {
+            "preview-date": "2026-12-05"
           },
-          {
-            "kind": "contains",
-            "value": "edit"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "December 5"
+            },
+            {
+              "kind": "contains",
+              "value": "snowy walk"
+            }
+          ]
+        },
+        {
+          "id": "preview-locked-day",
+          "given": {
+            "preview-date": "2026-12-20"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "December 20"
+            },
+            {
+              "kind": "contains",
+              "value": "Locked"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Preview runs in the visitor's browser against the calendar being edited; nothing extra is stored."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Builds a 24-door advent calendar in the visitor's browser: name, unlock date and time zone, each door filled with a photo upload, a text message or a public YouTube link; saving returns one share link and one secret edit link.",
+      "Serves the recipient door page at /c/{id}: doors unlock one per day by the calendar's chosen time zone; a locked door shows its date and opens nothing; today's door shows its photo, message or embedded YouTube video.",
+      "Recipient preview in the editor: a preview mode with a date picker that opens any door exactly as its recipient will see it on that date in the calendar's time zone, before the share link is sent."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The form is filled in the browser; saving stores the calendar on the site's own Cloudflare storage under an unguessable id — no account is created."
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "door-page-demo",
-    "title": "Example calendar (recipient door page)",
-    "jtbd": "Serves the recipient door page at /c/{id}: doors unlock one per day by the calendar's chosen time zone; a locked door shows its date and opens nothing; today's door shows its photo, message or embedded YouTube video.",
-    "inputs": [
-      {
-        "id": "door",
-        "kind": "select",
-        "label": "Door",
-        "options": [
-          {
-            "value": "1",
-            "label": "Door 1"
-          },
-          {
-            "value": "2",
-            "label": "Door 2"
-          },
-          {
-            "value": "3",
-            "label": "Door 3"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "The opened door: a reveal card with the door's photo, message or embedded YouTub"
-    },
-    "acceptance": [
-      {
-        "id": "open-demo-door",
-        "given": {
-          "door": "3"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "snowy walk"
-          }
-        ]
-      },
-      {
-        "id": "open-demo-door-one",
-        "given": {
-          "door": "1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Door 1"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "On the home page this promise runs against the site's own filled example calendar, so a visitor can try the recipient experience before building; nothing the visitor does here is stored."
-  },
-  {
-    "id": "recipient-preview",
-    "title": "Recipient preview",
-    "jtbd": "Recipient preview in the editor: a preview mode with a date picker that opens any door exactly as its recipient will see it on that date in the calendar's time zone, before the share link is sent.",
-    "inputs": [
-      {
-        "id": "preview-date",
-        "kind": "text",
-        "label": "Preview date"
-      }
-    ],
-    "output": {
-      "label": "The door as your recipient sees it: the door's content for that date, or the loc"
-    },
-    "acceptance": [
-      {
-        "id": "preview-open-day",
-        "given": {
-          "preview-date": "2026-12-05"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "December 5"
-          },
-          {
-            "kind": "contains",
-            "value": "snowy walk"
-          }
-        ]
-      },
-      {
-        "id": "preview-locked-day",
-        "given": {
-          "preview-date": "2026-12-20"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "December 20"
-          },
-          {
-            "kind": "contains",
-            "value": "Locked"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Preview runs in the visitor's browser against the calendar being edited; nothing extra is stored."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Builds a 24-door advent calendar in the visitor's browser: name, unlock date and time zone, each door filled with a photo upload, a text message or a public YouTube link; saving returns one share link and one secret edit link.","Serves the recipient door page at /c/{id}: doors unlock one per day by the calendar's chosen time zone; a locked door shows its date and opens nothing; today's door shows its photo, message or embedded YouTube video.","Recipient preview in the editor: a preview mode with a date picker that opens any door exactly as its recipient will see it on that date in the calendar's time zone, before the share link is sent."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "b470f7619734c36b31ccab0c31e3ea1eef4461c0cb2c993a8e2c45e0e0414622",
   "assetPlan": [
-  {
-    "path": "/images/hero-candle-window.png",
-    "subject": "A festive evening shop window glowing with candles, figurines and wreaths",
-    "purpose": "",
-    "alt": "A festive window display with candles glowing in the evening",
-    "source": "https://images.pexels.com/photos/30535193/pexels-photo-30535193.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/festive-window-display-with-cozy-holiday-decor-30535193/",
-    "license": "pexels-license",
-    "attribution": "Primitive Spaces via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a dimmed, warm-toned backdrop panel behind the hero's headline column, cropped tall so the lit window reads as the page's one warm light; never full-blee",
-    "caption": "A door a day, from December 1st to Christmas Eve."
-  },
-  {
-    "path": "/images/parcel-paper-string.png",
-    "subject": "A parcel wrapped in kraft paper tied with twine and a small note",
-    "purpose": "",
-    "alt": "A parcel tied with string, wrapped as a gift",
-    "source": "https://images.pexels.com/photos/19363683/pexels-photo-19363683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/package-tied-with-string-19363683/",
-    "license": "pexels-license",
-    "attribution": "Flaneur via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed figure with caption and credit beside the three steps, like a gift photographed on a dark table.",
-    "caption": "A daily gift, wrapped once."
-  },
-  {
-    "path": "/images/phone-evening-light.png",
-    "subject": "Two hands holding a smartphone in evening light",
-    "purpose": "",
-    "alt": "Two hands holding a smartphone in dim evening light",
-    "source": "https://images.pexels.com/photos/6279114/pexels-photo-6279114.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/",
-    "license": "pexels-license",
-    "attribution": "Artem Podrez via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "One tall quiet photograph in the who-it-is-for row, the recipient's nightly moment set opposite the cards about couples, families and friends."
-  },
-  {
-    "path": "/images/street-lights-evening.png",
-    "subject": "A snowy city sidewalk at dusk under festive street lights",
-    "purpose": "",
-    "alt": "A snowy sidewalk under street lights in the evening",
-    "source": "https://images.pexels.com/photos/19792733/pexels-photo-19792733.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/sidewalk-in-snow-19792733/",
-    "license": "pexels-license",
-    "attribution": "Alin Serban via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "free-vs-paid",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A wide evening street scene set beside the free-vs-Classic cards, cropped to the lit pavement; a neutral scrim keeps any overlaying copy at contrast."
-  },
-  {
-    "path": "/images/hands-photo-prints.png",
-    "subject": "Hands holding a stack of small printed photographs over a table",
-    "purpose": "",
-    "alt": "Hands holding printed photos",
-    "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
-    "license": "pexels-license",
-    "attribution": "PNW Production via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "comparison",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed figure beside the what-the-price-is-measured-against prose: the material the digital doors carry."
-  },
-  {
-    "path": "/images/entities/door-photo.svg",
-    "subject": "Photo door",
-    "purpose": "",
-    "alt": "Photo door",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "door-photo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/door-text.svg",
-    "subject": "Message door",
-    "purpose": "",
-    "alt": "Message door",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "door-text",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/door-video.svg",
-    "subject": "Video door",
-    "purpose": "",
-    "alt": "Video door",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "door-video",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-calendars.svg",
-    "subject": "Calendars",
-    "purpose": "",
-    "alt": "Calendars",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-calendars",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-video.svg",
-    "subject": "Your own uploaded video doors",
-    "purpose": "",
-    "alt": "Your own uploaded video doors",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-video",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-audio.svg",
-    "subject": "Your own audio doors",
-    "purpose": "",
-    "alt": "Your own audio doors",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-audio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-password.svg",
-    "subject": "Password on the share link",
-    "purpose": "",
-    "alt": "Password on the share link",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-password",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-themes.svg",
-    "subject": "Premium themes, animations, music",
-    "purpose": "",
-    "alt": "Premium themes, animations, music",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-themes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-comments.svg",
-    "subject": "Recipient comments",
-    "purpose": "",
-    "alt": "Recipient comments",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-comments",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-free-doors.svg",
-    "subject": "Photo, text and public video doors",
-    "purpose": "",
-    "alt": "Photo, text and public video doors",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-free-doors",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-views.svg",
-    "subject": "View limit for recipients",
-    "purpose": "",
-    "alt": "View limit for recipients",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-views",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/online-advent-calendar.svg",
-    "subject": "Online Advent Calendar",
-    "purpose": "",
-    "alt": "Online Advent Calendar",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "online-advent-calendar",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/myadvent.svg",
-    "subject": "MyAdvent",
-    "purpose": "",
-    "alt": "MyAdvent",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "myadvent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/dailyreveal.svg",
-    "subject": "DailyReveal",
-    "purpose": "",
-    "alt": "DailyReveal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "dailyreveal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/advent-calendar-maker.svg",
-    "subject": "Advent Calendar Maker",
-    "purpose": "",
-    "alt": "Advent Calendar Maker",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "advent-calendar-maker",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/adventmyfriend.svg",
-    "subject": "AdventMyFriend",
-    "purpose": "",
-    "alt": "AdventMyFriend",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "adventmyfriend",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-candle-window.png",
+      "subject": "A festive evening shop window glowing with candles, figurines and wreaths",
+      "purpose": "",
+      "alt": "A festive window display with candles glowing in the evening",
+      "source": "https://images.pexels.com/photos/30535193/pexels-photo-30535193.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/festive-window-display-with-cozy-holiday-decor-30535193/",
+      "license": "pexels-license",
+      "attribution": "Primitive Spaces via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a dimmed, warm-toned backdrop panel behind the hero's headline column, cropped tall so the lit window reads as the page's one warm light; never full-blee",
+      "caption": "A door a day, from December 1st to Christmas Eve."
+    },
+    {
+      "path": "/images/parcel-paper-string.png",
+      "subject": "A parcel wrapped in kraft paper tied with twine and a small note",
+      "purpose": "",
+      "alt": "A parcel tied with string, wrapped as a gift",
+      "source": "https://images.pexels.com/photos/19363683/pexels-photo-19363683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/package-tied-with-string-19363683/",
+      "license": "pexels-license",
+      "attribution": "Flaneur via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure with caption and credit beside the three steps, like a gift photographed on a dark table.",
+      "caption": "A daily gift, wrapped once."
+    },
+    {
+      "path": "/images/phone-evening-light.png",
+      "subject": "Two hands holding a smartphone in evening light",
+      "purpose": "",
+      "alt": "Two hands holding a smartphone in dim evening light",
+      "source": "https://images.pexels.com/photos/6279114/pexels-photo-6279114.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/",
+      "license": "pexels-license",
+      "attribution": "Artem Podrez via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "One tall quiet photograph in the who-it-is-for row, the recipient's nightly moment set opposite the cards about couples, families and friends."
+    },
+    {
+      "path": "/images/street-lights-evening.png",
+      "subject": "A snowy city sidewalk at dusk under festive street lights",
+      "purpose": "",
+      "alt": "A snowy sidewalk under street lights in the evening",
+      "source": "https://images.pexels.com/photos/19792733/pexels-photo-19792733.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/sidewalk-in-snow-19792733/",
+      "license": "pexels-license",
+      "attribution": "Alin Serban via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-paid",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A wide evening street scene set beside the free-vs-Classic cards, cropped to the lit pavement; a neutral scrim keeps any overlaying copy at contrast."
+    },
+    {
+      "path": "/images/hands-photo-prints.png",
+      "subject": "Hands holding a stack of small printed photographs over a table",
+      "purpose": "",
+      "alt": "Hands holding printed photos",
+      "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
+      "license": "pexels-license",
+      "attribution": "PNW Production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "comparison",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure beside the what-the-price-is-measured-against prose: the material the digital doors carry."
+    },
+    {
+      "path": "/images/entities/door-photo.svg",
+      "subject": "Photo door",
+      "purpose": "",
+      "alt": "Photo door",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "door-photo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/door-text.svg",
+      "subject": "Message door",
+      "purpose": "",
+      "alt": "Message door",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "door-text",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/door-video.svg",
+      "subject": "Video door",
+      "purpose": "",
+      "alt": "Video door",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "door-video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-calendars.svg",
+      "subject": "Calendars",
+      "purpose": "",
+      "alt": "Calendars",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-calendars",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-video.svg",
+      "subject": "Your own uploaded video doors",
+      "purpose": "",
+      "alt": "Your own uploaded video doors",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-audio.svg",
+      "subject": "Your own audio doors",
+      "purpose": "",
+      "alt": "Your own audio doors",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-audio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-password.svg",
+      "subject": "Password on the share link",
+      "purpose": "",
+      "alt": "Password on the share link",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-password",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-themes.svg",
+      "subject": "Premium themes, animations, music",
+      "purpose": "",
+      "alt": "Premium themes, animations, music",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-themes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-comments.svg",
+      "subject": "Recipient comments",
+      "purpose": "",
+      "alt": "Recipient comments",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-comments",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-free-doors.svg",
+      "subject": "Photo, text and public video doors",
+      "purpose": "",
+      "alt": "Photo, text and public video doors",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-free-doors",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-views.svg",
+      "subject": "View limit for recipients",
+      "purpose": "",
+      "alt": "View limit for recipients",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-views",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/online-advent-calendar.svg",
+      "subject": "Online Advent Calendar",
+      "purpose": "",
+      "alt": "Online Advent Calendar",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "online-advent-calendar",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/myadvent.svg",
+      "subject": "MyAdvent",
+      "purpose": "",
+      "alt": "MyAdvent",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "myadvent",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/dailyreveal.svg",
+      "subject": "DailyReveal",
+      "purpose": "",
+      "alt": "DailyReveal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "dailyreveal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/advent-calendar-maker.svg",
+      "subject": "Advent Calendar Maker",
+      "purpose": "",
+      "alt": "Advent Calendar Maker",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "advent-calendar-maker",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/adventmyfriend.svg",
+      "subject": "AdventMyFriend",
+      "purpose": "",
+      "alt": "AdventMyFriend",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "adventmyfriend",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#153026;--surface:#1e4033;--surface2:#2a4d3d;--text:#f4eddb;--accent:#e6a83c;--secondary:#a8cbb4;--accent-ink:#f4eddb;--brass-ink:#2b1c04;--edge:#7fa691;--radius-card:14px;--radius-control:8px;--max-width:1160px} html{background:var(--background);color:var(--text)} body{font-family:Karla,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;max-width:var(--max-width);margin:0 auto;padding:0 24px} h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:500;letter-spacing:-0.01em;text-wrap:balance} p,li,figcaption{text-wrap:pretty} a{color:var(--accent)} :focus-visible{outline:2px solid var(--accent);outline-offset:2px} .btn-primary{background:var(--accent);color:var(--brass-ink);border:0;border-radius:var(--radius-control);min-height:48px;padding:12px 28px;font-weight:700;font-size:16px;cursor:pointer} .btn-primary:hover{background:#f0b652} .btn-primary:active{background:#d2952e} .btn-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed} .quiet{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:4px} .quiet:hover{color:#f0b652;text-decoration-thickness:2px} .quiet:active{color:#d2952e} .field{background:var(--background);border:1.5px solid var(--edge);border-radius:var(--radius-control);color:var(--text);min-height:44px;padding:10px 14px;font:inherit} .field:hover{border-color:#a5c6b5} .field:focus{border-color:var(--accent);outline:none} .field[aria-invalid='true']{border-color:#d07a5f} .fieldmsg{font-size:13px;color:#e8a08c} .selectwrap{position:relative} .selectwrap select{appearance:none;padding-right:36px;width:100%} .selectwrap::after{content:\"\";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid #f4eddb;border-bottom:1.5px solid #f4eddb;transform:translateY(-70%) rotate(45deg);pointer-events:none} .mini{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px} .door{min-width:0;overflow:hidden;aspect-ratio:1;border-radius:6px;background:var(--surface2);color:var(--secondary);display:grid;place-items:center;font-size:12px} .door[data-filled='true']{color:var(--text)} .door.open{background:var(--accent);color:var(--brass-ink);font-weight:700} .tablewrap{border-radius:var(--radius-card);overflow:hidden} .tablewrap table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px} th,td{text-align:left;padding:12px 16px} th{color:var(--secondary);font-size:13px;font-weight:700} @media (max-width:900px){:root{--radius-card:12px} body{padding:0 16px} .brand-word{font-size:14px;max-width:120px} nav ul{flex-wrap:wrap;gap:12px 16px} .stage{grid-template-columns:1fr} .heroCol img{height:140px;object-fit:cover} .heroCap{display:none} .fields{grid-template-columns:1fr} .tablewrap{overflow-x:auto} .sec-grid{grid-template-columns:1fr} .cards{grid-template-columns:1fr} footer{grid-template-columns:1fr;background:var(--surface);border-radius:var(--radius-card);padding:24px;margin-top:32px} .steps li{padding:12px 0} .mini{grid-template-columns:repeat(8,minmax(0,1fr))}} @media (max-width:430px){.mini{grid-template-columns:repeat(6,minmax(0,1fr))}} @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important;animation:none !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "calendar-builder",
-    "door-page-demo",
-    "recipient-preview"
+    "executableCapabilityIds": [
+      "calendar-builder",
+      "door-page-demo",
+      "recipient-preview"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"],
   "ogImage": "/images/hero-candle-window.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Comparison",
-        "href": "/advent-calendar-comparison/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Comparison",
+          "href": "/advent-calendar-comparison/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Online Advent Calendar is an independent site run by its owner, not affiliated with MyAdvent, DailyReveal, Advent Calendar Maker or AdventMyFriend. Competitor prices on the comparison page were read on the makers' own pages on 2 December 2026.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Online Advent Calendar is an independent site run by its owner, not affiliated with MyAdvent, DailyReveal, Advent Calendar Maker or AdventMyFriend. Competitor prices on the comparison page were read on the makers' own pages on 2 December 2026."
 }

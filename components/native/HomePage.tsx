@@ -82,7 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
     "how-it-works": (s) => (
-      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+      <div className="steps-wrap">
         <ol className="steps">
           {(s.steps ?? []).map((st) => (
             <li key={st.title} className="step">
@@ -159,20 +159,26 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <section className="stage" id="maker">
           <div className="ss-container stage-grid">
-            <div className="heroCol">
-              <div className="inner">
-                <h1 className="hero-title">{content.h1}</h1>
-                <p className="lead"><Rich text={content.heroText} /></p>
-              </div>
+            <div className="heroTop">
+              <h1 className="hero-title">{content.h1}</h1>
+              <p className="lead"><Rich text={content.heroText} /></p>
+            </div>
+            <div className="heroSide">
               <img src="/images/hero-candle-window.png" alt={content.hero?.alt ?? "A candle-lit window at dusk"} className="hero-img" />
               <p className="quiet figure-credit hero-credit">{content.hero?.credit}</p>
             </div>
             <div className="tool">
               <h2 className="tool-heading">{strings.builderHeading}</h2>
               <AdventBuilder strings={strings} />
-              <div className="mini-stage">
-                <DoorCalendarDemo />
-              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-section demo-section" id="demo">
+          <div className="ss-container">
+            <h2>What a finished calendar looks like</h2>
+            <div className="mini-stage">
+              <DoorCalendarDemo />
             </div>
           </div>
         </section>
