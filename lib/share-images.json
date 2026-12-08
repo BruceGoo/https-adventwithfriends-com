@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-candle-window.png": {
+    "src": "/images/derived/share/hero-candle-window.fd396a08.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "fd396a08cc0160f7d0d3b10d7573c5c32afe97cce2f029a4f20e39d21785fa69"
+  }
+}

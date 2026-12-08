@@ -1,0 +1,222 @@
+import Link from "next/link";
+import AdventBuilder from "@/components/native/advent/AdventBuilder";
+import DoorCalendarDemo from "@/components/site/DoorDemo";
+import { Rich } from "@/components/site/Prose";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+import type { NativeRouteProps } from "@/components/native/registry";
+
+type Step = { title: string; body: string };
+type Item = { title: string; body: string };
+type Table = {
+  caption: string;
+  columns: string[];
+  rows: Array<{ cells: string[]; status?: string; recordKey?: string; observedAt?: string }>;
+  lastCheckedAt?: string;
+};
+type Section = {
+  id: string;
+  title: string;
+  body?: string;
+  steps?: Step[];
+  items?: Item[];
+  table?: Table;
+  image?: { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string };
+};
+
+function Figure({ image }: { image: NonNullable<Section["image"]> }) {
+  return (
+    <figure className="door-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+      {image.credit && image.sourceUrl ? (
+        <figcaption className="quiet figure-credit">
+          Photo:{" "}
+          <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+            {image.credit}
+          </a>
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+function TableBlock({ table }: { table: Table }) {
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.cells.map((cell, j) => (
+                <td key={j}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {table.lastCheckedAt ? (
+        <p className="quiet table-checked">
+          Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> against the live tool.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
+  const sections = content.sections as Section[];
+
+  const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
+    "how-it-works": (s) => (
+      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+        <ol className="steps">
+          {(s.steps ?? []).map((st) => (
+            <li key={st.title} className="step">
+              <h3>{st.title}</h3>
+              <p className="quiet">{st.body}</p>
+            </li>
+          ))}
+        </ol>
+        {s.image ? <Figure image={s.image} /> : null}
+      </div>
+    ),
+    "door-ideas": (s) => (
+      <>
+        <p className="section-lead quiet"><Rich text={s.body} /></p>
+        <div className="sec-grid">
+          <div className="cards">
+            {(s.items ?? []).map((it) => (
+              <div key={it.title} className="card">
+                <h3>{it.title}</h3>
+                <p className="quiet">{it.body}</p>
+              </div>
+            ))}
+          </div>
+          {s.table ? <TableBlock table={s.table} /> : null}
+        </div>
+      </>
+    ),
+    "who-it-is-for": (s) => (
+      <>
+        <p className="section-lead quiet"><Rich text={s.body} /></p>
+        <div className="cards three">
+          {(s.items ?? []).map((it) => (
+            <div key={it.title} className="card">
+              <h3>{it.title}</h3>
+              <p className="quiet">{it.body}</p>
+            </div>
+          ))}
+        </div>
+      </>
+    ),
+    "free-vs-paid": (s) => (
+      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+        <div>
+          <div className="card">
+            <h3>The free calendar</h3>
+            <p className="quiet"><Rich text={s.body} /></p>
+          </div>
+          {(s.items ?? []).map((it) => (
+            <div key={it.title} className="card paid-card">
+              <h3>{it.title}</h3>
+              <p className="quiet">{it.body}</p>
+              <Link href="/pricing/" className="linkrow">
+                See Classic on the pricing page →
+              </Link>
+            </div>
+          ))}
+        </div>
+        {s.image ? <Figure image={s.image} /> : null}
+      </div>
+    ),
+    "start-tonight": (s) => (
+      <div className="closing-inner">
+        <p><Rich text={s.body} /></p>
+        <Link href="#maker" className="linkrow closing-link">
+          Build the calendar now →
+        </Link>
+      </div>
+    ),
+  };
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <section className="stage" id="maker">
+          <div className="ss-container stage-grid">
+            <div className="heroCol">
+              <div className="inner">
+                <h1 className="hero-title">{content.h1}</h1>
+                <p className="lead"><Rich text={content.heroText} /></p>
+              </div>
+              <img src="/images/hero-candle-window.png" alt={content.hero?.alt ?? "A candle-lit window at dusk"} className="hero-img" />
+              <p className="quiet figure-credit hero-credit">{content.hero?.credit}</p>
+            </div>
+            <div className="tool">
+              <h2 className="tool-heading">{strings.builderHeading}</h2>
+              <AdventBuilder strings={strings} />
+              <div className="mini-stage">
+                <DoorCalendarDemo />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {sections.map((s) => (
+          <section key={s.id} id={s.id} className="home-section">
+            <div className="ss-container">
+              <h2>{s.title}</h2>
+              {sectionMarkup[s.id]?.(s) ?? (
+                <>
+                  <Rich text={s.body ?? ""} />
+                  <div className="cards">
+                    {(s.items ?? []).map((it) => (
+                      <div key={it.title} className="card">
+                        <h3>{it.title}</h3>
+                        <p className="quiet">{it.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        ))}
+
+        <section className="home-section faq-section" id="faq">
+          <div className="ss-container">
+            <h2>Frequently asked questions</h2>
+            <div className="faq-list">
+              {(content.faq ?? []).map((f) => (
+                <details key={f.question} className="faq">
+                  <summary>{f.question}</summary>
+                  <p className="quiet">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+            <p className="quiet closing-echo">
+              Ready to give one?{" "}
+              <a href="#maker">Build your advent calendar above</a>.
+            </p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

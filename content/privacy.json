@@ -30,6 +30,11 @@
       "body": "A recipient who opens your share link sees the calendar's doors on their unlock dates and nothing else: no maker identity beyond what you wrote in the calendar, no other visitor's activity. A locked door shows its date and opens nothing."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "When you add a photo to a door, the picture is uploaded to the operator's own storage (Cloudflare R2) so your calendar's recipients can see it. Photos are stored only for as long as your calendar exists, are served only to people holding your calendar's share link, and are deleted with the calendar when you ask us to remove it via the contact page."
+    },
+    {
       "id": "your-choices",
       "title": "Your choices and requests",
       "body": "You can stop sharing by keeping the share link private, and you can ask for a calendar to be deleted through the form on the contact page; include the share or edit link so the right calendar is found. Questions about this policy go through the same form."

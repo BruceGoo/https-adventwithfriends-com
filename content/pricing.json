@@ -43,7 +43,8 @@
           {
             "cells": [
               "Calendars",
-              "1"
+              "1",
+              "up to 3"
             ],
             "status": "working",
             "recordKey": "limit-calendars",
@@ -52,7 +53,8 @@
           {
             "cells": [
               "Your own uploaded video doors",
-              "—"
+              "—",
+              "up to 250 MB"
             ],
             "status": "working",
             "recordKey": "limit-video",
@@ -61,7 +63,8 @@
           {
             "cells": [
               "Your own audio doors",
-              "—"
+              "—",
+              "up to 50 MB"
             ],
             "status": "working",
             "recordKey": "limit-audio",
@@ -70,7 +73,8 @@
           {
             "cells": [
               "Password on the share link",
-              "—"
+              "—",
+              "yes"
             ],
             "status": "working",
             "recordKey": "limit-password",
@@ -79,7 +83,8 @@
           {
             "cells": [
               "Premium themes, animations, music",
-              "—"
+              "—",
+              "all of them"
             ],
             "status": "working",
             "recordKey": "limit-themes",
@@ -88,7 +93,8 @@
           {
             "cells": [
               "Recipient comments",
-              "—"
+              "—",
+              "yes"
             ],
             "status": "working",
             "recordKey": "limit-comments",
@@ -97,6 +103,7 @@
           {
             "cells": [
               "Photo, text and public video doors",
+              "yes",
               "yes"
             ],
             "status": "working",
@@ -106,6 +113,7 @@
           {
             "cells": [
               "View limit for recipients",
+              "none",
               "none"
             ],
             "status": "working",

@@ -273,10 +273,11 @@ async function handleCreateCalendar(request, env) {
   const id = randomHex(4); // 8 hex chars, like the contract's abc123 sample
   const edit_token = randomHex(16);
   const classic = body.classic === true ? 1 : 0;
+  const creator = typeof body.creator === "string" ? body.creator.trim().slice(0, 60) || null : null;
   const expires_at = classic ? null : new Date(`${new Date(v.unlock_date).getUTCFullYear() + 1}-01-31T23:59:59Z`).toISOString();
   const stmts = [
-    env.DB.prepare("INSERT INTO calendars (id, name, timezone, unlock_date, edit_token_hash, classic, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(id, v.name, v.timezone, v.unlock_date, await sha256Hex(edit_token), classic, nowIso(), expires_at),
+    env.DB.prepare("INSERT INTO calendars (id, name, creator, timezone, unlock_date, edit_token_hash, classic, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, v.name, creator, v.timezone, v.unlock_date, await sha256Hex(edit_token), classic, nowIso(), expires_at),
   ];
   const doorRows = v.doors.map((d, i) => ({ n: i + 1, d }));
   for (const { n, d } of doorRows) {
@@ -312,6 +313,7 @@ function calendarResponse(cal, doors, unlocked, withContent = false) {
   return {
     id: cal.id,
     name: cal.name,
+    creator: cal.creator ?? null,
     timezone: cal.timezone,
     unlock_date: cal.unlock_date,
     classic: cal.classic === 1,
@@ -455,6 +457,16 @@ async function handleGetMedia(request, env, keyRaw) {
   const cal = await env.DB.prepare("SELECT id, password_hash, expires_at FROM calendars WHERE id = ?").bind(id).first();
   if (!cal) return errorJson("Not found.", 404);
   if (cal.password_hash && getCookie(request, `unlock_${id}`) !== (await hmacHex(cal.password_hash, id))) return errorJson("This calendar is locked. Enter its password first.", 401);
+  // The example calendar's own images ship with the site (public/images/),
+  // not in R2: 'view/static/<file>' serves the asset by that name.
+  if (key.startsWith("view/static/")) {
+    const asset = await env.ASSETS.fetch(new URL(`/images/${key.slice("view/static/".length)}`, request.url));
+    if (asset.ok) {
+      const headers = new Headers(asset.headers);
+      headers.set("Cache-Control", "public, max-age=86400");
+      return new Response(asset.body, { headers });
+    }
+  }
   const object = await env.MEDIA.get(key);
   if (!object) return errorJson("Not found.", 404);
   const headers = new Headers();
@@ -733,10 +745,25 @@ function pickExtras(payload) {
  * (the build check's own local run, a brand-new database) may not have them
  * applied yet — make the schema self-healing so the API never 500s on a
  * missing table. Shapes match migrations/001_init.sql + 002. */
+// The example calendar 'view' — see migrations/003_example_calendar.sql. The
+// schema self-heal covers tables only, so fresh databases get the seed here.
+const EXAMPLE_CALENDAR_SQL = `
+INSERT OR IGNORE INTO calendars (id, name, unlock_date, timezone, edit_token_hash, password_hash, classic, created_at, expires_at)
+VALUES ('view', 'The Example Advent Calendar', '2026-11-01', 'UTC',
+        'b9f6e2b2f2f8f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2f6f2',
+        NULL, 0, '2026-12-01T00:00:00.000Z', NULL);
+UPDATE doors SET kind='message', media_key=NULL,
+  message='First snowy walk of the season — boots by the door, cocoa after.'
+  WHERE calendar_id='view' AND n=3;
+UPDATE doors SET message='Day five: a snowy walk through the old town at dusk, and the wreath is finally up. Come in from the cold.'
+  WHERE calendar_id='view' AND n=5;
+`;
+
 const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS calendars (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
+  creator TEXT,
   unlock_date TEXT NOT NULL,
   timezone TEXT NOT NULL DEFAULT 'UTC',
   edit_token_hash TEXT NOT NULL,
@@ -797,11 +824,17 @@ export function ensureSchema(env) {
     // TABLE as its own prepared statement in one batch instead.
     ready = env.DB
       .batch(
-        SCHEMA_SQL.split(";")
+        [...SCHEMA_SQL.split(";"), ...EXAMPLE_CALENDAR_SQL.split(";")]
           .map((s) => s.trim())
           .filter(Boolean)
           .map((s) => env.DB.prepare(s))
-      ).catch((err) => {
+      )
+      .then(() =>
+        // Older databases lack the creator column; a duplicate-column error
+        // here simply means the schema is already current.
+        env.DB.prepare("ALTER TABLE calendars ADD COLUMN creator TEXT").run().catch(() => {})
+      )
+      .catch((err) => {
       schemaCache.delete(env.DB);
       throw err;
     });
