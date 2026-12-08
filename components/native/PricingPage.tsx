@@ -5,11 +5,20 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Item = { title: string; body: string };
+type PlanCta = { label: string; href: string };
+type Plan = Item & {
+  badge?: string;
+  featured?: boolean;
+  features?: string[];
+  cta?: PlanCta;
+  note?: string;
+  terms?: string;
+};
 type Section = {
   id: string;
   title: string;
   body?: string;
-  items?: Item[];
+  items?: (Item | Plan)[];
   table?: {
     caption: string;
     columns: string[];
@@ -19,10 +28,16 @@ type Section = {
   image?: { src: string; alt: string; credit?: string; sourceUrl?: string };
 };
 
+function planNamePrice(title: string): { name: string; price: string } {
+  const dash = title.indexOf(" — ");
+  if (dash === -1) return { name: title, price: "" };
+  return { name: title.slice(0, dash), price: title.slice(dash + 3) };
+}
+
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = content.sections as Section[];
   const plans = sections.find((s) => s.id === "plans");
-  const planCards = (plans?.items ?? []) as Item[];
+  const planCards = (plans?.items ?? []).filter((i): i is Plan => "featured" in i || "badge" in i);
 
   return (
     <>
@@ -45,19 +60,39 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <h2>{s.title}</h2>
                   <p className="section-lead quiet"><Rich text={s.body} /></p>
                   <div className="plan-grid">
-                    {planCards.map((p, i) => (
-                      <div key={p.title} className={i === 1 ? "card plan-card featured" : "card plan-card"}>
-                        <h3>{p.title}</h3>
-                        <p className="plan-body">
-                          <Rich text={p.body} />
+                    {planCards.map((p) => {
+                      const { name, price } = planNamePrice(p.title);
+                      const sp = price.indexOf(" ");
+                      const amount = sp === -1 ? price : price.slice(0, sp);
+                      const period = sp === -1 ? "" : price.slice(sp + 1);
+                      return (
+                      <div
+                        key={p.title}
+                        className={p.featured ? "card plan-card plan-featured" : "card plan-card"}
+                      >
+                        {p.badge ? <p className="plan-badge">{p.badge}</p> : null}
+                        <h3>{name}</h3>
+                        <p className="plan-price">
+                          {amount}
+                          {period ? <span className="plan-period"> {period}</span> : null}
                         </p>
-                        {i === 0 ? (
-                          <Link href="/#maker" className="btn-primary plan-btn">
-                            Build a calendar free
+                        <p className="plan-lead"><Rich text={p.body} /></p>
+                        {p.features?.length ? (
+                          <ul>
+                            {p.features.map((f) => (
+                              <li key={f}>{f}</li>
+                            ))}
+                          </ul>
+                        ) : null}
+                        {p.cta ? (
+                          <Link href={p.cta.href} className="btn btn-primary plan-btn">
+                            {p.cta.label}
                           </Link>
-                        ) : (
-                          <p className="quiet plan-soon">Classic is coming soon — the calendar you build today keeps working, and there is nothing to buy yet.</p>
-                        )}
+                        ) : null}
+                        {p.note ? (
+                          <p className="quiet plan-note"><Rich text={p.note} /></p>
+                        ) : null}
+                        {p.terms ? <p className="plan-terms">{p.terms}</p> : null}
                       </div>
                     ))}
                   </div>
@@ -86,11 +121,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           ))}
                         </tbody>
                       </table>
-                      {plans.table.lastCheckedAt ? (
-                        <p className="quiet table-date">
-                          What the tool does today, checked <time dateTime={plans.table.lastCheckedAt}>{plans.table.lastCheckedAt}</time>.
-                        </p>
-                      ) : null}
                     </div>
                   ) : null}
                 </div>
@@ -126,15 +156,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <div className="ss-container">
                 <h2>{s.title}</h2>
                 <p className="section-lead quiet"><Rich text={s.body} /></p>
-                <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
-                  <div className="cards">
-                    {(s.items ?? []).map((it) => (
-                      <div key={it.title} className="card">
-                        <h3>{it.title}</h3>
-                        <p className="quiet">{it.body}</p>
-                      </div>
-                    ))}
-                  </div>
+                <div className={s.items?.length ? "sec-grid" : undefined} style={s.items?.length ? { gridTemplateColumns: "7fr 5fr" } : undefined}>
+                  {s.items?.length ? (
+                    <div className="cards">
+                      {(s.items ?? []).map((it) => (
+                        <div key={it.title} className="card">
+                          <h3>{it.title}</h3>
+                          <p className="quiet">{it.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                   {s.image ? (
                     <figure className="door-figure">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

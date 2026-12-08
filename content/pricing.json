@@ -23,11 +23,29 @@
       "items": [
         {
           "title": "Free — $0",
-          "body": "For your first calendar, with no account needed. One complete 24-door calendar with photo and text doors, plus video doors via public YouTube links. Recipients open with no view limit and your calendar shows no ads. The first screen of the home page is the tool — start there."
+          "body": "For your first calendar, with no account needed. One complete 24-door calendar with photo and text doors, plus video doors via public YouTube links. Recipients open with no view limit and your calendar shows no ads. The first screen of the home page is the tool — start there.",
+          "badge": "Works today",
+          "featured": true,
+          "features": [
+            "Photo and message doors",
+            "Video doors from public YouTube links",
+            "No view limit, no ads"
+          ],
+          "cta": { "label": "Build a calendar free", "href": "/#maker" }
         },
         {
           "title": "Classic — $9.99 once",
-          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry. One-time per calendar, refunds honoured under our refund policy."
+          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry. One-time per calendar, refunds honoured under our refund policy.",
+          "badge": "Coming soon",
+          "features": [
+            "Uploaded video doors — 250 MB each",
+            "Audio recordings — 50 MB each",
+            "Password on the share link",
+            "Premium themes, animations, calendar music",
+            "Comments, up to 3 calendars"
+          ],
+          "note": "Classic has not launched yet, so there is nothing to buy today. Build the calendar free now; when Classic arrives, the same calendar upgrades in place and the share link keeps working.",
+          "terms": "One-time payment, never a subscription."
         }
       ],
       "table": {
@@ -44,8 +62,7 @@
               "up to 3"
             ],
             "status": "working",
-            "recordKey": "limit-calendars",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-calendars"
           },
           {
             "cells": [
@@ -54,8 +71,7 @@
               "up to 250 MB"
             ],
             "status": "working",
-            "recordKey": "limit-video",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-video"
           },
           {
             "cells": [
@@ -64,8 +80,7 @@
               "up to 50 MB"
             ],
             "status": "working",
-            "recordKey": "limit-audio",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-audio"
           },
           {
             "cells": [
@@ -74,8 +89,7 @@
               "yes"
             ],
             "status": "working",
-            "recordKey": "limit-password",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-password"
           },
           {
             "cells": [
@@ -84,8 +98,7 @@
               "all of them"
             ],
             "status": "working",
-            "recordKey": "limit-themes",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-themes"
           },
           {
             "cells": [
@@ -94,8 +107,7 @@
               "yes"
             ],
             "status": "working",
-            "recordKey": "limit-comments",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-comments"
           },
           {
             "cells": [
@@ -104,8 +116,7 @@
               "yes"
             ],
             "status": "working",
-            "recordKey": "limit-free-doors",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-free-doors"
           },
           {
             "cells": [
@@ -114,11 +125,9 @@
               "none"
             ],
             "status": "working",
-            "recordKey": "limit-views",
-            "observedAt": "2026-12-02"
+            "recordKey": "limit-views"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {
@@ -135,7 +144,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions above are the ones buyers ask before paying. Anything about how the tool itself works is answered on the home page, where the calendar is built."
+      "body": "The questions below are the ones buyers ask before paying. Anything about how the tool itself works is answered on the home page, where the calendar is built."
     }
   ],
   "faq": [
