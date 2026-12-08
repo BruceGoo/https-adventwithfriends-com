@@ -728,7 +728,7 @@ export default function AdventBuilder({
         data-capability="recipient-preview"
         data-operation="preview"
         data-tool-id="recipient-preview"
-        data-state={preview ? (preview.state === "invalid" ? "error" : "ready") : "empty"}
+        data-state={preview ? (preview.state === "invalid" ? "error" : "success") : "empty"}
       >
         <h4 className="builder-fill-label">{strings.previewHeading}</h4>
         <div className="door-editor-row">
@@ -747,7 +747,7 @@ export default function AdventBuilder({
             {strings.previewDateHint}
           </p>
         </div>
-        <div data-tool-output data-state={preview ? (preview.state === "invalid" ? "error" : "ready") : "empty"}>
+        <div data-tool-output data-state={preview ? (preview.state === "invalid" ? "error" : "success") : "empty"}>
           {preview ? (
             preview.state === "invalid" ? (
               <p className="tool-error" role="alert">

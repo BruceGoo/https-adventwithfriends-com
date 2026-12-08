@@ -46,7 +46,7 @@ export default function DoorCalendarDemo() {
       data-capability="door-page-demo"
       data-operation="open-door"
       data-tool-id="door-page-demo"
-      data-state={revealed ? "done" : "ready"}
+      data-state={revealed ? "success" : "ready"}
       data-demo-today={DEMO_TODAY}
     >
       <p className="door-demo-head">
@@ -70,11 +70,11 @@ export default function DoorCalendarDemo() {
             </option>
           ))}
         </select>
-        <button type="button" className="btn btn-secondary" onClick={open} data-door-open>
+        <button type="button" className="btn btn-secondary" onClick={open} data-door-open data-jtbd-action="open-door">
           {strings.demoOpenDoor}
         </button>
       </div>
-      <div className="door-demo-reveal" data-tool-output data-shipsite-result data-tool-id="door-page-demo" data-state={shown ? "ready" : "empty"}>
+      <div className="door-demo-reveal" data-tool-output data-shipsite-result data-state={shown ? "success" : "empty"}>
         {shown ? (
           <>
             <h3>{formatMessage("{name} {n}", { name: strings.door, n: revealed ?? 0 })}</h3>
