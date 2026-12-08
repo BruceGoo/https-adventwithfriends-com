@@ -94,7 +94,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         ) : null}
                         {p.terms ? <p className="plan-terms">{p.terms}</p> : null}
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                   {plans?.table ? (
                     <div className="table-wrap">
