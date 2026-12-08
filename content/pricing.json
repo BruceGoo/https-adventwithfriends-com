@@ -10,12 +10,9 @@
       "primary": false
     },
     {
-      "label": "Unlock Classic — $9.99 once",
+      "label": "Classic — coming soon, $9.99 once",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "classic",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
@@ -144,7 +141,7 @@
   "faq": [
     {
       "question": "How is Classic charged?",
-      "answer": "Once, $9.99 per calendar, through secure checkout. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
+      "answer": "Once, $9.99 per calendar, when Classic launches. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
     },
     {
       "question": "What happens if I already sent the free link and then buy Classic?",
