@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – Online Advent Calendar, One-Time Per Calendar",
-      "description": "One clear price: build and share a full advent calendar free, no account. Classic unlocks video and audio doors, a password, themes and 3 calendars for $9.99 once.",
+      "title": "Online Advent Calendar Pricing – Free and Classic Plans",
+      "description": "Online advent calendar pricing: build and share a full calendar free with no account, or unlock Classic's video and audio doors, password and themes for $9.99 once.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
