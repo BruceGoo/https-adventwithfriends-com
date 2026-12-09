@@ -31,6 +31,23 @@ function LegalDoc({ content, config, echo }: NativeRouteProps & { echo?: React.R
                     <Rich text={s.body} />
                   </p>
                 ) : null}
+                {s.table ? (
+                  <div className="table-wrap">
+                    <table className="ss-table">
+                      {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                      <tbody>
+                        {s.table.rows.map((row, i) => (
+                          <tr key={i}>
+                            <th scope="row">{row.cells[0]}</th>
+                            {row.cells.slice(1).map((cell, j) => (
+                              <td key={j}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 {s.items ? (
                   <ul className="legal-points">
                     {s.items.map((it) => (
@@ -109,8 +126,7 @@ export function RefundPage(props: NativeRouteProps) {
       {...props}
       echo={
         <p className="quiet">
-          To ask for a refund, use the <Link href="/contact/">contact form</Link> with the calendar&apos;s share link. To
-          start a calendar first, use the <Link href="/#maker">free maker</Link>.
+          To start a calendar first, use the <Link href="/#maker">free maker</Link>.
         </p>
       }
     />

@@ -172,7 +172,7 @@
     },
     {
       "question": "What does a paid calendar cost, compared across these tools?",
-      "answer": "As of 2 December 2026: $9.99 once for the Classic plan here, €5.99 for MyAdvent Pro, €11.99 for Pro+, and from €3.90 for DailyReveal. All are one-time charges per calendar, not subscriptions. Advent Calendar Maker's Premium price sits on its own pricing page."
+      "answer": "Every figure sits in the dated table above and in the pay-once section of this page: each of them is a one-time charge per calendar, not a subscription, with the date it was checked. Advent Calendar Maker's Premium price sits on its own pricing page."
     },
     {
       "question": "Do doors open at the same time everywhere in the world?",
@@ -215,7 +215,7 @@
             "name": "What does a paid calendar cost, compared across these tools?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As of 2 December 2026: $9.99 once for the Classic plan here, €5.99 for MyAdvent Pro, €11.99 for Pro+, and from €3.90 for DailyReveal. All one-time per calendar."
+              "text": "All five tools sell one-time charges per calendar, not subscriptions; the dated table above lists each price with the date it was checked. Advent Calendar Maker's Premium price sits on its own pricing page."
             }
           }
         ]
