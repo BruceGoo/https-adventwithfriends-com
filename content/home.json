@@ -79,8 +79,7 @@
               "the photo, from that day's date onward"
             ],
             "status": "working",
-            "recordKey": "door-photo",
-            "observedAt": "2026-12-02"
+            "recordKey": "door-photo"
           },
           {
             "cells": [
@@ -89,8 +88,7 @@
               "the note, readable once the day arrives"
             ],
             "status": "working",
-            "recordKey": "door-text",
-            "observedAt": "2026-12-02"
+            "recordKey": "door-text"
           },
           {
             "cells": [
@@ -99,11 +97,9 @@
               "the video playing on the door page"
             ],
             "status": "working",
-            "recordKey": "door-video",
-            "observedAt": "2026-12-02"
+            "recordKey": "door-video"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {
