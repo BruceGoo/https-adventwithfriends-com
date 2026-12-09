@@ -59,10 +59,6 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
 
         <section className="section closing-section">
           <div className="ss-container closing-inner">
-            <p>
-              When you know what will go behind each door, the maker on the homepage builds it — and if you are still
-              choosing between makers, the five-maker comparison has the details.
-            </p>
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
             </Link>

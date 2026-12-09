@@ -28,11 +28,16 @@ export function Rich({ text }: { text?: string | null }) {
 }
 
 export function SectionBody({ section }: { section: PageSection }) {
+  // A body may carry more than one paragraph, separated by a blank line;
+  // render each as its own paragraph.
+  const paragraphs = (section.body ?? "").split("\n\n").filter((p) => p.trim().length > 0);
   return (
     <div className="prose">
-      <p>
-        <Rich text={section.body} />
-      </p>
+      {paragraphs.map((p, i) => (
+        <p key={i}>
+          <Rich text={p} />
+        </p>
+      ))}
     </div>
   );
 }
