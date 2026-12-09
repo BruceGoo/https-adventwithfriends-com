@@ -24,7 +24,16 @@
     {
       "id": "paid-plans",
       "title": "Paid plans and payment",
-      "body": "The free tool needs no payment. The Classic plan is a one-time payment of $9.99 per calendar; it is not a subscription and nothing renews. Its limits are stated on the pricing page. Payments are handled by Stripe, and we never see your card details."
+      "body": "The free tool needs no payment. The Classic plan is the paid one; its limits are stated on the pricing page.",
+      "table": {
+        "caption": "The Classic plan's payment facts",
+        "columns": ["Fact", "Classic"],
+        "rows": [
+          { "cells": ["Price", "one-time $9.99 per calendar"] },
+          { "cells": ["Renewal", "none — not a subscription, nothing renews"] },
+          { "cells": ["Payment", "handled by Stripe; we never see your card details"] }
+        ]
+      }
     },
     {
       "id": "availability",

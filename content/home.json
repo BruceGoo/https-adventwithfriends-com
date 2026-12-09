@@ -48,20 +48,8 @@
       "body": "A door can hold three things, and the best calendars mix all of them. If you are short on advent calendar ideas, these are the ones gift-givers fill first.",
       "items": [
         {
-          "title": "Photo doors",
-          "body": "A picture a day: last year's trip, the two of you, the dog in a santa hat. Upload straight from your phone."
-        },
-        {
-          "title": "Message doors",
-          "body": "A short note per day. People save a line they know is coming: a memory, an inside joke, one reason you are glad they exist."
-        },
-        {
-          "title": "Video doors",
-          "body": "Link a public YouTube video — a clip you uploaded, a song that is yours together, a film scene. It opens right on the day's door."
-        },
-        {
           "title": "More advent calendar ideas",
-          "body": "Hide a date idea behind each door for couples, a recipe for family far away, one photo per year for a 24-year friendship, a scrambled photo that completes itself by Christmas Eve."
+          "body": "Hide a date idea behind each door for couples counting down from two cities, a photo of the grandchildren for family far away, a daily group-chat link for friends, a scrambled photo that completes itself by Christmas Eve. More live on the [virtual advent calendar guide](/virtual-advent-calendar/)."
         }
       ],
       "table": {
@@ -101,25 +89,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "who-it-is-for",
-      "title": "Made for real gift-givers",
-      "body": "This is a tool for people giving a calendar to one specific person, not a marketing widget.",
-      "items": [
-        {
-          "title": "Couples",
-          "body": "Count down together from two cities. A door opens at the same minute for both of you, wherever December finds you."
-        },
-        {
-          "title": "Families far apart",
-          "body": "Grandparents open a photo of the grandchildren every morning. Children count down to Christmas with a small surprise a day."
-        },
-        {
-          "title": "Friends",
-          "body": "One group chat, one link: everyone opens the same door and argues about day 17's song choice by breakfast."
-        }
-      ]
     },
     {
       "id": "free-vs-paid",

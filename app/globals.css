@@ -407,7 +407,7 @@ table.ss-table {
 .plan-card .btn { width: 100%; margin-top: auto; }
 .plan-card .plan-lead { margin: 0; color: var(--text); }
 .plan-card .plan-note { font-size: 0.9rem; margin: 0; }
-.plan-terms { font-size: 0.85rem; color: var(--text-muted); text-align: center; margin: 0; }
+.plan-terms { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
 
 /* ---------- the builder tool ---------- */
 .capability.tool-card {
