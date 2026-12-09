@@ -1,0 +1,141 @@
+{
+  "title": "Virtual Advent Calendar – How to Make and Share One Online",
+  "description": "Build a virtual advent calendar online in an afternoon: 24 photo, message and YouTube doors, no account, one share link, daily unlock. Free guide.",
+  "h1": "Virtual Advent Calendar: How to Make and Share One Online",
+  "heroText": "A virtual advent calendar is twenty-four little doors your person opens on their phone, one a morning, from the first of December to Christmas Eve. This page walks you through making one in an afternoon: what to put behind each door, how to share it with one link, and the three mistakes that catch most first-time makers. When you are ready to try, the maker itself sits on the homepage.",
+  "ctas": [
+    {
+      "label": "Build my calendar free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the one-time Classic plan",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a virtual advent calendar is",
+      "body": "Twenty-four numbered doors, made of your own photos, written messages and video, that unlock one per day until the recipient has opened the last one on Christmas Eve. There is nothing to post, nothing to wrap and nothing for them to keep track of beyond a single link saved on their phone.\n\nIt beats a physical calendar in three situations. When the person you are surprising is not in your house — a cardboard calendar has to survive the post, and a digital one just needs a link. When December has already started and there is no time for shipping. And when what you want to give is digital anyway: a photo of the two of you, a voice of thanks, a song, a clip of the kids — none of which fit behind a chocolate-door flap."
+    },
+    {
+      "id": "scenarios",
+      "title": "Three calendars people actually make",
+      "body": "The same twenty-four doors serve very different gifts. These are the three we hear about most, and each shapes how you fill the doors.",
+      "items": [
+        {
+          "title": "The surprise for a partner",
+          "body": "Twenty-four small reasons you love them, one per door. A photo from a trip you took, the message from the day you met, a video of you saying the thing you would be embarrassed to say out loud. Partners tend to read every door slowly and on the same phone every morning, so this is the calendar where message doors carry the most weight. Save your strongest door — a photo neither of you has looked at in years works well — for the twenty-fourth."
+        },
+        {
+          "title": "The family spread across cities",
+          "body": "Siblings, parents and grown-up kids who will not be in the same room this December. One calendar becomes the shared countdown: a door with this year's family photo, a door with a message from each person to all the others, a YouTube door with the song that always plays at your house. Here the calendar's time zone matters more than anything else in the build — when the doors unlock decides whether Mum opens hers with her coffee or at three in the afternoon."
+        },
+        {
+          "title": "The faraway friend",
+          "body": "The friend who moved abroad, the one you only see at weddings. A virtual advent calendar is a way of being present for twenty-four days without twenty-four phone calls. Mix it lighter: inside jokes as message doors, screenshots as photo doors, a video door for the film you both love. It is also the calendar most likely to be opened at odd hours, which is another reason to set the unlock to their city rather than yours."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "Build it in an afternoon: the five steps",
+      "body": "The whole thing happens in your browser, starting from the maker on the [homepage](/). No account, no sign-up — you build first and decide later whether to pay for anything.",
+      "items": [
+        {
+          "title": "1. Open the maker",
+          "body": "Go to the homepage. The maker is the first thing on the page, so you are building within seconds of arriving."
+        },
+        {
+          "title": "2. Fill the doors",
+          "body": "Work through the twenty-four doors and give each one a photo, a message or a video. You can fill them in any order and come back to half-finished ones — an empty door can wait while you hunt for the right photo."
+        },
+        {
+          "title": "3. Preview every door",
+          "body": "Use the date picker to open any door exactly as its recipient will see it on that date. This is where a broken YouTube link, a typo or a photo in the wrong slot gets caught by you instead of them."
+        },
+        {
+          "title": "4. Save your edit link",
+          "body": "The maker gives you an edit link. That link is the only key to the calendar — copy it somewhere you will find it again before you do anything else."
+        },
+        {
+          "title": "5. Copy the share link and send it",
+          "body": "One link, made for the recipient. Send it with a short message telling them the rules: one door a day, starting the first of December."
+        }
+      ]
+    },
+    {
+      "id": "fill-the-doors",
+      "title": "What goes behind each door",
+      "body": "Three kinds of door, and a good calendar usually mixes them.",
+      "items": [
+        {
+          "title": "Photo doors",
+          "body": "A picture behind the flap, with a line of caption if you want one. Screenshots count — a text conversation, a map pin, a ticket stub scan."
+        },
+        {
+          "title": "Message doors",
+          "body": "Words only. The daily note to a partner, the memory you have never written down, the reason number eleven of twenty-four."
+        },
+        {
+          "title": "Video doors",
+          "body": "Any public YouTube video by pasting its link. A song, a film clip, a video someone else made that says it better than you can."
+        },
+        {
+          "title": "Your own audio and video files",
+          "body": "Uploading your own recordings is the one thing the free tier holds back: it is part of the one-time paid unlock, alongside password protection and a non-expiry promise. What that costs is in the pitfalls below."
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Share it with the family",
+      "body": "When the doors are filled and previewed, the maker produces a single share link. Send it once; it works for everyone you give it to.\n\nFrom the first of December, one door unlocks each day, on the schedule the calendar's time zone sets — so the door opens on the recipient's morning, wherever they are. They open the link, tap today's door, and that is the whole experience: nothing to install, nothing to register, no name or email asked of them. The person receiving your calendar never sees a sign-up screen."
+    },
+    {
+      "id": "why-free-completes-it",
+      "title": "Why the free tier finishes the whole job",
+      "body": "The free tier here is not a demo of the real tool. It builds the complete twenty-four-door calendar, with photos, messages and YouTube doors, and the recipient can open all of them across all of December — no caps on how often doors are viewed, no ads interrupting the morning ritual.\n\nNot every maker works that way. In our [advent calendar comparison](/advent-calendar-comparison/) several of the five we checked ask you to create an account before building, or hold images and uploads behind a payment. If the calendar you are making is a gift for someone specific, check a maker's free tier finishes the job before you commit an afternoon to it."
+    },
+    {
+      "id": "pitfalls",
+      "title": "Three pitfalls, and how to avoid them",
+      "body": "Every one of these has cost someone a calendar. They all take a minute to avoid.",
+      "items": [
+        {
+          "title": "Losing the edit link",
+          "body": "The share link opens the calendar; the edit link is the only way to change it. If you lose the edit link, you lose control of the calendar — no password reset exists, because there is no account. Save it in your notes app or email it to yourself the moment the maker shows it to you, and keep it even after you have shared the calendar, in case you spot a typo on the fifteenth."
+        },
+        {
+          "title": "Picking the wrong time zone",
+          "body": "The daily unlock follows the zone the calendar was given, not the recipient's device. Build it in your zone for someone in another one, and their door opens hours late — or hours early, spoiling the surprise. The rule: set the calendar to the time zone of the person who will open it, not the person who made it."
+        },
+        {
+          "title": "Promising what the free tier does not include",
+          "body": "If your doors need your own uploaded audio or video — a voice note from a grandparent, a home video — that is paid territory. The Classic plan is $9.99 once per calendar and covers 250 MB of video and 50 MB of audio uploads. Know before you build whether your doors need it, and check the [pricing page](/pricing/) for exactly what the unlock includes, rather than promising a feature and discovering it afterwards."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask while building",
+      "body": "The things this guide has not yet answered."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes for the whole calendar described on this page: twenty-four doors of photos, messages and YouTube videos, built with no account, shared with one link. The only money involved on this site is the optional one-time unlock for your own audio and video uploads, password protection and a non-expiry promise. Its price is stated plainly on the pricing page — there is no subscription to cancel."
+    },
+    {
+      "question": "Can the recipient open the doors without an account?",
+      "answer": "Yes. They need nothing but the share link. No registration, no app, no email address — they open the link on their phone and tap the day's door."
+    },
+    {
+      "question": "What happens to the calendar after December?",
+      "answer": "A virtual advent calendar is worth keeping — it holds twenty-four days of photos and messages — so losing it on Boxing Day would be a poor ending. The one-time paid unlock includes a promise that the calendar stays open rather than expiring with the season. If keeping it matters to you, that is the reason to upgrade, and the pricing page states exactly what each option promises about how long the calendar lives."
+    }
+  ]
+}

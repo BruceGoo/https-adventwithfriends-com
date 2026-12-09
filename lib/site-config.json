@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/virtual-advent-calendar/",
+      "contentKey": "virtual-advent-calendar",
+      "role": "guide",
+      "title": "Virtual Advent Calendar – How to Make and Share One Online",
+      "description": "Build a virtual advent calendar online in an afternoon: 24 photo, message and YouTube doors, no account, one share link, daily unlock. Free guide.",
+      "index": true,
+      "navLabel": "Virtual Advent Calendar",
+      "lastModified": "2026-12-09",
+      "canonical": "/virtual-advent-calendar/"
     }
   ],
   "nav": [
@@ -226,6 +237,10 @@
     {
       "label": "Comparison",
       "href": "/advent-calendar-comparison/"
+    },
+    {
+      "label": "Guide",
+      "href": "/virtual-advent-calendar/"
     }
   ],
   "navGroups": [],
@@ -1592,6 +1607,10 @@
         {
           "label": "Comparison",
           "href": "/advent-calendar-comparison/"
+        },
+        {
+          "label": "Guide",
+          "href": "/virtual-advent-calendar/"
         }
       ]
     },
@@ -1627,8 +1646,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   }
 }
