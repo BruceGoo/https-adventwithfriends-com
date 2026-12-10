@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import AdventCalendarComparisonPage from "./AdventCalendarComparisonPage";
 import VirtualAdventCalendarPage from "./VirtualAdventCalendarPage";
+import DigitalAdventCalendarPage from "./DigitalAdventCalendarPage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import { PrivacyPage } from "./LegalPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/advent-calendar-comparison/": AdventCalendarComparisonPage,
   "/virtual-advent-calendar/": VirtualAdventCalendarPage,
+  "/digital-advent-calendar/": DigitalAdventCalendarPage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
