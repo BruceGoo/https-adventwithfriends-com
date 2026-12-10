@@ -74,6 +74,9 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
             <Link href="/virtual-advent-calendar/" className="linkrow closing-link">
               New here? Read the virtual advent calendar guide →
             </Link>
+            <Link href="/digital-advent-calendar/" className="linkrow closing-link">
+              New to the idea? What a digital advent calendar is →
+            </Link>
           </div>
         </section>
       </main>

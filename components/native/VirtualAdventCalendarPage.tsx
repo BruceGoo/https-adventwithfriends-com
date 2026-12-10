@@ -65,6 +65,9 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
             <Link href="/advent-calendar-comparison/" className="linkrow closing-link">
               Compare the five online makers →
             </Link>
+            <Link href="/digital-advent-calendar/" className="linkrow closing-link">
+              Just exploring the idea? What a digital advent calendar is →
+            </Link>
           </div>
         </section>
       </main>

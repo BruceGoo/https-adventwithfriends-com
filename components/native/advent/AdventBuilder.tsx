@@ -662,6 +662,62 @@ export default function AdventBuilder({
         </form>
       ) : null}
 
+      {/* The tool's output, always in the DOM: share and edit links once the
+          calendar is created, then every filled door with what is behind it. */}
+      <div
+        className="builder-output"
+        data-tool-output
+        data-tool-id="calendar-builder"
+        data-state={error ? "error" : cal || filled > 0 ? "success" : "ready"}
+      >
+        {cal ? (
+          <>
+            <h3 className="builder-title">
+              {cal.name} — {filled}/24 {strings.filledCount}
+            </h3>
+            {cal.shareUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="share-link">
+                  {strings.shareLink}
+                </label>
+                <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
+                  {copied === "share" ? strings.copied : strings.copy}
+                </button>
+                <a className="btn btn-ghost" href={cal.shareUrl}>
+                  {strings.open}
+                </a>
+              </div>
+            ) : null}
+            {cal.editUrl ? (
+              <div className="link-row">
+                <label className="link-label" htmlFor="edit-link">
+                  {strings.editLink}
+                </label>
+                <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
+                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
+                  {copied === "edit" ? strings.copied : strings.copy}
+                </button>
+              </div>
+            ) : null}
+            {localOnly ? (
+              <p className="quiet tool-hint" data-local-save-note>
+                {strings.localSaveNote}
+              </p>
+            ) : null}
+          </>
+        ) : null}
+        {filled > 0 ? (
+          <ul className="builder-output-list">
+            {savedEntries.map((entry) => (
+              <li key={entry.n} data-door-entry={entry.n}>
+                {strings.door} {entry.n} — {entry.text}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
       <div className="builder-fill">
         <h3 className="builder-fill-label">{strings.fillHeading}</h3>
         <p className="quiet builder-fill-hint">{strings.fillLead}</p>

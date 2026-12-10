@@ -223,6 +223,17 @@
       "navLabel": "Virtual Advent Calendar",
       "lastModified": "2026-12-09",
       "canonical": "/virtual-advent-calendar/"
+    },
+    {
+      "path": "/digital-advent-calendar/",
+      "contentKey": "digital-advent-calendar",
+      "role": "guide",
+      "title": "Digital Advent Calendar: What It Is & How to Make One",
+      "description": "What a digital advent calendar is, how it differs from paper ones, and how to make one free online: photos, videos and messages behind each door, shared by link.",
+      "index": true,
+      "navLabel": "Digital Advent Calendar",
+      "lastModified": "2026-12-10",
+      "canonical": "/digital-advent-calendar/"
     }
   ],
   "nav": [
@@ -241,6 +252,10 @@
     {
       "label": "Guide",
       "href": "/virtual-advent-calendar/"
+    },
+    {
+      "label": "Digital Advent Calendar",
+      "href": "/digital-advent-calendar/"
     }
   ],
   "navGroups": [],
@@ -1611,6 +1626,23 @@
         {
           "label": "Guide",
           "href": "/virtual-advent-calendar/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Digital advent calendar",
+          "href": "/digital-advent-calendar/"
+        },
+        {
+          "label": "Virtual advent calendar guide",
+          "href": "/virtual-advent-calendar/"
+        },
+        {
+          "label": "Advent calendar comparison",
+          "href": "/advent-calendar-comparison/"
         }
       ]
     },

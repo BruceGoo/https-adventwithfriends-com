@@ -1,0 +1,113 @@
+{
+  "title": "Digital Advent Calendar: What It Is & How to Make One",
+  "description": "What a digital advent calendar is, how it differs from paper ones, and how to make one free online: photos, videos and messages behind each door, shared by link.",
+  "h1": "Digital Advent Calendar: What It Is and How to Make One Online Free",
+  "heroText": "A digital advent calendar is the paper countdown calendar moved online: twenty-four doors that unlock one per day, opened by the person you're surprising through a link on their phone instead of on a cardboard sheet. This page explains what it is, who it suits, what the doors can honestly hold, and how to make one free in your browser.",
+  "ctas": [
+    {
+      "label": "Start building free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the make-and-share walkthrough",
+      "href": "/virtual-advent-calendar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a digital advent calendar is",
+      "body": "Take the advent calendar you grew up with — twenty-four numbered flaps on a sheet of cardboard, one allowed per day from the first of December to Christmas Eve — and move the whole thing online. The doors are still twenty-four, still numbered, still locked until their date arrives. But behind them sits your own material instead of cheap chocolate, and the person receiving the calendar opens each door through a shared link rather than with a fingernail and a torn flap.\n\nYou build the calendar on a website, fill every door yourself, and send one link. From then on, their December runs itself: one door becomes openable each day, and by Christmas Eve they have opened the last of twenty-four small things you left for them."
+    },
+    {
+      "id": "digital-vs-paper",
+      "title": "How it differs from paper calendars and gift boxes",
+      "body": "The differences matter most on the four points people actually ask about.",
+      "items": [
+        {
+          "title": "The doors hold more than chocolate",
+          "body": "A paper door hides a thin cardboard sleeve. A digital door can hold a photo, a written message or a video — the things you would actually want to give someone."
+        },
+        {
+          "title": "It opens from anywhere",
+          "body": "There is no post and no handoff. A partner on a work trip, a sibling on another continent, a friend twelve time zones away: they all open the same link, and each door unlocks on their own calendar date. Distance stops being the limit it is for anything that ships."
+        },
+        {
+          "title": "Nothing wraps, ships or gets wrapped twice",
+          "body": "No envelope, no postage, no last-minute dash to the shop on the first of December. The calendar exists the moment you finish filling it, which is why it also rescues the gift you thought of too late."
+        },
+        {
+          "title": "It lasts twenty-four days, not one morning",
+          "body": "A paper calendar's doors are usually all torn open by the second of December, and the chocolate is gone by the fifth. A digital calendar cannot be raided ahead of schedule — each door keeps its secret until its own date, so the gift keeps arriving all month."
+        }
+      ]
+    },
+    {
+      "id": "who-it-suits",
+      "title": "Three people a digital advent calendar fits",
+      "body": "The same twenty-four doors serve different gifts, but the reason it works is the same in each case: it turns one big gesture into a small daily ritual of being remembered.",
+      "items": [
+        {
+          "title": "A partner",
+          "body": "Twenty-four reasons you love them, one per door — a photo from a trip, the message from the day you met, a video of you saying the thing you would never say aloud. It is a gift that makes them think of you every single morning for most of December, which no wrapped box manages."
+        },
+        {
+          "title": "Family",
+          "body": "Parents, siblings and grown-up children who will not share a room this year still share one countdown: this year's family photo behind one door, a note from each of you behind others, the song that always plays at your house behind another."
+        },
+        {
+          "title": "Far-away friends",
+          "body": "The friend who moved abroad, the one you see at weddings only. A calendar lets you be present for twenty-four days straight without twenty-four phone calls — inside jokes, screenshots, a clip of the film you both love."
+        }
+      ]
+    },
+    {
+      "id": "what-doors-can-hold",
+      "title": "What the doors can honestly hold",
+      "body": "On this site, the free calendar — the one you can build right now without an account — includes three kinds of door: photo doors, text message doors, and video doors that play any public YouTube video as an embedded player. Those three kinds are enough for a complete, finished calendar, and the recipient can open all twenty-four of them with no view limits and no ads.\n\nThe one honest exception: uploading your own audio or video files — a voice note, a home movie — is not part of the free tier. That is a one-time paid unlock per calendar, not a subscription, and we say so here rather than hiding it in a footer. If your doors only need photos, messages and public YouTube videos, you will never need to pay. For how other makers draw the same line, the [advent calendar comparison](/advent-calendar-comparison/) lays out free tiers and prices side by side."
+    },
+    {
+      "id": "how-to-make-one",
+      "title": "How to make one free, step by step",
+      "body": "The whole build happens in your browser on this site's maker — the first thing on the [homepage](/). No account, no sign-up: you start filling doors the moment you arrive.",
+      "items": [
+        {
+          "title": "1. Open the creator on the homepage",
+          "body": "You land straight into a twenty-four-door calendar, ready to fill."
+        },
+        {
+          "title": "2. Fill each door with a photo or a message",
+          "body": "Add a public YouTube link where a video says it better. Leave a door half-done if the right photo is still on another device — you can come back to any door at any time."
+        },
+        {
+          "title": "3. Edit door by door",
+          "body": "Work through the doors one at a time, checking each as you go, so nothing mismatched or half-written reaches your recipient."
+        },
+        {
+          "title": "4. Generate one share link and send it",
+          "body": "When the doors are done, the maker produces a single link. That link is the whole gift — send it to your person and their first door opens on the first of December, with one new door unlocking each day by date."
+        }
+      ]
+    },
+    {
+      "id": "where-next",
+      "title": "Where to go next",
+      "body": "This page explains the idea; two others on this site take you further. The [virtual advent calendar walkthrough](/virtual-advent-calendar/) is the full make-and-share guide, including what to put behind each door and the pitfalls that catch first-time makers. The [comparison of advent calendar tools](/advent-calendar-comparison/) shows how free tiers and prices stack up across the five makers we checked.\n\nOr skip the reading and go straight to the maker on the homepage — building is free and needs no account, so you can have three doors filled before you decide anything."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to register to create or open a calendar?",
+      "answer": "No, on neither side. You build without an account — the maker needs no sign-up — and the recipient opens the calendar without one too. There is no registration step anywhere in the flow."
+    },
+    {
+      "question": "Which door types are free, and which are paid?",
+      "answer": "Photo doors, text message doors and public YouTube video doors are all free, for the full twenty-four doors. Only uploading your own audio or video files sits behind the one-time paid unlock."
+    },
+    {
+      "question": "What does the recipient need to open the doors?",
+      "answer": "Only a browser. They tap the shared link on their phone — no app, no sign-up, no email asked of them — and one door unlocks per day by date, so there is nothing for them to manage."
+    }
+  ]
+}
