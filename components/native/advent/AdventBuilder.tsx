@@ -687,21 +687,27 @@ export default function AdventBuilder({
                 <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
                   {copied === "share" ? strings.copied : strings.copy}
                 </button>
-                <a className="btn btn-ghost" href={cal.shareUrl} onClick={() => reportExport("open_share")}>
-                  {strings.open}
-                </a>
               </div>
             ) : null}
             {cal.editUrl ? (
-              <div className="link-row">
-                <label className="link-label" htmlFor="edit-link">
-                  {strings.editLink}
-                </label>
-                <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
-                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
-                  {copied === "edit" ? strings.copied : strings.copy}
-                </button>
-              </div>
+              // Control economy (P5): the secret edit link is the one rarely
+              // used control, so it sits collapsed behind one labelled group
+              // instead of showing input and copy on the screen all the time.
+              <details className="builder-more link-more">
+                <summary>{strings.editLink}</summary>
+                <div className="link-row">
+                  <input
+                    id="edit-link"
+                    readOnly
+                    value={cal.editUrl}
+                    data-tool-output-value="edit_url"
+                    aria-label={strings.editLink}
+                  />
+                  <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
+                    {copied === "edit" ? strings.copied : strings.copy}
+                  </button>
+                </div>
+              </details>
             ) : null}
             {localOnly ? (
               <p className="quiet tool-hint" data-local-save-note>

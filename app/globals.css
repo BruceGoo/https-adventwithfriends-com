@@ -605,6 +605,15 @@ table.ss-table {
    visible heading so the tiles read as the calendar's doors, not decoration. */
 .builder-example { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
 .builder-example .example-credit { margin: 0; font-size: 0.85rem; }
+/* Phone tool loop order (P4): once a calendar exists, the fill grid and its
+   editor come first and the result (share/edit links) directly after them, so
+   the page reads in the order it is used: inputs, then result and its controls.
+   Desktop keeps its three-column grid placement, which ignores DOM order. */
+@media (max-width: 719px) {
+  .stage .capability.tool-card { display: flex; flex-direction: column; }
+  .stage .capability.tool-card[data-state="success"] > .builder-fill,
+  .stage .capability.tool-card[data-state="success"] > .door-editor { order: -1; }
+}
 .builder-workspace .builder-fill { margin-top: 0; }
 .builder-fill-label { margin: 0; font-size: 1.05rem; }
 .builder-fill-hint { margin: 0 0 14px; }

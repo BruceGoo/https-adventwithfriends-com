@@ -38,7 +38,15 @@
     {
       "id": "availability",
       "title": "Availability and changes",
-      "body": "We aim to keep calendars reachable through the whole countdown to Christmas and after it, but the service is offered without a guarantee that it will never be unavailable. If we have to change these terms in a way that matters, we will note the change on this page with its date."
+      "body": "We aim to keep calendars reachable through the whole countdown to Christmas and after it, but the service is offered without a guarantee that it will never be unavailable.",
+      "table": {
+        "caption": "How changes reach you",
+        "columns": ["Change", "How you will know"],
+        "rows": [
+          { "cells": ["These terms change in a way that matters", "We note the change on this page, with its date"] },
+          { "cells": ["A public YouTube link behind a door stops working", "The door shows its date and message, but not that video"] }
+        ]
+      }
     },
     {
       "id": "liability",
