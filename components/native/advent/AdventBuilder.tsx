@@ -10,7 +10,7 @@
 // answer and reports a failed save instead of dropping a door silently.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { beginJob, endJob, installJobFlush, reportPageView, reportTaskError } from "@/lib/analytics";
+import { beginJob, endJob, installJobFlush, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
 
 type DoorKind = "message" | "photo" | "youtube";
 
@@ -533,6 +533,9 @@ export default function AdventBuilder({
   const copy = useCallback(async (text: string, key: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      // Taking a link out of the tool is an export; it is recorded when it
+      // happens, with which link was copied.
+      reportExport(key === "edit" ? "copy_edit_link" : "copy_share_link");
       setCopied(key);
       setTimeout(() => setCopied(null), 2000);
     } catch {}
@@ -684,7 +687,7 @@ export default function AdventBuilder({
                 <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
                   {copied === "share" ? strings.copied : strings.copy}
                 </button>
-                <a className="btn btn-ghost" href={cal.shareUrl}>
+                <a className="btn btn-ghost" href={cal.shareUrl} onClick={() => reportExport("open_share")}>
                   {strings.open}
                 </a>
               </div>

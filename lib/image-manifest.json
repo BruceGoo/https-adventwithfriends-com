@@ -1,4 +1,112 @@
 {
+  "/images/advent-wreath.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "variants": [
+      {
+        "src": "/images/derived/advent-wreath.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/advent-wreath.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/advent-wreath.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/advent-wreath.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/advent-wreath.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/advent-wreath.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/cocoa-marshmallow.jpg": {
+    "width": 1920,
+    "height": 2560,
+    "variants": [
+      {
+        "src": "/images/derived/cocoa-marshmallow.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cocoa-marshmallow.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cocoa-marshmallow.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cocoa-marshmallow.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/cocoa-marshmallow.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/cocoa-marshmallow.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/decorating-tree-living-room.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "variants": [
+      {
+        "src": "/images/derived/decorating-tree-living-room.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/decorating-tree-living-room.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/decorating-tree-living-room.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/decorating-tree-living-room.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/decorating-tree-living-room.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/decorating-tree-living-room.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/example-door-photo.jpg": {
     "width": 1024,
     "height": 683,
@@ -21,6 +129,42 @@
       {
         "src": "/images/derived/example-door-photo.w960.webp",
         "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/gingerbread-cookies.jpg": {
+    "width": 1920,
+    "height": 1001,
+    "variants": [
+      {
+        "src": "/images/derived/gingerbread-cookies.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gingerbread-cookies.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gingerbread-cookies.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gingerbread-cookies.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/gingerbread-cookies.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/gingerbread-cookies.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]
@@ -129,6 +273,42 @@
       }
     ]
   },
+  "/images/snowy-forest-path.jpg": {
+    "width": 1920,
+    "height": 1272,
+    "variants": [
+      {
+        "src": "/images/derived/snowy-forest-path.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/snowy-forest-path.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/snowy-forest-path.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/snowy-forest-path.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/snowy-forest-path.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/snowy-forest-path.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/street-lights-evening.png": {
     "width": 867,
     "height": 1300,
@@ -141,6 +321,42 @@
       {
         "src": "/images/derived/street-lights-evening.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/weihnachtsmarkt-muenster.jpg": {
+    "width": 1920,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/weihnachtsmarkt-muenster.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]

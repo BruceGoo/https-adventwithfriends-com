@@ -14,8 +14,27 @@ let flushInstalled = false;
 let active: { job: string; start: number } | null = null;
 let pending: { job: string; outcome: "success" | "error"; reason?: string; ms: number } | null = null;
 
-function send(body: string, beacon = false): void {
+// A stable per-tab session id so one visit's events can be read together
+// (QA's browsers name their visit; a visitor's events get a random id).
+function sessionId(): string {
+  try {
+    let s = sessionStorage.getItem("oadc-sid");
+    if (!s) {
+      s =
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `s-${Math.random().toString(36).slice(2)}`;
+      sessionStorage.setItem("oadc-sid", s);
+    }
+    return s;
+  } catch {
+    return "";
+  }
+}
+
+function send(name: string, props: Record<string, unknown>, beacon = false): void {
   if (typeof window === "undefined") return;
+  const body = JSON.stringify({ name, props, path: window.location.pathname, sid: sessionId() });
   if (beacon && navigator.sendBeacon) {
     navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
     return;
@@ -29,7 +48,7 @@ function send(body: string, beacon = false): void {
 }
 
 export function reportEvent(type: string, props: Record<string, unknown> = {}): void {
-  send(JSON.stringify({ name: type, props, path: window.location.pathname }));
+  send(type, props);
 }
 
 export function reportPageView(): void {
@@ -50,16 +69,26 @@ export function reportPageView(): void {
 
 export function beginJob(job: string): void {
   active = { job, start: Date.now() };
+  // The core task starting is recorded the moment the visitor starts it.
+  reportEvent("task_start", { job });
 }
 
 export function endJob(job: string, outcome: "success" | "error", reason?: string): void {
   if (active?.job !== job) return;
-  pending = { job, outcome, reason, ms: Date.now() - active.start };
+  const ms = Date.now() - active.start;
+  pending = { job, outcome, reason, ms };
   active = null;
+  if (outcome === "success") reportEvent("task_complete", { job, ms });
 }
 
 export function reportTaskError(reason: string): void {
   reportEvent("task_error", { reason });
+}
+
+// The visitor taking a result out of the tool (copying the share or edit
+// link, opening the send panel) is an export.
+export function reportExport(method: string): void {
+  reportEvent("export", { method });
 }
 
 export function flushJob(trigger: string): void {
@@ -67,11 +96,8 @@ export function flushJob(trigger: string): void {
   const p = pending;
   pending = null;
   send(
-    JSON.stringify({
-      name: "tool_job",
-      props: { job: p.job, outcome: p.outcome, reason: p.reason, ms: p.ms, trigger },
-      path: window.location.pathname,
-    }),
+    "tool_job",
+    { job: p.job, outcome: p.outcome, reason: p.reason, ms: p.ms, trigger },
     trigger === "leave",
   );
 }
