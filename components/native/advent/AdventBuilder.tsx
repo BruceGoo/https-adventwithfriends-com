@@ -557,6 +557,7 @@ export default function AdventBuilder({
   };
 
   return (
+    <>
     <div
       className="capability tool-card"
       data-capability="calendar-builder"
@@ -573,8 +574,7 @@ export default function AdventBuilder({
             void create();
           }}
         >
-          <div className="builder-setup-row">
-            <div className="field">
+          <div className="field">
             <label htmlFor="cal-name">{strings.nameLabel}</label>
             <input
               id="cal-name"
@@ -587,50 +587,55 @@ export default function AdventBuilder({
               data-tool-input="title"
             />
           </div>
-          <div className="field">
-            <label htmlFor="cal-creator">{strings.yourNameLabel}</label>
-            <input
-              id="cal-creator"
-              name="your-name"
-              type="text"
-              value={creator}
-              placeholder={strings.yourNamePlaceholder}
-              onChange={(e) => setCreator(e.target.value)}
-              maxLength={60}
-              data-tool-input="your-name"
-            />
-          </div>
-          <div className="builder-setup-row">
-            <div className="field">
-              <label htmlFor="cal-tz">{strings.tzLabel}</label>
-              <select
-                id="cal-tz"
-                name="timezone"
-                value={timezone}
-                onChange={(e) => setTimezone(e.target.value)}
-                data-tool-input="timezone"
-              >
-                {TIMEZONES.map((tz) => (
-                  <option key={tz.value} value={tz.value}>
-                    {tz.label}
-                  </option>
-                ))}
-              </select>
+          {/* Control economy: only the calendar's name is a first-screen
+             field; the optional settings sit collapsed behind one clearly
+             labelled group (P5) until a visitor wants them. */}
+          <details className="builder-more">
+            <summary>{strings.moreOptions}</summary>
+            <div className="builder-more-fields">
+              <div className="field">
+                <label htmlFor="cal-creator">{strings.yourNameLabel}</label>
+                <input
+                  id="cal-creator"
+                  name="your-name"
+                  type="text"
+                  value={creator}
+                  placeholder={strings.yourNamePlaceholder}
+                  onChange={(e) => setCreator(e.target.value)}
+                  maxLength={60}
+                  data-tool-input="your-name"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="cal-tz">{strings.tzLabel}</label>
+                <select
+                  id="cal-tz"
+                  name="timezone"
+                  value={timezone}
+                  onChange={(e) => setTimezone(e.target.value)}
+                  data-tool-input="timezone"
+                >
+                  {TIMEZONES.map((tz) => (
+                    <option key={tz.value} value={tz.value}>
+                      {tz.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="cal-date">{strings.dateLabel}</label>
+                <input
+                  id="cal-date"
+                  name="start-date"
+                  type="text"
+                  value={startDate}
+                  placeholder="Dec 1"
+                  onChange={(e) => setStartDate(e.target.value)}
+                  data-tool-input="start-date"
+                />
+              </div>
             </div>
-            <div className="field">
-              <label htmlFor="cal-date">{strings.dateLabel}</label>
-              <input
-                id="cal-date"
-                name="start-date"
-                type="text"
-                value={startDate}
-                placeholder="Dec 1"
-                onChange={(e) => setStartDate(e.target.value)}
-                data-tool-input="start-date"
-              />
-            </div>
-          </div>
-          </div>
+          </details>
           <div className="capability-actions">
             <button
               type="submit"
@@ -654,74 +659,12 @@ export default function AdventBuilder({
               </a>
             </p>
           </div>
-          <p className="quiet tool-hint">
-            {strings.draftNote}
-          </p>
         </form>
       ) : null}
 
-      {/* The tool's output, always in the DOM: share and edit links once the
-          calendar is created, then every filled door with what is behind it. */}
-      <div
-        className="builder-output"
-        data-tool-output
-        data-tool-id="calendar-builder"
-        data-state={error ? "error" : cal || filled > 0 ? "success" : "ready"}
-      >
-        {cal ? (
-          <>
-            <h3 className="builder-title">
-              {cal.name} — {filled}/24 {strings.filledCount}
-            </h3>
-            {cal.shareUrl ? (
-              <div className="link-row">
-                <label className="link-label" htmlFor="share-link">
-                  {strings.shareLink}
-                </label>
-                <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
-                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
-                  {copied === "share" ? strings.copied : strings.copy}
-                </button>
-                <a className="btn btn-ghost" href={cal.shareUrl}>
-                  {strings.open}
-                </a>
-              </div>
-            ) : null}
-            {cal.editUrl ? (
-              <div className="link-row">
-                <label className="link-label" htmlFor="edit-link">
-                  {strings.editLink}
-                </label>
-                <input id="edit-link" readOnly value={cal.editUrl} data-tool-output-value="edit_url" />
-                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
-                  {copied === "edit" ? strings.copied : strings.copy}
-                </button>
-              </div>
-            ) : null}
-            {localOnly ? (
-              <p className="quiet tool-hint" data-local-save-note>
-                {strings.localSaveNote}
-              </p>
-            ) : null}
-          </>
-        ) : null}
-        {filled > 0 ? (
-          <ul className="builder-output-list">
-            {savedEntries.map((entry) => (
-              <li key={entry.n} data-door-entry={entry.n}>
-                {strings.door} {entry.n} — {entry.text}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="quiet builder-output-empty">{strings.outputEmpty}</p>
-        )}
-      </div>
-
-      <div className="builder-workspace">
-        <div className="builder-fill">
-          <h3 className="builder-fill-label">{strings.fillHeading}</h3>
-          <p className="quiet builder-fill-hint">{strings.fillLead}</p>
+      <div className="builder-fill">
+        <h3 className="builder-fill-label">{strings.fillHeading}</h3>
+        <p className="quiet builder-fill-hint">{strings.fillLead}</p>
         <div className="door-grid" role="group" aria-label={strings.fillHeading}>
         {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => {
           const door = doors[String(n)];
@@ -751,8 +694,13 @@ export default function AdventBuilder({
           );
         })}
       </div>
+      </div>
 
-      <div className="door-editor" data-door-editor role="group" aria-label={`${strings.door} ${activeDoor}`}>
+      {/* The editor opens only once a door is pressed: before that it would
+          put five controls on the screen that the visitor cannot use yet
+          (few controls, no redundancy), and on a 900px screen it pushed the
+          save/clear actions below the fold. */}
+      <div className="door-editor" data-door-editor role="group" aria-label={`${strings.door} ${activeDoor}`} hidden={pressedDoor === null}>
         <h4 className="door-editor-title">
           {strings.door} {activeDoor} · {doorDate(startDate, activeDoor)}
         </h4>
@@ -769,35 +717,37 @@ export default function AdventBuilder({
             data-door-message
           />
         </div>
-        <div className="door-editor-row">
-          <label htmlFor="door-photo">{strings.photoLabel}</label>
-          <input
-            id="door-photo"
-            name="door-photo"
-            type="file"
-            accept="image/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0] ?? null;
-              setDoorFile(f);
-              setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
-            }}
-            data-tool-input="door-photo"
-            data-door-photo
-          />
-          {doorDraft.fileName ? <p className="door-file-name">{doorDraft.fileName}</p> : null}
-        </div>
-        <div className="door-editor-row">
-          <label htmlFor="door-video">{strings.videoLabel}</label>
-          <input
-            id="door-video"
-            name="door_video"
-            type="url"
-            value={doorDraft.youtube}
-            placeholder={strings.videoPlaceholder}
-            onChange={(e) => setDoorDraft({ ...doorDraft, youtube: e.target.value })}
-            data-tool-input="door-video"
-            data-door-video
-          />
+        <div className="door-editor-pair">
+          <div className="door-editor-row">
+            <label htmlFor="door-photo">{strings.photoLabel}</label>
+            <input
+              id="door-photo"
+              name="door-photo"
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                setDoorFile(f);
+                setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
+              }}
+              data-tool-input="door-photo"
+              data-door-photo
+            />
+            {doorDraft.fileName ? <p className="door-file-name">{doorDraft.fileName}</p> : null}
+          </div>
+          <div className="door-editor-row">
+            <label htmlFor="door-video">{strings.videoLabel}</label>
+            <input
+              id="door-video"
+              name="door_video"
+              type="url"
+              value={doorDraft.youtube}
+              placeholder={strings.videoPlaceholder}
+              onChange={(e) => setDoorDraft({ ...doorDraft, youtube: e.target.value })}
+              data-tool-input="door-video"
+              data-door-video
+            />
+          </div>
         </div>
         <div className="capability-actions">
           <button type="button" className="btn btn-tonal" data-door-save onClick={() => void saveDoor(activeDoor)}>
@@ -807,7 +757,6 @@ export default function AdventBuilder({
             {strings.clearDoor}
           </button>
         </div>
-      </div>
       </div>
 
       <div
@@ -854,7 +803,6 @@ export default function AdventBuilder({
           ) : null}
         </div>
       </div>
-      </div>
 
       {error ? (
         <p className="tool-error" role="alert" data-tool-error>
@@ -862,5 +810,9 @@ export default function AdventBuilder({
         </p>
       ) : null}
     </div>
+    {/* The draft note is a limit/privacy note, not a control: it reads below
+       the tool so the first screen stays explanation-light. */}
+    <p className="quiet tool-hint builder-note">{strings.draftNote}</p>
+    </>
   );
 }
