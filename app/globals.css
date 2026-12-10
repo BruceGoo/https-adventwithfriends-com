@@ -433,6 +433,24 @@ table.ss-table {
   border: 2px solid var(--accent); border-radius: 8px;
   background: var(--accent-soft); color: var(--text); font-weight: 600;
 }
+/* Collapsed group for the builder's optional settings (P5): one clearly
+   labelled toggle, defined by a tone step, not an outlined box. */
+.builder-more {
+  background: var(--surface-alt); border-radius: 8px; padding: 8px 14px;
+}
+.builder-more summary {
+  cursor: pointer; font-weight: 600; color: var(--text-muted);
+  list-style-position: outside;
+}
+.builder-more[open] summary { margin-bottom: var(--space-related); }
+.builder-more-fields { display: grid; gap: var(--space-related); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .builder-more-fields { grid-template-columns: 1fr 1fr; } }
+/* Photo and video belong to the same door: side by side where the width
+   allows, stacked on a phone. */
+.door-editor-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-related); margin-bottom: var(--space-related); }
+.door-editor-pair .door-editor-row { margin-bottom: 0; }
+@media (max-width: 719px) { .door-editor-pair { grid-template-columns: minmax(0, 1fr); } }
+.builder-note { margin-top: 12px; }
 .builder-fill { margin-top: var(--space-group); }
 .builder-fill-label {
   font-family: var(--font-display); font-weight: 700; margin-bottom: 10px;
@@ -507,13 +525,31 @@ table.ss-table {
   background: var(--accent-soft); border: 2px solid var(--accent-line);
   color: var(--text); font-weight: 600;
 }
-/* The workspace: door grid and door editor side by side on desktop so the
-   whole loop — set up, fill, save, share — stays inside one screen. */
-.builder-workspace { display: grid; gap: var(--space-group); }
-.builder-workspace > * { min-width: 0; }
 @media (min-width: 1000px) {
-  .builder-workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 16px; }
-  .builder-workspace .door-editor { margin-top: 0; }
+  /* Stage: headline beside the hero photo, tool full width below, so the
+     whole loop — input, start, result, controls — stays inside one 900px
+     screen (P4). .stage raises specificity over the base .stage-grid rule. */
+  .stage .stage-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "top side" "tool tool";
+  }
+  .stage .heroSide img { min-height: 0; max-height: 230px; }
+  /* The tool card sheds its own paint (the .tool wrapper is the card) and
+     splits into three columns: setup, fill, result and preview. */
+  .stage .capability.tool-card {
+    padding: 0; background: none;
+    display: grid; align-items: start;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 39fr) minmax(0, 33fr);
+    gap: 16px 24px;
+  }
+  .stage .capability.tool-card > .builder-setup { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .stage .capability.tool-card > .builder-fill { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .stage .capability.tool-card > .door-editor { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .stage .capability.tool-card > .builder-output { grid-column: 3; grid-row: 1; }
+  .stage .capability.tool-card > .builder-preview { grid-column: 3; grid-row: 2; }
+  .stage .tool { grid-area: tool; padding: 20px 24px; }
+  .stage .tool h2 { margin-bottom: 12px; }
+  .tool-card .door-grid [data-door] { min-width: 0; min-height: 0; }
   /* Three rows of eight: the 24-door fill loop stays inside one 900px screen. */
   .tool-card .door-grid { grid-template-columns: repeat(8, 1fr); gap: 6px; }
   .tool-card .door-grid [data-door] { aspect-ratio: 1 / 1; border-radius: 8px; }
@@ -578,6 +614,9 @@ table.ss-table {
   .hero-promise { font-size: 1rem; margin-top: 12px; }
   .builder-setup { gap: 12px; }
   .capability-actions { margin-top: 14px; }
+  /* Phone order is use order (inputs, start, result, fill): the DOM order
+     already reads form → result → door grid → editor → preview, and the
+     result sits directly under the start button — nothing reorders it. */
   .builder-title { margin-bottom: 12px; }
   .builder-fill-hint { margin-bottom: 10px; }
 }
@@ -612,12 +651,14 @@ table.ss-table {
 }
 .builder-output .builder-title { margin-bottom: 10px; }
 @media (min-width: 1000px) {
-  /* The two share links sit side by side with their labels inline so the
-     saved state never pushes the fill loop below the fold. */
-  .builder-output { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; align-items: center; }
-  .builder-output > .builder-title, .builder-output > ul, .builder-output > p { grid-column: 1 / -1; }
+  /* The result column is narrow (a third of the card), so the two share
+     links stack one per row, label inline, and never cram side by side. */
+  .builder-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+  .builder-output > .builder-title, .builder-output > ul, .builder-output > p { grid-column: 1; }
   .builder-output .link-row { margin-bottom: 0; }
   .builder-output .link-row label { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
+  .tool-card .builder-output-list { columns: 2; column-gap: 20px; font-size: 0.85rem; }
+  .tool-card .builder-output-list li { margin-bottom: 2px; break-inside: avoid; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 [data-tool-output] h3 { color: var(--accent); }
 @keyframes door-glow {
