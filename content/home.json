@@ -31,7 +31,7 @@
         },
         {
           "title": "3. Send one link",
-          "body": "Saving gives you one share link for your recipient and one secret edit link for you. They open doors on their phone or computer, one per day; you can still fix a typo in door 19 from your edit link."
+          "body": "Saving hands you the calendar's links on one screen, ready to send whenever you are."
         }
       ],
       "image": {
@@ -91,6 +91,25 @@
       }
     },
     {
+      "id": "who-it-is-for",
+      "title": "Made for real gift-givers",
+      "body": "This is a tool for people giving a calendar to one specific person, not a marketing widget.",
+      "items": [
+        {
+          "title": "Couples",
+          "body": "Count down together from two cities. A door opens at the same minute for both of you, wherever December finds you."
+        },
+        {
+          "title": "Families far apart",
+          "body": "Grandparents open a photo of the grandchildren every morning. Children count down to Christmas with a small surprise a day."
+        },
+        {
+          "title": "Friends",
+          "body": "One group chat, one link: everyone opens the same door and argues about day 17's song choice by breakfast."
+        }
+      ]
+    },
+    {
       "id": "free-vs-paid",
       "title": "Free, or the paid unlock",
       "body": "The free calendar is the whole product, not a trial: all 24 doors, photo, text and video doors, shared with one link, recipients open with no account and no view limit, and your calendar carries no ads. It is a free advent calendar in the plain sense — you can finish and send it without ever paying.",
@@ -116,7 +135,7 @@
   "faq": [
     {
       "question": "Does my recipient need an account to open the doors?",
-      "answer": "No. You send one link; they open it in any browser, on a phone or computer, and each day's door opens by itself. There is no sign-up, no app and no view limit — they can re-open yesterday's door as often as they like."
+      "answer": "No. You send one link; they open it in any browser, with no sign-up, no app and no view limit — they can re-open yesterday's door as often as they like."
     },
     {
       "question": "What does a locked door show before its day comes?",

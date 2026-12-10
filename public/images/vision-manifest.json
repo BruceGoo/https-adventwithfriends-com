@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T12:17:34.903Z",
+  "updatedAt": "2026-12-10T16:23:54Z",
   "assets": {
     "/images/hands-photo-prints.png": {
       "path": "/images/hands-photo-prints.png",
@@ -139,6 +139,66 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-04T12:17:34.903Z",
       "sourceEtag": "23795933004f021c23baedd1a5d65f0f"
+    },
+    "/images/snowy-forest-path.jpg": {
+      "path": "/images/snowy-forest-path.jpg",
+      "width": 1920,
+      "height": 1272,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "attribution": "Fagev869 (Wikimedia Commons)",
+      "subject": "A snow-covered path leading through a quiet winter forest"
+    },
+    "/images/cocoa-marshmallow.jpg": {
+      "path": "/images/cocoa-marshmallow.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "attribution": "DanielPenfield (Wikimedia Commons)",
+      "subject": "A mug of hot cocoa topped with marshmallows"
+    },
+    "/images/decorating-tree-living-room.jpg": {
+      "path": "/images/decorating-tree-living-room.jpg",
+      "width": 1920,
+      "height": 1440,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "attribution": "Steam Pipe Trunk Distribution Venue (Wikimedia Commons)",
+      "subject": "A lamplit living room with a Christmas tree being decorated"
+    },
+    "/images/gingerbread-cookies.jpg": {
+      "path": "/images/gingerbread-cookies.jpg",
+      "width": 1920,
+      "height": 1001,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "attribution": "GutMaze (Wikimedia Commons)",
+      "subject": "Gingerbread cookies on a baking tray, fresh from the oven"
+    },
+    "/images/advent-wreath.jpg": {
+      "path": "/images/advent-wreath.jpg",
+      "width": 1920,
+      "height": 1440,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "attribution": "PFAStudent (Wikimedia Commons)",
+      "subject": "An advent wreath holding four candles"
+    },
+    "/images/weihnachtsmarkt-muenster.jpg": {
+      "path": "/images/weihnachtsmarkt-muenster.jpg",
+      "width": 1920,
+      "height": 1536,
+      "format": "jpeg",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Dietmar Rabich (Wikimedia Commons)",
+      "subject": "A Christmas market at dusk in Münster"
     }
   },
   "vision": {

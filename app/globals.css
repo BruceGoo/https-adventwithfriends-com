@@ -133,7 +133,7 @@ strong { color: var(--text); }
 .site-header { background: var(--surface); }
 .site-header-inner {
   display: flex; align-items: center; gap: var(--space-group);
-  min-height: 64px;
+  min-height: 64px; flex-wrap: wrap;
 }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -143,7 +143,7 @@ strong { color: var(--text); }
 }
 .brand-name { min-width: 0; overflow-wrap: anywhere; }
 .brand-mark, .brand-logo { flex: 0 0 auto; width: 26px; height: 26px; }
-.site-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto; min-width: 0; max-width: 100%; }
 .site-nav-link {
   color: var(--text); text-decoration: none; font-weight: 600;
   padding: 10px 14px; border-radius: 8px; min-height: 44px;
@@ -173,7 +173,7 @@ strong { color: var(--text); }
   .site-header .site-header-cta { display: none; }
   .site-header-inner { padding-block: 6px; }
   .brand-name { white-space: nowrap; max-width: none; font-size: 16px; }
-  .site-nav { flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 0 8px; }
+  .site-nav { flex-basis: 100%; flex-wrap: wrap; gap: 0 8px; }
   .site-nav-link { white-space: nowrap; }
 }
 
@@ -308,9 +308,10 @@ input[type="file"]::file-selector-button:hover { background: var(--accent-soft);
   display: grid; gap: 8px 18px;
   grid-template-columns: 48px 1fr; align-items: start;
 }
-/* A step whose title carries its own number renders no .step-num, so the body
-   div would fall into the 48px number column and be crushed to 48px wide. */
-.step > div:last-child { grid-column: 2; min-width: 0; }
+/* A step whose title carries its own number renders no .step-num, so anything
+   else in the step — the body div, or a bare title/body pair like the home
+   steps' h3 and p — would fall into the 48px number column and be crushed. */
+.step > div:last-child, .step > h3, .step > p { grid-column: 2; min-width: 0; }
 .step-num {
   font-family: var(--font-display); font-weight: 700; font-size: 1.5rem;
   color: var(--accent); background: var(--accent-soft);
@@ -708,7 +709,9 @@ table.ss-table {
   padding: 8px 0;
   display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
 }
-.closing-panel .closing-link { padding: 8px 0; }
+.closing-panel .closing-link, .closing-inner .closing-link { padding: 8px 0; }
+/* The closing row sits on the page's shared left edge, not inside the 14px
+   .linkrow padding. */
 .closing-panel h2 { margin: 0; font-size: var(--type-heading); }
 .hero-media { border-radius: var(--radius); width: 100%; height: auto; display: block; }
 figure.ss-figure { margin: 0 0 var(--space-group); }
