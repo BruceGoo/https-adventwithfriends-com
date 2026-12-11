@@ -64,7 +64,7 @@ export default function DigitalAdventCalendarPage({ content, config }: NativeRou
           </div>
         </section>
 
-        <section className="section closing-section">
+        <section id="where-next" className="section closing-section">
           <div className="ss-container closing-inner">
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
