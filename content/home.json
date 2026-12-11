@@ -1,8 +1,8 @@
 {
-  "title": "Online Advent Calendar – Free Maker, No Account, No Limits",
-  "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits. Share one link; a door opens each day until Christmas.",
+  "title": "Free Online Advent Calendar – Maker With Photos & Videos, No Account",
+  "description": "Build a free online advent calendar in your browser: an advent calendar maker with photo, message and video doors. No account, no ads, no view limits. Share one link; a door opens each day until Christmas.",
   "h1": "Build your online advent calendar",
-  "heroText": "Fill the 24 doors with photos, messages or public YouTube videos, then share one link — your person opens one door a day. Free, no account, no ads.",
+  "heroText": "This advent calendar maker fills the 24 doors with photos, messages or public YouTube videos, then you share one link — your person opens one door a day. Free, no account, no ads.",
   "ctas": [
     {
       "label": "Build a calendar free",
@@ -17,8 +17,27 @@
   ],
   "sections": [
     {
+      "id": "what-free-includes",
+      "title": "What the free tier can do",
+      "body": "The free online advent calendar is the whole product, not a trial: all 24 doors, photo and video doors, one share link, and your recipient opens it with no account and no view limit. The [advent calendar with photos online](/advent-calendar-with-photos-and-videos/) guide covers the photo and video doors in detail.",
+      "items": [
+        {
+          "title": "Photos and videos on the free tier",
+          "body": "Upload a photo to any door, free; a public YouTube link plays as a video door. Only your own uploaded video and audio files sit behind the paid Classic unlock."
+        },
+        {
+          "title": "Preview before you send",
+          "body": "The date-picker preview opens any door exactly as your recipient will see it on that date. Free, and worth a run-through before December 1st."
+        },
+        {
+          "title": "The one free limit",
+          "body": "The free tier makes one calendar per maker. When you want a second or third calendar, that is Classic — a one-time unlock, on the pricing page. Nothing else in the tool is held back."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
-      "title": "How it works",
+      "title": "Three steps to a finished calendar",
       "body": "Three steps, and the first screen of this page is the tool itself. Everything happens in your browser; nothing to install.",
       "steps": [
         {
@@ -41,6 +60,25 @@
         "credit": "Flaneur via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/package-tied-with-string-19363683/"
       }
+    },
+    {
+      "id": "how-you-share",
+      "title": "How you share it with your recipient",
+      "body": "Saving hands you two links on one screen: the share link is the one you send, and the secret edit link stays with you for fixes.",
+      "items": [
+        {
+          "title": "Send one link",
+          "body": "Paste the share link into a message or email. Your recipient opens it in any browser — no app, no sign-up, no view limit."
+        },
+        {
+          "title": "A door a day, on their clock",
+          "body": "Doors unlock on the calendar's chosen time zone, so the person in another country gets each door at a sensible hour, not 3 a.m."
+        },
+        {
+          "title": "Fix it after sending",
+          "body": "The secret edit link reopens the builder: fix a typo, swap a photo, fill a door you left for later. The same share link keeps working."
+        }
+      ]
     },
     {
       "id": "door-ideas",

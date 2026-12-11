@@ -103,6 +103,17 @@ const primary = {
   // section — never twice on the same page.
   promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads.",
   promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
+  // The free tier's calendar cap (the plan's walk:limit:calendars): what the
+  // visitor reads when a second creation is stopped, the way back to the
+  // calendar they already made, and the paid tier that lifts the cap — shown
+  // only as coming soon (the site launches free first, no checkout).
+  limitHeading: "The free plan makes one calendar",
+  limitBody: "The calendar you already made is saved and stays yours — keep filling its 24 doors any time. A second calendar comes with the Classic plan, which is coming soon.",
+  limitOpenExisting: "Open the calendar you made",
+  limitSeePlans: "See the plans",
+  // This week's real results, read live from the site's own store: never a
+  // rounded-up or invented count — the line only shows the true number.
+  weekResultsLabel: "{n} calendars made here in the last 7 days",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

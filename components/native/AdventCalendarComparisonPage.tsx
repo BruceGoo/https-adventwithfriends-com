@@ -43,6 +43,29 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                   <p className="quiet section-lead"><Rich text={s.body} /></p>
                   <SectionFaq content={content} />
                 </>
+              ) : s.table ? (
+                <>
+                  <p className="quiet section-lead"><Rich text={s.body} /></p>
+                  <DatedTable table={s.table} />
+                  {s.table.lastCheckedAt ? (
+                    <p className="quiet table-date">
+                      Figures copied from the dated table above — checked{" "}
+                      <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+                    </p>
+                  ) : null}
+                  {(s.items ?? []).length ? (
+                    <div className="cards two">
+                      {(s.items ?? []).map((it) => (
+                        <div key={it.title} className="card">
+                          <h3>{it.title}</h3>
+                          <p className="quiet">
+                            <Rich text={it.body} />
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </>
               ) : (
                 <>
                   <p className="quiet section-lead"><Rich text={s.body} /></p>
@@ -85,6 +108,46 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
   );
 }
 
+/** One dated table, shared by the five-maker comparison table and the
+ *  prices-and-limits recap derived from it. */
+function DatedTable({ table }: { table: NonNullable<PageSection["table"]> }) {
+  return (
+    <div className="table-wrap">
+      <table className="ss-table">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((c, i) => (
+              <th key={i} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.cells.map((cell, j) => (
+                <td key={j} className={j === 0 ? "row-head" : undefined}>
+                  {cell}
+                  {j === row.cells.length - 1 && row.sourceUrl ? (
+                    <>
+                      {" "}
+                      <a className="table-source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
+                        Source
+                      </a>
+                    </>
+                  ) : null}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function ComparisonTable({ section }: { section: PageSection }) {
   const table = section.table;
   if (!table) return null;
@@ -93,39 +156,7 @@ function ComparisonTable({ section }: { section: PageSection }) {
       <div className="ss-container">
         <h2>{section.title}</h2>
         <p className="quiet section-lead"><Rich text={section.body} /></p>
-        <div className="table-wrap">
-          <table className="ss-table">
-            <caption>{table.caption}</caption>
-            <thead>
-              <tr>
-                {table.columns.map((c, i) => (
-                  <th key={i} scope="col">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row, i) => (
-                <tr key={i}>
-                  {row.cells.map((cell, j) => (
-                    <td key={j} className={j === 0 ? "row-head" : undefined}>
-                      {cell}
-                      {j === row.cells.length - 1 && row.sourceUrl ? (
-                        <>
-                          {" "}
-                          <a className="table-source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
-                            Source
-                          </a>
-                        </>
-                      ) : null}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DatedTable table={table} />
         {table.lastCheckedAt ? (
           <p className="quiet table-date">
             Prices and free-tier limits checked{" "}
