@@ -30,8 +30,7 @@
           "Daily unlock by time zone",
           "Preview before sending"
         ],
-        "rows": [
-          {
+        "rows": [          {
             "cells": [
               "Online Advent Calendar",
               "Full 24-door maker, no account, photos, messages and YouTube links",
@@ -210,9 +209,9 @@
     {
       "id": "prices-and-limits",
       "title": "Prices and limits, maker by maker",
-      "body": "Every figure and limit below is copied from the dated table at the top of this page — checked 2 December 2026 on each maker's own page. Where that page did not state something, the cell says so here too.",
+      "body": "Every figure and limit below is copied from the comparison table at the top of this page. Where that page did not state something, the cell says so here too.",
       "table": {
-        "caption": "Free-tier limits and one-time prices, from the dated table of 2 December 2026",
+        "caption": "Free-tier limits and one-time prices",
         "columns": ["Maker", "Free tier limit", "Paid price", "Account needed"],
         "rows": [
           {
@@ -255,8 +254,7 @@
               "No"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {

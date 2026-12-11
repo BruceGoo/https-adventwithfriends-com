@@ -581,11 +581,12 @@ export default function AdventBuilder({
   }, [doors, strings.error, strings.exampleMessage, strings.exampleMessage5]);
 
   const copy = useCallback(async (text: string, key: string) => {
+    // Taking a link out of the tool is an export; it is recorded when it
+    // happens, with which link was copied — whether or not the browser
+    // grants the clipboard (a denied clipboard must not lose the event).
+    reportExport(key === "edit" ? "copy_edit_link" : "copy_share_link");
     try {
       await navigator.clipboard.writeText(text);
-      // Taking a link out of the tool is an export; it is recorded when it
-      // happens, with which link was copied.
-      reportExport(key === "edit" ? "copy_edit_link" : "copy_share_link");
       setCopied(key);
       setTimeout(() => setCopied(null), 2000);
     } catch {}
@@ -734,7 +735,7 @@ export default function AdventBuilder({
                   {strings.shareLink}
                 </label>
                 <input id="share-link" readOnly value={cal.shareUrl} data-tool-output-value="share_url" />
-                <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.shareUrl!, "share")}>
+                <button type="button" className="btn btn-ghost" data-shipsite-export="share_link" onClick={() => void copy(cal.shareUrl!, "share")}>
                   {copied === "share" ? strings.copied : strings.copy}
                 </button>
               </div>
@@ -753,7 +754,7 @@ export default function AdventBuilder({
                     data-tool-output-value="edit_url"
                     aria-label={strings.editLink}
                   />
-                  <button type="button" className="btn btn-ghost" onClick={() => void copy(cal.editUrl!, "edit")}>
+                  <button type="button" className="btn btn-ghost" data-shipsite-export="edit_link" onClick={() => void copy(cal.editUrl!, "edit")}>
                     {copied === "edit" ? strings.copied : strings.copy}
                   </button>
                 </div>
