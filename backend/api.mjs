@@ -634,6 +634,17 @@ async function handleSiteEvent(request, env) {
   return json({ ok: true, id }, 202);
 }
 
+// The week's real results count for the home page: how many calendars were
+// created in the last 7 days, excluding the seeded example calendar ("view").
+async function handleSiteStats(env) {
+  await ensureSchema(env);
+  const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM calendars WHERE created_at >= ? AND id != 'view'")
+    .bind(cutoff)
+    .first();
+  return json({ calendarsLastWeek: row ? row.n : 0 });
+}
+
 async function handlePayCheckout(request, env) {
   if (request.method === "GET") {
     // A visitor's click on a checkout link lands here when the form was not
@@ -893,6 +904,7 @@ export async function handleApi(request, env) {
       if (seg[2] === "portal" && method === "GET") return await handlePayPortal(request, env);
     }
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
+    if (path === "/api/_site/stats" && method === "GET") return await handleSiteStats(env);
     return errorJson("Not found.", 404);
   } catch (e) {
     console.error(`api-error:${path}:${e.message}`);

@@ -10,7 +10,7 @@
 // answer and reports a failed save instead of dropping a door silently.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { beginJob, endJob, installJobFlush, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
+import { beginJob, endJob, installJobFlush, reportEvent, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
 
 type DoorKind = "message" | "photo" | "youtube";
 
@@ -26,6 +26,32 @@ type Calendar = {
   editUrl?: string;
   editToken?: string;
 };
+
+// The plan's free-tier calendar cap (walk:limit:calendars: free = 1 calendar,
+// Classic lifts it to up to 3). A maker without an account proves their
+// calendar by the edit link stored on this device, so this is where the cap
+// is checked — and where its stop is measured (the strat-56c793bf event).
+const FREE_CALENDAR_LIMIT = 1;
+
+// The calendars this device already made: every entry under
+// `advent-edit-<id>` (the edit link the maker keeps). Oldest first — the cap
+// stops creation number FREE_CALENDAR_LIMIT + 1, not the first one.
+function existingCalendars(): Array<{ id: string; editUrl: string }> {
+  const out: Array<{ id: string; editUrl: string }> = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith("advent-edit-")) continue;
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw) as { editUrl?: unknown };
+      if (typeof parsed.editUrl === "string" && parsed.editUrl) {
+        out.push({ id: key.slice("advent-edit-".length), editUrl: parsed.editUrl });
+      }
+    }
+  } catch {}
+  return out.sort((a, b) => (a.id < b.id ? -1 : 1));
+}
 
 const TIMEZONES = [
   { value: "Europe/London", label: "UK & Ireland (GMT)" },
@@ -161,6 +187,9 @@ export default function AdventBuilder({
   // True when the calendar could not reach the server and was saved on this
   // device instead: the links are real, the note says so plainly.
   const [localOnly, setLocalOnly] = useState(false);
+  // The free plan's one-calendar cap met: holds the calendar the maker
+  // already has, while the cap card explains where the second calendar lives.
+  const [atCap, setAtCap] = useState<{ id: string; editUrl: string } | null>(null);
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.
   const SAMPLE_PREVIEW_DOORS: Record<string, Door> = {
@@ -264,6 +293,7 @@ export default function AdventBuilder({
 
   const create = useCallback(async () => {
     setError(null);
+    setAtCap(null);
     if (busy) return;
     beginJob("create-calendar");
     if (!ready) {
@@ -277,6 +307,27 @@ export default function AdventBuilder({
     const normalizedStart = normalizeStartDate(startDate);
     if (!normalizedStart) {
       setError(strings.dateInvalid);
+      return;
+    }
+    // The free plan's calendar cap (walk:limit:calendars): free makes one
+    // calendar, and a maker who already has theirs is stopped here, with the
+    // cap card (an offer moment — its showing is measured) pointing back to
+    // the calendar they made and to the plan that lifts the cap. The stop is
+    // recorded as its own analytics event, with the reason and whether an
+    // upgrade offer is shown, so the cap's cost is readable.
+    const made = existingCalendars();
+    if (made.length >= FREE_CALENDAR_LIMIT) {
+      const existing = made[0];
+      setAtCap(existing);
+      endJob("create-calendar", "error", "free_plan_calendar_limit");
+      reportEvent("limit_hit", {
+        limit: "calendars",
+        limit_key: "walk:limit:calendars",
+        reason: "free_plan_one_calendar",
+        free_allowance: FREE_CALENDAR_LIMIT,
+        existing_calendar: existing.id,
+        offer_shown: true,
+      });
       return;
     }
     setBusy(true);
@@ -425,8 +476,7 @@ export default function AdventBuilder({
     persistDoors,
   ]);
 
-  const saveDoor = useCallback(
-    async (index: number) => {
+  const saveDoor = useCallback(    async (index: number) => {
       setError(null);
       let door: Door;
       let staged: File | null = null;
@@ -873,6 +923,28 @@ export default function AdventBuilder({
         <p className="tool-error" role="alert" data-tool-error>
           {error}
         </p>
+      ) : null}
+
+      {atCap && !cal ? (
+        <div
+          className="limit-card"
+          data-shipsite-paywall=""
+          data-shipsite-moment="limit"
+          data-shipsite-offer="classic-come-soon"
+          role="region"
+          aria-label={strings.limitHeading}
+        >
+          <h3 className="builder-fill-label">{strings.limitHeading}</h3>
+          <p className="quiet">{strings.limitBody}</p>
+          <div className="capability-actions">
+            <a className="btn btn-tonal" href={atCap.editUrl}>
+              {strings.limitOpenExisting}
+            </a>
+            <a className="btn btn-ghost" href="/pricing/">
+              {strings.limitSeePlans}
+            </a>
+          </div>
+        </div>
       ) : null}
     </div>
     {/* The draft note is a limit/privacy note, not a control: it reads below

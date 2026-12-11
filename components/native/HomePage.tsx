@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AdventBuilder from "@/components/native/advent/AdventBuilder";
 import DoorCalendarDemo from "@/components/site/DoorDemo";
+import WeekResults from "@/components/site/WeekResults";
 import { Rich } from "@/components/site/Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -79,6 +80,14 @@ function TableBlock({ table }: { table: Table }) {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("en");
   const sections = content.sections as Section[];
+
+  // The owner's order for the page: the tool is the first screen, then what
+  // the free tier can do, then the three steps — all before the demo — with
+  // the rest of the sections (share, door ideas, who it is for, free vs paid,
+  // closing) after the demo.
+  const earlyIds = new Set(["what-free-includes", "how-it-works"]);
+  const early = sections.filter((s) => earlyIds.has(s.id));
+  const late = sections.filter((s) => !earlyIds.has(s.id));
 
   const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
     "how-it-works": (s) => (
@@ -170,20 +179,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <div className="tool">
               <h2 className="tool-heading">{strings.builderHeading}</h2>
               <AdventBuilder strings={strings} />
+              <WeekResults />
             </div>
           </div>
         </section>
 
-        <section className="home-section demo-section" id="demo">
-          <div className="ss-container">
-            <h2>What a finished calendar looks like</h2>
-            <div className="mini-stage">
-              <DoorCalendarDemo />
-            </div>
-          </div>
-        </section>
-
-        {sections.map((s) => (
+        {early.map((s) => (
           <section key={s.id} id={s.id} className="home-section">
             <div className="ss-container">
               <h2>{s.title}</h2>
@@ -194,7 +195,41 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     {(s.items ?? []).map((it) => (
                       <div key={it.title} className="card">
                         <h3>{it.title}</h3>
-                        <p className="quiet">{it.body}</p>
+                        <p className="quiet">
+                          <Rich text={it.body} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        ))}
+
+        <section className="home-section demo-section" id="demo">
+          <div className="ss-container">
+            <h2>What a finished calendar looks like</h2>
+            <div className="mini-stage">
+              <DoorCalendarDemo />
+            </div>
+          </div>
+        </section>
+
+        {late.map((s) => (
+          <section key={s.id} id={s.id} className="home-section">
+            <div className="ss-container">
+              <h2>{s.title}</h2>
+              {sectionMarkup[s.id]?.(s) ?? (
+                <>
+                  <Rich text={s.body ?? ""} />
+                  <div className="cards">
+                    {(s.items ?? []).map((it) => (
+                      <div key={it.title} className="card">
+                        <h3>{it.title}</h3>
+                        <p className="quiet">
+                          <Rich text={it.body} />
+                        </p>
                       </div>
                     ))}
                   </div>

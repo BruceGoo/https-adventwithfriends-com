@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Rich } from "@/components/site/Prose";
+import WeekResults from "@/components/site/WeekResults";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -59,6 +60,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <div className="ss-container">
                   <h2>{s.title}</h2>
                   <p className="section-lead quiet"><Rich text={s.body} /></p>
+                  <WeekResults className="quiet plan-week-results" />
                   <div className="plan-grid">
                     {planCards.map((p) => {
                       const { name, price } = planNamePrice(p.title);
