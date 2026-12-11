@@ -234,6 +234,17 @@
       "navLabel": "Digital Advent Calendar",
       "lastModified": "2026-12-10",
       "canonical": "/digital-advent-calendar/"
+    },
+    {
+      "path": "/advent-calendar-with-photos-and-videos/",
+      "contentKey": "advent-calendar-with-photos-and-videos",
+      "role": "guide",
+      "title": "Advent Calendar with Photos and Videos – Free, No Account",
+      "description": "Build a free online advent calendar with photos and videos: no account, no watermarks. Photos, messages and YouTube video doors are free; upload your own for $9.99 once.",
+      "index": true,
+      "navLabel": "Photos & Videos",
+      "lastModified": "2026-12-11",
+      "canonical": "/advent-calendar-with-photos-and-videos/"
     }
   ],
   "nav": [
@@ -1763,6 +1774,10 @@
         {
           "label": "Advent calendar comparison",
           "href": "/advent-calendar-comparison/"
+        },
+        {
+          "label": "Photos and videos guide",
+          "href": "/advent-calendar-with-photos-and-videos/"
         }
       ]
     },
