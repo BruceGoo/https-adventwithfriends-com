@@ -1,5 +1,5 @@
 {
-  "title": "Free Online Advent Calendar – Maker With Photos & Videos, No Account",
+  "title": "Free Online Advent Calendar Maker – No Account, No Ads",
   "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits — share one link.",
   "h1": "Build your online advent calendar",
   "heroText": "This advent calendar maker fills the 24 doors with photos, messages or public YouTube videos, then you share one link — your person opens one door a day. Free, no account, no ads.",
@@ -190,6 +190,14 @@
     {
       "question": "Is this a virtual advent calendar or a real one with chocolate?",
       "answer": "A virtual one: the doors open on a web page instead of a cardboard sheet. Each door still holds one small daily gift — a picture, a note or a video — so the ritual of opening one door a day works exactly the same."
+    },
+    {
+      "question": "Are there hidden costs later, once my calendar is made?",
+      "answer": "Nothing in the tool itself. Every door, the share link and the recipient's view are free — the one free limit is one calendar per maker. What costs money at other advent calendar sites is free here, and the only paid thing on this site is the optional Classic unlock."
+    },
+    {
+      "question": "How does my recipient open the calendar?",
+      "answer": "Exactly as you do: they open your share link in any browser, with no account, no sign-up and no app. Doors open one a day on the calendar's time zone, and yesterday's door can be re-opened any time."
     }
   ],
   "schema": {

@@ -8,8 +8,8 @@
   "routes": [
     {
       "path": "/",
-      "contentKey": "home",
-      "title": "Online Advent Calendar – Free Maker, No Account, No Limits",
+  "contentKey": "home",
+  "title": "Free Online Advent Calendar Maker – No Account, No Ads",
       "description": "Build a free online advent calendar with photo, message and video doors. No account, no ads, no view limits — share one link.",
       "index": true,
       "canonical": "/",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d6e3523584a1c8c6ce52e9cc1a9d7be262084478a3a4309990149d18751b1ac8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
