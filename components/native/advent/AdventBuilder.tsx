@@ -775,15 +775,6 @@ export default function AdventBuilder({
                 {strings.localSaveNote}
               </p>
             ) : null}
-            {/* The result moment: the calendar just came back, so the paid
-                tier's gain sits beside it (one card per moment). */}
-            <OfferCard
-              moment="result"
-              offer={classicOffer}
-              title={strings.resultOfferTitle}
-              bullets={[strings.offerBullet1, strings.offerBullet2, strings.offerBullet3]}
-              workaround={strings.limitBody}
-            />
           </>
         ) : null}
         {filled > 0 ? (
@@ -796,6 +787,23 @@ export default function AdventBuilder({
           </ul>
         ) : null}
       </div>
+
+      {/* The result moment: the calendar just came back, so the paid tier's
+          gain sits beside it (one card per moment). On desktop it takes the
+          setup column the form just left, so the loop — fill, result, share
+          and the offer — stays inside one 900px screen (P4) instead of the
+          offer pushing the preview's date input and result below the fold. */}
+      {cal ? (
+        <div className="builder-offer">
+          <OfferCard
+            moment="result"
+            offer={classicOffer}
+            title={strings.resultOfferTitle}
+            bullets={[strings.offerBullet1, strings.offerBullet2, strings.offerBullet3]}
+            workaround={strings.limitBody}
+          />
+        </div>
+      ) : null}
 
       <div className="builder-fill">
         <h3 className="builder-fill-label">{strings.fillHeading}</h3>

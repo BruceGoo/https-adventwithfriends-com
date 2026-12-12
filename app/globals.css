@@ -547,6 +547,9 @@ table.ss-table {
   .stage .capability.tool-card > .builder-fill { grid-column: 2; grid-row: 1; margin-top: 0; }
   .stage .capability.tool-card > .door-editor { grid-column: 2; grid-row: 2; margin-top: 0; }
   .stage .capability.tool-card > .builder-output { grid-column: 3; grid-row: 1; }
+  /* Once the calendar exists the form is gone, so the result-moment offer
+     takes the setup column and the loop keeps one screen (P4). */
+  .stage .capability.tool-card > .builder-offer { grid-column: 1; grid-row: 1; }
   .stage .capability.tool-card > .builder-preview { grid-column: 3; grid-row: 2; }
   .stage .tool { grid-area: tool; padding: 20px 24px; }
   .stage .tool h2 { margin-bottom: 12px; }
