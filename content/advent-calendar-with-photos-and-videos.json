@@ -1,8 +1,8 @@
 {
   "title": "Advent Calendar with Photos and Videos – Free, No Account",
-  "description": "Build a free online advent calendar with photos and videos: no account, no watermarks. Photo and YouTube video doors are free; upload your own for $9.99 once.",
+  "description": "Build a free online advent calendar with photos and videos: upload a photo or add a YouTube video to each of the 24 doors, fill every door in turn, and share one link that needs no account.",
   "h1": "Advent Calendar with Photos and Videos: How to Make One Free",
-  "heroText": "You want to put a photo or a video behind each of the twenty-four doors, and you want to know before you start what that will cost and what it will ask of you. Short answer: on this site the photos, the written messages and the video doors that link to public YouTube videos are all free, with no account and no watermarks — and the only thing money buys is uploading your own video and audio files. This page walks through the whole build, door by door.",
+  "heroText": "You want a photo or a video behind each of the twenty-four doors. This site's online advent calendar maker does it: upload your photos, paste public YouTube links, fill each door in turn, and generate a share link your recipient opens with no account. This page walks through the material that works, the upload specs and the door-by-door build.",
   "ctas": [
     {
       "label": "Start building free",
@@ -16,29 +16,34 @@
   ],
   "sections": [
     {
-      "id": "what-free-really-means",
-      "title": "What \"photos and videos for free\" means here — and what it means elsewhere",
-      "body": "Not every maker means the same thing by free. MyAdvent keeps your own video, audio and music behind its paid tier, and Advent Calendar Maker holds image and video files back for Premium — so if your plan is a calendar full of pictures and clips, their free tiers are more of a preview than a tool.\n\nHere the free tier covers the whole media calendar: photo doors, written message doors and video doors that play any public YouTube video. You build without creating an account, and nothing you make carries a watermark. If you want to see how the other makers' free tiers and prices stack up side by side, the [advent calendar comparison](/advent-calendar-comparison/) lays out all five."
+      "id": "door-media",
+      "title": "Photos and videos that work well behind a door",
+      "body": "A door is small and opens for a moment, so the material that works is the material that reads at a glance. Landscape photos in roughly a 4:3 shape sit best behind the flap; tall phone photos and squares work too, but the flap crops to fit, so keep faces and subjects near the centre of the frame. Screenshots count as photos — a text conversation, a map pin, a ticket scan — and often say more than a posed picture.\n\nVideo doors take a public YouTube video by link. Pick the things a link does better than a file: the song that always plays at your house, the film clip you both love, a performance someone recorded and put online. Before you commit a link, check that it plays for someone who is not signed in to YouTube — a private or deleted video makes a silent door."
     },
     {
-      "id": "free-vs-classic",
-      "title": "Free versus the one-time Classic upgrade",
-      "body": "One line divides the two tiers, and it is worth knowing before you build rather than halfway through.\n\n**Free, with no account:** the complete twenty-four-door calendar — photo doors, text message doors and YouTube video doors playing public videos — with one share link, doors unlocking one per day, and no limit on how often your recipient opens them.\n\n**The Classic upgrade, $9.99 once per calendar:** your own video uploads, up to 250 MB per video, and your own audio uploads, up to 50 MB per file. That is the entire difference, and it is a one-time payment per calendar — no subscription to start and forget to cancel.\n\nSo ask yourself one question before building: do any of your doors need a file you recorded yourself — a home video, a voice note, a clip of the kids? If yes, that door is Classic territory. If your videos are songs, film scenes or anything public on YouTube, the free tier carries the whole calendar."
+      "id": "twenty-four-day-plan",
+      "title": "A day-by-day plan for all 24 days",
+      "body": "The calendar opens one door a day from December 1st to Christmas Eve, so you are planning twenty-four small moments, not one big page. A mix that works: photos on the days with a picture worth opening, a written message on the quieter days, and a video door where a song or a clip lands better than either.\n\nGive the calendar an arc. Open with something that sets the scene on December 1st, put your strongest photo or the song that means the most around the middle, and save December 24th for the message that says the most — it is the door your recipient will remember. The maker lets you fill doors in any order, so hunt down the strong material first and leave the quiet days for whatever is left."
     },
     {
-      "id": "fill-the-doors",
-      "title": "Filling the twenty-four doors with photos and videos",
-      "body": "The rhythm of the thing is one door per day, first of December through Christmas Eve, so you are not filling one big page — you are filling twenty-four small moments. The maker on the [homepage](/) lets you fill them in any order, which matters: hunt for the strong photos first, leave weak doors for whatever is left.\n\n**Photo doors.** Landscape photos in roughly a 4:3 shape read best behind a door flap; tall phone photos and squares work too, but the flap crops to fit, so keep faces and subjects near the centre of the frame. Screenshots count as photos — a text conversation, a map pin, a ticket scan — and often say more than a posed picture.\n\n**Video doors, the free way.** A YouTube door takes any public video by link: paste it, and the door plays that video when opened. This is how the free tier does video — a song that always plays at your house, a film clip you both love, a video someone else made that says it better than you can.\n\n**Video doors, the uploaded way.** An uploaded video door plays your own file, and that is the Classic unlock: up to 250 MB of video per calendar. Choose this when the clip exists only on your phone — the school concert, the birthday message, the thing nobody has put on YouTube."
+      "id": "upload-specs",
+      "title": "Upload specs: formats, counts and lengths",
+      "body": "**Photos.** Any common image format — JPG, PNG, WebP or GIF — up to 6 MB per photo. One photo per door, twenty-four doors in a calendar, uploaded straight from your browser; there is no app to install.\n\n**Video doors.** You do not upload a video file: a video door takes a public YouTube link, and the door plays that video when it opens. Any length YouTube itself plays works — a two-minute song or an hour-long film — and there is no limit on how often your recipient replays it.\n\n**Message doors.** A text you write behind the door, as long or as short as the note needs. No account, no email and no watermark on any of it."
     },
     {
-      "id": "check-every-door",
-      "title": "Check every door before you send the link",
-      "body": "The calendar opens on a schedule you do not control — which means a mistake does not surface when you are there to fix it. It surfaces on the morning the door opens, in front of the person you were surprising.\n\nSo preview every one of the twenty-four before you share the link. Open each door exactly as its recipient will see it, and check the three things that actually go wrong: the photo in the wrong slot, the typo in a message you wrote at midnight, and the YouTube link that plays the wrong video or nothing at all — a private or deleted video makes a silent door.\n\nThe maker's preview lets you open any door on any date, so you can inspect door nineteen in November without waiting for December. Ten minutes of checking buys you twenty-four mornings of not apologising."
+      "id": "fill-doors-step-by-step",
+      "title": "Filling the doors, step by step",
+      "body": "Open the [maker on the homepage](/) and the whole build happens on one screen:\n\n**1. Set the calendar's frame.** Give it a name, pick its time zone and the date the first door unlocks — December 1st unless you are counting down from another day.\n\n**2. Fill the doors in any order.** Tap a door to open its editor: upload a photo, write a message, or paste a public YouTube link for a video door. Mix all three freely across the twenty-four.\n\n**3. Check your work.** The preview opens any door exactly as your recipient will see it on that date, so you can inspect door nineteen in November without waiting for December.\n\n**4. Save and take the links.** Saving hands you the share link and the edit link on one screen, ready to send whenever you are."
     },
     {
-      "id": "when-to-pay",
-      "title": "The honest boundary",
-      "body": "The free tier finishes the whole task. A calendar of photos, messages and YouTube video doors — built, shared, opened daily across all of December by someone with no account — costs nothing here, full stop.\n\nClassic covers more than the uploads, and this page has not said so yet: the same one-time unlock also allows up to 3 calendars and puts a password on the share link, so a second calendar for another family or a link only your recipient can open needs no second purchase. If no door needs any of that, you are done, and nothing else in the tool is held back from you. If a door does need it, you will know which door and why before you pay — the guide to building a [virtual advent calendar](/virtual-advent-calendar/) covers the rest of the build, and if you are still working out what a digital calendar even is, start with [what a digital advent calendar is](/digital-advent-calendar/) and come back here to fill the doors."
+      "id": "share-link-recipient",
+      "title": "The share link and what your recipient sees",
+      "body": "You send one link, pasted into a message or an email. Your recipient opens it in any browser — phone or computer — with no sign-up, no app, no download and no limit on how often they open doors.\n\nBefore a door's day arrives it shows the date and nothing else: the photo, message or video behind it stays hidden until that day comes in the calendar's own time zone. On the day, the door opens to your photo, your note or the video playing right there. Doors stay open once their day has passed, so yesterday's picture can be looked at again this morning."
+    },
+    {
+      "id": "privacy-swap-photo",
+      "title": "Privacy: swap or remove any photo at any time",
+      "body": "The photos you upload are yours to change for as long as the calendar stands. The edit link you get when you save reopens the builder at any point — even mid-December — and swapping a photo, rewriting a message or replacing a video link takes effect the next time that door is opened. Your recipient always sees the current version, never the old one.\n\nWith no account, that edit link is the only key to the calendar, so save it somewhere safe the moment you save the calendar. If you want a door emptied before its day comes, open the same editor and clear it — nothing reaches your recipient that you have not put behind the door yourself."
     }
   ],
   "faq": [
@@ -54,5 +59,9 @@
       "question": "Can I mix photo doors, message doors and video doors in one calendar?",
       "answer": "That is the usual shape of a good calendar. There is no rule that a door holds one kind of thing or that kinds stay in their own lanes — most makers put photos on the days with a picture worth opening, messages on the quieter days, and a video door for a song or a clip that lands better than either."
     }
-  ]
+  ],
+  "closing": {
+    "title": "Open the maker and start building",
+    "text": "Everything on this page happens in the maker — open it, fill your first door, and the calendar takes shape from there."
+  }
 }

@@ -54,6 +54,12 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
 
         <section className="section closing-section">
           <div className="ss-container closing-inner">
+            {content.closing?.title ? <h2>{content.closing.title}</h2> : null}
+            {content.closing?.text ? (
+              <p className="quiet closing-text">
+                <Rich text={content.closing.text} />
+              </p>
+            ) : null}
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
             </Link>

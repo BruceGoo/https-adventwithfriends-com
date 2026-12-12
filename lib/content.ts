@@ -74,6 +74,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  // The guide pages' last section: a heading and one line back to the maker.
+  closing?: { title?: string; text?: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

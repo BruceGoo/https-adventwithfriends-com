@@ -105,12 +105,19 @@ const primary = {
   promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
   // The free tier's calendar cap (the plan's walk:limit:calendars): what the
   // visitor reads when a second creation is stopped, the way back to the
-  // calendar they already made, and the paid tier that lifts the cap — shown
-  // only as coming soon (the site launches free first, no checkout).
+  // calendar they already made, and the paid tier that lifts the cap.
   limitHeading: "The free plan makes one calendar",
-  limitBody: "The calendar you already made is saved and stays yours — keep filling its 24 doors any time. A second calendar comes with the Classic plan, which is coming soon.",
+  limitBody: "The calendar you already made is saved and stays yours — keep filling its 24 doors any time.",
   limitOpenExisting: "Open the calendar you made",
-  limitSeePlans: "See the plans",
+  limitFreeLabel: "Free",
+  limitPaidLabel: "Classic",
+  // The one-time Classic unlock, in the contract's own numbers; the entry
+  // offer leads every buy control (the owner's conversion check step 4).
+  offerClassicButton: "Get Classic — $9.99 once",
+  resultOfferTitle: "More with Classic",
+  offerBullet1: "Your own uploaded video and audio files as doors",
+  offerBullet2: "Make up to 3 calendars",
+  offerBullet3: "Password protection, and Classic calendars never expire",
   // This week's real results, read live from the site's own store: never a
   // rounded-up or invented count — the line only shows the true number.
   weekResultsLabel: "{n} calendars made here in the last 7 days",
