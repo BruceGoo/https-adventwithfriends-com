@@ -170,7 +170,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="ss-container stage-grid">
             <div className="heroTop">
               <h1 className="hero-title">{content.h1}</h1>
-              <p className="lead"><Rich text={content.heroText} /></p>
             </div>
             <div className="heroSide">
               <img src="/images/hero-candle-window.png" alt={content.hero?.alt ?? "A candle-lit window at dusk"} className="hero-img" />
@@ -181,6 +180,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <AdventBuilder strings={strings} />
               <WeekResults />
             </div>
+          </div>
+          {/* The one-sentence explanation sits below the tool, not above it:
+             the first screen is the creator card itself — fields, door grid,
+             start button — and the prose reads after the visitor is done
+             looking at the tool. */}
+          <div className="ss-container stage-lead">
+            <p className="lead"><Rich text={content.heroText} /></p>
           </div>
         </section>
 
