@@ -39,6 +39,9 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
         {content.sections.map((s) => (
           <section key={s.id} id={s.id} className="section">
             <div className="ss-container">
+              {(s.anchors ?? []).map((a) => (
+                <div key={a} id={a} aria-hidden="true" />
+              ))}
               <h2>{s.title}</h2>
               <Paragraphs text={s.body} leadFirst />
             </div>
@@ -52,7 +55,7 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
           </div>
         </section>
 
-        <section className="section closing-section">
+        <section id="when-to-pay" className="section closing-section">
           <div className="ss-container closing-inner">
             {content.closing?.title ? <h2>{content.closing.title}</h2> : null}
             {content.closing?.text ? (

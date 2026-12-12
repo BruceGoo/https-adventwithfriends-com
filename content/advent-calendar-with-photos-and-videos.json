@@ -18,7 +18,7 @@
     {
       "id": "door-media",
       "title": "Photos and videos that work well behind a door",
-      "body": "A door is small and opens for a moment, so the material that works is the material that reads at a glance. Landscape photos in roughly a 4:3 shape sit best behind the flap; tall phone photos and squares work too, but the flap crops to fit, so keep faces and subjects near the centre of the frame. Screenshots count as photos — a text conversation, a map pin, a ticket scan — and often say more than a posed picture.\n\nVideo doors take a public YouTube video by link. Pick the things a link does better than a file: the song that always plays at your house, the film clip you both love, a performance someone recorded and put online. Before you commit a link, check that it plays for someone who is not signed in to YouTube — a private or deleted video makes a silent door."
+      "body": "A door is small and opens for a moment, so the material that works is the material that reads at a glance. Landscape photos in roughly a 4:3 shape sit best behind the flap; tall phone photos and squares work too, but the flap crops to fit, so keep faces and subjects near the centre of the frame. Screenshots count as photos — a text conversation, a map pin, a ticket scan — and often say more than a posed picture.\n\nFor video doors, pick the things a link does better than a file: the song that always plays at your house, the film clip you both love, a performance someone recorded and put online. Before you commit a link, check that it plays for someone who is not signed in to YouTube — a private or deleted video makes a silent door."
     },
     {
       "id": "twenty-four-day-plan",
@@ -27,16 +27,19 @@
     },
     {
       "id": "upload-specs",
+      "anchors": ["what-free-really-means", "free-vs-classic"],
       "title": "Upload specs: formats, counts and lengths",
       "body": "**Photos.** Any common image format — JPG, PNG, WebP or GIF — up to 6 MB per photo. One photo per door, twenty-four doors in a calendar, uploaded straight from your browser; there is no app to install.\n\n**Video doors.** You do not upload a video file: a video door takes a public YouTube link, and the door plays that video when it opens. Any length YouTube itself plays works — a two-minute song or an hour-long film — and there is no limit on how often your recipient replays it.\n\n**Message doors.** A text you write behind the door, as long or as short as the note needs. No account, no email and no watermark on any of it."
     },
     {
       "id": "fill-doors-step-by-step",
+      "anchors": ["fill-the-doors"],
       "title": "Filling the doors, step by step",
       "body": "Open the [maker on the homepage](/) and the whole build happens on one screen:\n\n**1. Set the calendar's frame.** Give it a name, pick its time zone and the date the first door unlocks — December 1st unless you are counting down from another day.\n\n**2. Fill the doors in any order.** Tap a door to open its editor: upload a photo, write a message, or paste a public YouTube link for a video door. Mix all three freely across the twenty-four.\n\n**3. Check your work.** The preview opens any door exactly as your recipient will see it on that date, so you can inspect door nineteen in November without waiting for December.\n\n**4. Save and take the links.** Saving hands you the share link and the edit link on one screen, ready to send whenever you are."
     },
     {
       "id": "share-link-recipient",
+      "anchors": ["check-every-door"],
       "title": "The share link and what your recipient sees",
       "body": "You send one link, pasted into a message or an email. Your recipient opens it in any browser — phone or computer — with no sign-up, no app, no download and no limit on how often they open doors.\n\nBefore a door's day arrives it shows the date and nothing else: the photo, message or video behind it stays hidden until that day comes in the calendar's own time zone. On the day, the door opens to your photo, your note or the video playing right there. Doors stay open once their day has passed, so yesterday's picture can be looked at again this morning."
     },
@@ -53,7 +56,7 @@
     },
     {
       "question": "Can I fix a door after I have already sent the link?",
-      "answer": "Yes. Your edit link opens the calendar for changes at any point, even mid-December — swap a photo, rewrite a message, fix a video link, and the correction shows the next time that door is opened. Keep the edit link saved somewhere safe, because with no account it is the only key."
+      "answer": "Yes. Your edit link opens the calendar for changes at any point, even mid-December — swap a photo, rewrite a message, fix a video link, and the correction shows the next time that door is opened."
     },
     {
       "question": "Can I mix photo doors, message doors and video doors in one calendar?",

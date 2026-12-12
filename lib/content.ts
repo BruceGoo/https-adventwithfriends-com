@@ -56,6 +56,9 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  // Extra scroll anchors the page's saved links and siblings point at,
+  // rendered at the section's top beside its own id.
+  anchors?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string }[];
