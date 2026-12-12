@@ -126,6 +126,10 @@ strong { color: var(--text); }
 
 .quiet { color: var(--text-muted); }
 .prose { max-width: var(--measure); }
+/* Reading text keeps a book-like measure everywhere in the page body, not
+   only inside .prose: past ~90 characters a line the eye loses the next
+   line's start. Headings keep the page's own width. */
+main :is(p, li) { max-width: var(--measure); }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 var(--space-related); }
 .prose li { margin-bottom: 6px; }
 
@@ -809,6 +813,7 @@ nav a{color:var(--secondary);text-decoration:none;font-size:15px}
 nav a:hover{color:var(--text)}
 .stage{padding:40px 0 72px}
 .stage-grid{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;grid-template-areas:"top top" "side tool";gap:28px 48px}
+.stage-lead{margin-top:18px}
 .heroTop{grid-area:top}
 .heroSide{grid-area:side;display:flex;flex-direction:column;border-radius:var(--radius-card);overflow:hidden}
 .heroSide img{flex:1;min-height:300px;width:100%;object-fit:cover;filter:brightness(.85) saturate(.9)}
@@ -896,12 +901,5 @@ footer a:hover{color:var(--accent)}
   .tool { padding: 20px 16px; }
   /* The photo credit only describes the photo, which is hidden here. */
   .heroCap { display: none; }
-  /* Keep the home tool's primary action on the phone's first screen:
-     clamp the home hero's lede to two lines instead of dropping the tool lower.
-     Text pages (pricing, legal, contact) must not have their lede cut. */
-  .heroTop .lead {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden; font-size: 15px; margin-top: 8px;
-  }
   header { padding: 8px 0; }
 }
