@@ -690,6 +690,24 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
     data = null;
   }
   if (!res.ok) return errorJson(data?.error?.message || "checkout_upstream_failed", 502);
+  // The funnel's "opened checkout" step: the session exists and the buyer is
+  // on their way to the provider's hosted page. The page itself may not send
+  // this event (handleSiteEvent refuses it); purchase and refund stay with
+  // the webhook. A failed log never blocks the checkout.
+  try {
+    await ensureSchema(env);
+    const eventId = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare("INSERT INTO shipssite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(
+        eventId,
+        "checkout_started",
+        new URL(requestUrl).pathname,
+        JSON.stringify({ plan: tier.id, session: data.id }),
+        new Date().toISOString(),
+        null,
+      )
+      .run();
+  } catch {}
   return json({ url: data.url, id: data.id }, 201);
 }
 

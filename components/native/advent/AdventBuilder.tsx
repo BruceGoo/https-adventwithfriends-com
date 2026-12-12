@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { beginJob, endJob, installJobFlush, reportEvent, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
+import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type DoorKind = "message" | "photo" | "youtube";
 
@@ -190,6 +191,15 @@ export default function AdventBuilder({
   // The free plan's one-calendar cap met: holds the calendar the maker
   // already has, while the cap card explains where the second calendar lives.
   const [atCap, setAtCap] = useState<{ id: string; editUrl: string } | null>(null);
+  // The entry offer, in the contract's own words and price: every buy control
+  // goes straight to Classic's checkout, never through /pricing/.
+  const classicOffer: PaywallOffer = {
+    id: "classic",
+    tierId: "classic",
+    button: strings.offerClassicButton,
+    terms: null,
+    href: "/api/pay/checkout?plan=classic",
+  };
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.
   const SAMPLE_PREVIEW_DOORS: Record<string, Door> = {
@@ -765,6 +775,15 @@ export default function AdventBuilder({
                 {strings.localSaveNote}
               </p>
             ) : null}
+            {/* The result moment: the calendar just came back, so the paid
+                tier's gain sits beside it (one card per moment). */}
+            <OfferCard
+              moment="result"
+              offer={classicOffer}
+              title={strings.resultOfferTitle}
+              bullets={[strings.offerBullet1, strings.offerBullet2, strings.offerBullet3]}
+              workaround={strings.limitBody}
+            />
           </>
         ) : null}
         {filled > 0 ? (
@@ -927,25 +946,22 @@ export default function AdventBuilder({
       ) : null}
 
       {atCap && !cal ? (
-        <div
-          className="limit-card"
-          data-shipsite-paywall=""
-          data-shipsite-moment="limit"
-          data-shipsite-offer="classic-come-soon"
-          role="region"
-          aria-label={strings.limitHeading}
-        >
-          <h3 className="builder-fill-label">{strings.limitHeading}</h3>
-          <p className="quiet">{strings.limitBody}</p>
+        <>
+          <LimitCard
+            offer={classicOffer}
+            title={strings.limitHeading}
+            limit={{ free: 1, paid: 3, unit: "calendar" }}
+            freeLabel={strings.limitFreeLabel}
+            paidLabel={strings.limitPaidLabel}
+            workaround={strings.limitBody}
+            formatValue={(n) => (n === 1 ? "1 calendar" : `${n} calendars`)}
+          />
           <div className="capability-actions">
-            <a className="btn btn-tonal" href={atCap.editUrl}>
+            <a className="btn btn-ghost" href={atCap.editUrl}>
               {strings.limitOpenExisting}
             </a>
-            <a className="btn btn-ghost" href="/pricing/">
-              {strings.limitSeePlans}
-            </a>
           </div>
-        </div>
+        </>
       ) : null}
     </div>
     {/* The draft note is a limit/privacy note, not a control: it reads below
