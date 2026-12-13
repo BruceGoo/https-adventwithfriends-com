@@ -70,11 +70,19 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                     </p>
                   ) : null}
                 </>
+              ) : s.itemRender === "table" && s.itemColumns ? (
+                <>
+                  <p className="quiet section-lead alone">
+                    <Rich text={s.body} />
+                  </p>
+                  <ItemsTable items={s.items ?? []} columns={s.itemColumns} />
+                </>
               ) : (
                 <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
                   <p className={(s.items ?? []).length ? "quiet section-lead" : "quiet section-lead alone"}>
                     <Rich text={s.body} />
                   </p>
+                  {s.figure ? <SectionFigure kind={s.figure} /> : null}
                   {(s.items ?? []).length ? (
                     <div className="cards two">
                       {(s.items ?? []).map((it) => (
@@ -182,3 +190,70 @@ function ComparisonTable({ section }: { section: PageSection }) {
     </section>
   );
 }
+
+/** A section's items as a two-column scannable table (the item title in the
+ *  row-head column, its body beside it) instead of a card grid. */
+function ItemsTable({
+  items,
+  columns,
+}: {
+  items: NonNullable<PageSection["items"]>;
+  columns: string[];
+}) {
+  if (!items.length) return null;
+  return (
+    <div className="table-wrap">
+      <table className="ss-table">
+        <thead>
+          <tr>
+            {columns.map((c, i) => (
+              <th key={i} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((it) => (
+            <tr key={it.title}>
+              <td className="row-head">{it.title}</td>
+              <td>
+                <Rich text={it.body} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The maker's canvas drawn in code: the same 24-door grid the home builder
+ *  starts from, every door still shut and waiting to be filled, with the
+ *  three steps beside it. */
+function SectionFigure({ kind }: { kind: NonNullable<PageSection["figure"]> }) {
+  if (kind !== "maker-doors") return null;
+  return (
+    <figure className="door-flow">
+      <div className="door-flow-track" aria-hidden="true">
+        <div className="door-flow-mini">
+          {Array.from({ length: 24 }, (_, i) => (
+            <span key={i} />
+          ))}
+        </div>
+        <div className="door-flow-steps">
+          <span>name the calendar</span>
+          <span className="door-flow-arrow">→</span>
+          <span>fill all 24 doors</span>
+          <span className="door-flow-arrow">→</span>
+          <span>save · one link</span>
+        </div>
+      </div>
+      <figcaption className="quiet">
+        The maker&rsquo;s empty canvas: all twenty-four doors ready to be filled — a photo, a message or a link
+        behind each — then one saved link to send. This is what the free tier gives away in full.
+      </figcaption>
+    </figure>
+  );
+}
+
