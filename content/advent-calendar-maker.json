@@ -1,0 +1,142 @@
+{
+  "title": "Advent Calendar Maker – Free, No Account Needed",
+  "description": "Build your own advent calendar online for free: 24 doors with photos, messages and videos, one share link, no account. See exactly what's free and how it works.",
+  "h1": "Advent Calendar Maker: Build Yours Online for Free",
+  "heroText": "An advent calendar maker turns a gift idea into twenty-four little doors your person opens on their phone, one a morning, from the first of December to Christmas Eve. This page tells you exactly what the maker here does, exactly what it costs (nothing, unless you want more), and how to go from empty calendar to sent link in about five minutes.",
+  "ctas": [
+    {
+      "label": "Build my calendar free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "New to the idea? Read the guide",
+      "href": "/digital-advent-calendar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-maker-does",
+      "title": "What an advent calendar maker does",
+      "body": "It takes twenty-four empty doors and lets you put something personal behind each one: a photo, a written message, or a public video. When the doors are filled, it hands you a single link. That link is the whole gift — the recipient opens it on their phone and finds one new door waiting each day from the first of December until Christmas Eve.\n\nNo posting, no wrapping, no app for them to install. The maker is where the calendar is built; the link is where it is received; and the daily door opening is where your twenty-four small surprises get delivered on schedule."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What is free and what the unlock adds",
+      "body": "The free tier here is a complete calendar, not a demo of one. It builds all twenty-four doors — photos, written messages and public video doors included — with no cap on how often doors are viewed, no account to create, and no ads interrupting the morning door opening. If your doors hold photos, words and public videos, you can finish the entire gift without paying anything.\n\nOne thing sits behind the one-time unlock: uploading your own audio and video files, password-protecting the calendar, and the promise that the calendar does not expire. That unlock is the Classic plan, $9.99 once per calendar — no subscription, and nothing about the free calendar is hobbled to push you toward it."
+    },
+    {
+      "id": "how-to-make-one",
+      "title": "How to make one in about five minutes",
+      "body": "Three steps, all in your browser, starting from the maker. It is the first thing you meet on the homepage, so you are building within seconds of arriving — and because there is nothing to sign up for, filling the doors is the very first task, not the reward for a registration form.\n\nThe maker on this site does exactly these steps, in exactly this order.",
+      "items": [
+        {
+          "title": "1. Fill the twenty-four doors",
+          "body": "Work through the doors in any order, giving each a photo, a message or a public video link. They do not have to be finished in one sitting — half-filled doors wait while you hunt for the right photo."
+        },
+        {
+          "title": "2. Generate the share link",
+          "body": "When the doors are filled, the maker produces one link. That link is the calendar — everything you built lives behind it."
+        },
+        {
+          "title": "3. Send it",
+          "body": "Send the link with a short note saying when the first door opens. From then on, a new door unlocks for them every day without you lifting a finger."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who makes these",
+      "body": "The daily door ritual fits different people in different ways — the calendar is the same, the meaning changes.",
+      "items": [
+        {
+          "title": "Families and friends",
+          "body": "One calendar becomes the household's December countdown, with every member contributing doors, so the whole group counts down together even on the days you are not in the same room."
+        },
+        {
+          "title": "Long-distance partners",
+          "body": "A door a morning closes the distance a little: twenty-four small reasons you love them, delivered one at a time, so they start each day knowing you were thinking of it in advance."
+        },
+        {
+          "title": "Classrooms",
+          "body": "A teacher can open a door with the class each morning — a question, a picture, a small surprise — turning the countdown into a daily moment the whole room looks forward to."
+        },
+        {
+          "title": "Remote teams",
+          "body": "Colleagues scattered across cities share one link and each open the same door on their own morning, giving a distributed team a small, human ritual between the meetings."
+        }
+      ]
+    },
+    {
+      "id": "the-guides",
+      "title": "If your question is one step wider",
+      "body": "This page is the maker — you came to build. When you need the idea around the tool instead, one of three guides has it, and each is linked where it belongs rather than repeated here:\n\nThe [digital advent calendar guide](/digital-advent-calendar/) explains what these calendars are and the choices involved, if you are still deciding whether one is the right gift. The [virtual advent calendar walkthrough](/virtual-advent-calendar/) covers making and sharing one in an afternoon, including what to put behind each door and the mistakes that catch first-time makers. And the [photos and videos guide](/advent-calendar-with-photos-and-videos/) goes deep on media doors — what plays free, and when your own uploads need the unlock."
+    },
+    {
+      "id": "proof",
+      "title": "Open one as a recipient first",
+      "body": "Before you spend five minutes building, spend one minute receiving: there is a real, clickable example calendar you can open right now, tapping the doors exactly as your recipient will, and it asks for no registration to do it.\n\nThe reason we show it that way is that the recipient's experience leads everything here. The door opening page is built for a phone first, because that is where it will live for twenty-four mornings — their thumb, their screen, their December."
+    },
+    {
+      "id": "build-yours",
+      "title": "Build yours",
+      "body": "You know what the maker does, what is free, and the three steps it takes. The only thing left is a filled first door — open the maker and build your calendar."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I change the doors after I've sent the link?",
+      "answer": "Yes. Alongside the share link, the maker gives you an edit link — the only key to the calendar, so copy it somewhere safe when you first see it. Keep it even after sending, and you can fix a typo or swap a photo mid-December."
+    },
+    {
+      "question": "What time does each day's door unlock?",
+      "answer": "The calendar follows one time zone, which you set when you build it. Set it to the zone of the person who will open the doors, and each day's door unlocks on their morning, not yours."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/advent-calendar-maker/",
+        "name": "Advent Calendar Maker – Free, No Account Needed",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Online Advent Calendar"
+        }
+      },
+      {
+        "@type": "Article",
+        "headline": "Advent Calendar Maker: Build Yours Online for Free",
+        "description": "Build your own advent calendar online for free: 24 doors with photos, messages and videos, one share link, no account. See exactly what's free and how it works.",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/advent-calendar-maker/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I change the doors after I've sent the link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Alongside the share link, the maker gives you an edit link — the only key to the calendar, so copy it somewhere safe when you first see it. Keep it even after sending, and you can fix a typo or swap a photo mid-December."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What time does each day's door unlock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calendar follows one time zone, which you set when you build it. Set it to the zone of the person who will open the doors, and each day's door unlocks on their morning, not yours."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

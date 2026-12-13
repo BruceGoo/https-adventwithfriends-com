@@ -9,6 +9,7 @@ import AdventCalendarComparisonPage from "./AdventCalendarComparisonPage";
 import VirtualAdventCalendarPage from "./VirtualAdventCalendarPage";
 import DigitalAdventCalendarPage from "./DigitalAdventCalendarPage";
 import AdventCalendarWithPhotosAndVideosPage from "./AdventCalendarWithPhotosAndVideosPage";
+import AdventCalendarMakerPage from "./AdventCalendarMakerPage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import { PrivacyPage } from "./LegalPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/virtual-advent-calendar/": VirtualAdventCalendarPage,
   "/digital-advent-calendar/": DigitalAdventCalendarPage,
   "/advent-calendar-with-photos-and-videos/": AdventCalendarWithPhotosAndVideosPage,
+  "/advent-calendar-maker/": AdventCalendarMakerPage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
