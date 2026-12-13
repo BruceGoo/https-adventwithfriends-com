@@ -89,15 +89,6 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                   ) : null}
                 </div>
               )}
-              {s.id === "free-tier-includes" ? (
-                <figure className="key-nums">
-                  <div><b>24</b><small>doors, all free</small></div>
-                  <div><b>3</b><small>door kinds: photo, message, YouTube</small></div>
-                  <div><b>0</b><small>accounts anywhere</small></div>
-                  <div><b>1</b><small>free calendar per person</small></div>
-                  <figcaption className="quiet">The free tier, in numbers.</figcaption>
-                </figure>
-              ) : null}
             </div>
           </section>
         ))}
@@ -125,8 +116,7 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
   );
 }
 
-/** One dated table, shared by the five-maker comparison table and the
- *  prices-and-limits recap derived from it. */
+/** One dated table, used by the five-maker comparison table. */
 function DatedTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
     <div className="table-wrap">
@@ -147,14 +137,22 @@ function DatedTable({ table }: { table: NonNullable<PageSection["table"]> }) {
               {row.cells.map((cell, j) => (
                 <td key={j} className={j === 0 ? "row-head" : undefined}>
                   {cell}
-                  {j === row.cells.length - 1 && row.sourceUrl ? (
-                    <>
-                      {" "}
-                      <a className="table-source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        Source
-                      </a>
-                    </>
+                  {j === row.cells.length - 1 && (row.sourceUrl || row.observedAt) ? (
+                <>
+                  {" "}
+                  {row.sourceUrl ? (
+                    <a className="table-source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      Source
+                    </a>
                   ) : null}
+                  {row.sourceUrl && row.observedAt ? " · " : null}
+                  {row.observedAt ? (
+                    <span className="quiet">
+                      read <time dateTime={row.observedAt}>{row.observedAt}</time>
+                    </span>
+                  ) : null}
+                </>
+              ) : null}
                 </td>
               ))}
             </tr>

@@ -142,7 +142,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {(s.items ?? []).map((it) => (
             <div key={it.title} className="card paid-card">
               <h3>{it.title}</h3>
-              <p className="quiet">{it.body}</p>
+              <p className="quiet"><Rich text={it.body} /></p>
               <Link href="/pricing/" className="linkrow">
                 See Classic on the pricing page →
               </Link>
