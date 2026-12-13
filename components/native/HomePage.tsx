@@ -90,6 +90,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const late = sections.filter((s) => !earlyIds.has(s.id));
 
   const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
+    "what-free-includes": (s) => (
+      <>
+        <p className="section-lead quiet"><Rich text={s.body} /></p>
+        <div className="sec-grid">
+          <div className="cards">
+            {(s.items ?? []).map((it) => (
+              <div key={it.title} className="card">
+                <h3>{it.title}</h3>
+                <p className="quiet"><Rich text={it.body} /></p>
+              </div>
+            ))}
+          </div>
+          {s.table ? <TableBlock table={s.table} /> : null}
+        </div>
+      </>
+    ),
     "how-it-works": (s) => (
       <div className="steps-wrap">
         <ol className="steps">
