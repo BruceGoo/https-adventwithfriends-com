@@ -19,7 +19,7 @@
     {
       "id": "what-it-is",
       "title": "What a digital advent calendar is, and how it differs from paper",
-      "body": "A digital advent calendar is the paper countdown moved online: twenty-four doors, one of which unlocks each day from the first of December to Christmas Eve, and the person you are surprising opens them through a link on their phone. Nothing is printed, nothing is bought off a shelf, nothing arrives by post — the calendar exists at a web address the moment you finish filling it.\n\nThe differences from paper follow from that. A paper calendar is chosen finished: its doors hide chocolate, and its only schedule is a hand tearing a flap. A digital one is made by you before December starts — each door holds whatever you put behind it, and the daily unlock runs on a clock you set, in the calendar's own time zone, so no door can be raided early. And where a paper calendar is one object for one household, a digital one is one link that opens the same calendar for everyone you send it to.",
+      "body": "Made, not bought: nothing is printed, nothing is bought off a shelf, nothing arrives by post — the calendar exists at a web address the moment you finish filling it, made by you rather than chosen finished.\n\nThe differences from paper follow from that. Paper's doors hide chocolate, and its only schedule is a hand tearing a flap. A digital one is filled before December starts — each door holds whatever you put behind it, and the daily unlock runs on a clock you set, in the calendar's own time zone, so no door can be raided early. And where a paper calendar is one object for one household, a digital one is one link that opens the same calendar for everyone you send it to.",
       "figure": "door-days"
     },
     {
@@ -63,7 +63,7 @@
       "items": [
         {
           "title": "One link does the delivering",
-          "body": "There is nothing to hand over: the maker produces a share link, and that single address is the whole gift. Send it in a message and the calendar opens like any page — no app, no account, nothing to install."
+          "body": "There is nothing to hand over: the maker produces a share link, and that single address is the whole gift — sent once in a message, opened every morning after."
         },
         {
           "title": "The time zone, not a flap, sets the schedule",
@@ -71,7 +71,7 @@
         },
         {
           "title": "Doors hold media, not chocolate",
-          "body": "The same grid carries photo doors, written message doors and public YouTube video doors — all free, all twenty-four, with no view limits and no ads. A paper flap cannot hold a song."
+          "body": "A paper flap cannot hold a song, a scan of a ticket or a note in your own hand. The doors here hold all three on every one of the twenty-four, free."
         },
         {
           "title": "Try a few doors before December",
@@ -101,7 +101,7 @@
     {
       "id": "door-contents",
       "title": "What goes behind the doors: photos, messages, video links",
-      "body": "Three kinds of door carry almost every digital calendar, and all three are free here for the full twenty-four.\n\nPhoto doors take any picture you upload — this year's family photo, a scan of a ticket stub, the screenshot of a text conversation that still makes you laugh. Message doors are words only: the daily note, a memory you have never written down, reason number eleven of twenty-four. Video doors play any public YouTube video you paste a link to — a song, a film clip, a video someone else made that says it better than you could.\n\nPlanning something media-heavy, a picture or a clip behind most of the doors? The [advent calendar with photos and videos](/advent-calendar-with-photos-and-videos/) guide goes deeper on how the photo and video doors behave day by day and how to keep clips loading quickly on a phone.",
+      "body": "Three kinds of door carry almost every digital calendar, and all three are free here for the full twenty-four.\n\nThe examples write themselves once you start: this year's family photo or a scan of a ticket stub behind one door, a memory you have never written down or reason number eleven of twenty-four behind the next, a song or a film clip behind another — the cards below name the three kinds and what each holds.\n\nPlanning something media-heavy, a picture or a clip behind most of the doors? The [advent calendar with photos and videos](/advent-calendar-with-photos-and-videos/) guide goes deeper on how the photo and video doors behave day by day and how to keep clips loading quickly on a phone.",
       "items": [
         {
           "title": "Photo doors",
@@ -124,7 +124,7 @@
       "items": [
         {
           "title": "The time zone is the recipient's",
-          "body": "The daily unlock follows the calendar's zone, not their device. Set it to where they are, or their door opens hours late — or early, and spoils the surprise."
+          "body": "Set it to where they are: timed to your own city, a door lands in the middle of their night — or early, and spoils the surprise."
         },
         {
           "title": "Every door holds something on purpose",
