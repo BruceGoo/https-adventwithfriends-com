@@ -111,9 +111,10 @@ const primary = {
   limitOpenExisting: "Open the calendar you made",
   limitFreeLabel: "Free",
   limitPaidLabel: "Classic",
-  // The one-time Classic unlock, in the contract's own numbers; the entry
-  // offer leads every buy control (the owner's conversion check step 4).
-  offerClassicButton: "Get Classic — $9.99 once",
+  // The one-time Classic unlock, in the pricing contract's own numbers. Until
+  // payments launch (free-first), the label matches content/pricing.json's
+  // coming-soon plan and the control links /pricing/, not checkout.
+  offerClassicButton: "Classic — coming soon, $9.99 once",
   resultOfferTitle: "More with Classic",
   offerBullet1: "Your own uploaded video and audio files as doors",
   offerBullet2: "Make up to 3 calendars",
