@@ -2,7 +2,7 @@
   "title": "Online Advent Calendar Comparison – Prices & Free Tiers, Dated",
   "description": "Five online advent calendar makers compared: prices and free tiers re-checked 13 December 2026; sign-up rules, daily unlock behaviour and previews not re-checked that day keep their 2 December date.",
   "h1": "Online advent calendar comparison: prices and free tiers, dated",
-  "heroText": "You are picking where to build your calendar, and every maker prices it differently. This page lines up five of them side by side — what is free, what the paid tiers are priced at, whether you need an account, and how each one handles the daily unlock — with the date each fact was checked: prices and free tiers re-checked on 13 December 2026, the rest of each row dated 2 December, so a price you read here is a price that was true on that day.",
+  "heroText": "You are picking where to build your calendar, and every maker prices it differently. This page lines up five of them side by side — what is free, what the paid tiers are priced at, whether you need an account, and how each one handles the daily unlock — with the date each fact was checked, so a price you read here is a price that was true on that day.",
   "ctas": [
     {
       "label": "Build my calendar free",
@@ -118,15 +118,15 @@
     {
       "id": "check-dates",
       "title": "Each cell keeps its own check date; facts not re-checked keep 2 December",
-      "body": "The table above is not one blanket date. Prices and free tiers were re-checked on 13 December 2026 on each maker's own page; the columns about accounts, daily unlock and preview were read on 2 December 2026 and were not re-checked that day, so those cells keep the 2 December date. A date on this page is the day a cell's fact was read — not the day the page was published, and not a promise about tomorrow.",
+      "body": "The table above is not one blanket date. A date on this page is the day a cell's fact was read — not the day the page was published, and not a promise about tomorrow.",
       "items": [
         {
           "title": "Dated 13 December 2026",
-          "body": "The price and free-tier cells for all five makers, read that day from each maker's own pricing page: MyAdvent's Pro and Pro+ one-time prices, DailyReveal's one-time range, Advent Calendar Maker's Premium unlock, AdventMyFriend's free-only page and this maker's Classic unlock."
+          "body": "The price and free-tier cells for all five makers: MyAdvent's Pro and Pro+ one-time prices, DailyReveal's one-time range, Advent Calendar Maker's Premium unlock, AdventMyFriend's free-only page and this maker's Classic unlock."
         },
         {
           "title": "Kept from 2 December 2026",
-          "body": "The account-needed, daily-unlock and preview columns, and every other read this page quotes: not re-checked on 13 December, and dated where they are stated."
+          "body": "The account-needed, daily-unlock and preview columns, and every other read this page quotes, dated where it is stated."
         }
       ]
     },
@@ -259,7 +259,7 @@
     {
       "id": "methodology",
       "title": "How this comparison was put together",
-      "body": "Each row was read from the maker's own homepage or pricing page on 2 December 2026: [MyAdvent](https://www.myadvent.net/en/) (read 2026-12-02), [DailyReveal](https://dailyreveal.app/en) (read 2026-12-02), [Advent Calendar Maker](https://adventcalendarmaker.com) (read 2026-12-02) and [AdventMyFriend](https://adventmyfriend.com/) (read 2026-12-02). Prices and free tiers were re-checked on 13 December 2026 on the same pages; facts not re-checked that day keep the 2 December read.",
+      "body": "Each row was read from the maker's own homepage or pricing page on 2 December 2026: [MyAdvent](https://www.myadvent.net/en/) (read 2026-12-02), [DailyReveal](https://dailyreveal.app/en) (read 2026-12-02), [Advent Calendar Maker](https://adventcalendarmaker.com) (read 2026-12-02) and [AdventMyFriend](https://adventmyfriend.com/) (read 2026-12-02). Which rows carry which date is stated beside the table above.",
       "items": [
         {
           "title": "What we recorded",
@@ -300,7 +300,7 @@
     },
     {
       "question": "Are these prices still accurate when I read this?",
-      "answer": "Each price and free-tier figure was re-checked on its maker's own page on 13 December 2026; facts not re-checked that day (accounts, unlock behaviour, previews) keep their 2 December date. Makers do change prices between seasons, so if you are deciding weeks later, click through and confirm the figure before you pay."
+      "answer": "Every figure in the table above carries the date it was read. Makers do change prices between seasons, so if you are deciding weeks later, click through and confirm the current figure with the maker itself."
     }
   ],
   "schema": {
