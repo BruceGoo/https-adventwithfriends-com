@@ -69,18 +69,6 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                       <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
                     </p>
                   ) : null}
-                  {(s.items ?? []).length ? (
-                    <div className="cards two">
-                      {(s.items ?? []).map((it) => (
-                        <div key={it.title} className="card">
-                          <h3>{it.title}</h3>
-                          <p className="quiet">
-                            <Rich text={it.body} />
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
                 </>
               ) : (
                 <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
