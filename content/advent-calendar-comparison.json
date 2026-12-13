@@ -119,6 +119,8 @@
       "id": "check-dates",
       "title": "Each cell keeps its own check date; facts not re-checked keep 2 December",
       "body": "The table above is not one blanket date. A date on this page is the day a cell's fact was read — not the day the page was published, and not a promise about tomorrow.",
+      "itemRender": "table",
+      "itemColumns": ["Date kept", "What it covers"],
       "items": [
         {
           "title": "Dated 13 December 2026",
@@ -134,6 +136,8 @@
       "id": "how-to-choose",
       "title": "How to choose between them",
       "body": "The differences that actually decide it, from the table above. New to the whole idea? Read [how to make and share a virtual advent calendar](/virtual-advent-calendar/) first, or the [digital advent calendar guide](/digital-advent-calendar/) if you only want the term explained.\n\nAlready settled on a media calendar? The [advent calendar with photos and videos](/advent-calendar-with-photos-and-videos/) guide covers the photo and YouTube doors and the one-time Classic unlock for own uploads.",
+      "itemRender": "table",
+      "itemColumns": ["If this is you", "What decides it"],
       "items": [
         {
           "title": "If you refuse accounts",
@@ -173,12 +177,25 @@
           "title": "What no-account means in practice",
           "body": "On this maker you go from the first screen of the [home page](/) to a saved calendar with a share link, and you never type an email. Nothing is parked behind a sign-up to finish later."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Who asks you to sign up (read 2 December 2026)",
+        "columns": ["Maker", "Account needed"],
+        "rows": [
+          { "cells": ["Online Advent Calendar", "No, on the free tier"] },
+          { "cells": ["MyAdvent", "No"] },
+          { "cells": ["DailyReveal", "Yes — the account gives 2 free Discovery calendars and 3 AI credits"] },
+          { "cells": ["Advent Calendar Maker", "Yes — the free 24-door calendar is sign-up required"] },
+          { "cells": ["AdventMyFriend", "No"] }
+        ]
+      }
     },
     {
       "id": "lost-share-links",
       "title": "The risk of lost share links",
       "body": "The table shows how each maker hands the calendar over — AdventMyFriend: one link to send; here: a share link plus a secret edit link — but none of the five pages read on 2 December 2026 states what happens when a link is lost, so the table records nothing about recovery, and neither will we. What you can do is make a lost link harmless: keep the links the maker gave you at save time.",
+      "itemRender": "table",
+      "itemColumns": ["The habit", "What it saves you"],
       "items": [
         {
           "title": "Keep the edit link, not just the share link",
@@ -254,11 +271,14 @@
     {
       "id": "try-it-now",
       "title": "Try it now — build the free 24-door calendar from this page",
-      "body": "Build it free on the spot with the maker: 24 doors that each hold a photo, a written message or a video, no account at any step, and one door opens a day on the time zone you set for the person who receives it. Name the calendar, fill the doors, save, and send one link."
+      "body": "Build it free on the spot with the maker: 24 doors that each hold a photo, a written message or a video, no account at any step, and one door opens a day on the time zone you set for the person who receives it. Name the calendar, fill the doors, save, and send one link.",
+      "figure": "maker-doors"
     },
     {
       "id": "methodology",
       "title": "How this comparison was put together",
+      "itemRender": "table",
+      "itemColumns": ["How the rows were read", "What that means"],
       "body": "Each row was read from the maker's own homepage or pricing page on 2 December 2026: [MyAdvent](https://www.myadvent.net/en/) (read 2026-12-02), [DailyReveal](https://dailyreveal.app/en) (read 2026-12-02), [Advent Calendar Maker](https://adventcalendarmaker.com) (read 2026-12-02) and [AdventMyFriend](https://adventmyfriend.com/) (read 2026-12-02). Which rows carry which date is stated beside the table above.",
       "items": [
         {

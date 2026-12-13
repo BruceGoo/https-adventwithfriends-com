@@ -67,8 +67,15 @@ export type PageSection = {
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
   // A figure drawn in code beside prose-only sections: "door-days" is the
-  // site's 24-door grid mid-December (some doors unlocked, the rest shut).
-  figure?: "door-days";
+  // site's 24-door grid mid-December (some doors unlocked, the rest shut);
+  // "maker-doors" is the same grid as the maker's empty canvas (every door
+  // still shut, waiting to be filled).
+  figure?: "door-days" | "maker-doors";
+  // Render this section's items as a two-column table (itemColumns names the
+  // headers, item titles become the first cell, bodies the second) instead of
+  // a card grid — for long stretches of prose that need a landing point.
+  itemRender?: "table";
+  itemColumns?: string[];
 };
 
 export type PageContent = {
