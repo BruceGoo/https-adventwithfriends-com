@@ -33,7 +33,19 @@
           "title": "The one free limit",
           "body": "The free tier makes one calendar per maker. When you want a second or third calendar, that is Classic — a one-time unlock, on the pricing page. Nothing else in the tool is held back."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the free tier includes",
+        "columns": ["What you get", "On the free tier"],
+        "rows": [
+          { "cells": ["Doors", "All 24 — photo, message and video"] },
+          { "cells": ["Preview", "Date-picker preview of any door, on any date, before you send"] },
+          { "cells": ["Share link", "One link; no view limit, no account for your recipient"] },
+          { "cells": ["Ads", "None"] },
+          { "cells": ["Price", "$0 — the whole product, not a trial"] },
+          { "cells": ["The one limit", "One calendar per maker; more is the one-time Classic unlock"] }
+        ]
+      }
     },
     {
       "id": "how-it-works",

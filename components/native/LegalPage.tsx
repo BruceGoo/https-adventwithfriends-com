@@ -52,7 +52,8 @@ function LegalDoc({ content, config, echo }: NativeRouteProps & { echo?: React.R
                   <ul className="legal-points">
                     {s.items.map((it) => (
                       <li key={it.title}>
-                        <strong>{it.title}</strong> — <Rich text={it.body} />
+                        <strong className="legal-point-name">{it.title}</strong>
+                        <p className="legal-point-body"><Rich text={it.body} /></p>
                       </li>
                     ))}
                   </ul>

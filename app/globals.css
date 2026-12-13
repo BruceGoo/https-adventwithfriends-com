@@ -619,6 +619,12 @@ table.ss-table {
 .saved-doors-list li { margin-bottom: 4px; }
 /* A pricing table's term column must not collapse to a word per line. */
 .table-wrap th, .ss-table th { min-width: 150px; }
+
+/* The legal pages' point lists: each item is a bold lead line with its body
+   under it, and room between items so they read as separate points. */
+.legal-points { list-style: none; padding: 0; margin: 0 0 1em; }
+.legal-points > li + li { margin-top: 0.75em; }
+.legal-points > li > strong { display: block; margin-bottom: 0.2em; }
 .door-file-name { margin-top: 4px; font-size: 0.85rem; }
 
 /* The example control and its credit share one row; the door grid gets a
