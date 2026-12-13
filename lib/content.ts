@@ -66,6 +66,9 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  // A figure drawn in code beside prose-only sections: "door-days" is the
+  // site's 24-door grid mid-December (some doors unlocked, the rest shut).
+  figure?: "door-days";
 };
 
 export type PageContent = {
@@ -74,6 +77,9 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  // A distinct handoff line under the ctas (guide pages): one sentence naming
+  // the free maker and what it does, with a link into it.
+  toolHandoff?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

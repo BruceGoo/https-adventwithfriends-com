@@ -3,6 +3,7 @@
   "description": "What a digital advent calendar is, how it differs from paper ones, and how to make one free online: photos, videos and messages behind the doors.",
   "h1": "Digital Advent Calendar: What It Is and How to Make One Online Free",
   "heroText": "A digital advent calendar is the paper countdown calendar moved online: twenty-four doors that unlock one per day, opened by the person you're surprising through a link on their phone instead of on a cardboard sheet. This page weighs the trade-offs against paper, shows the three ways to deliver one, and walks through making one free in your browser.",
+  "toolHandoff": "[Free maker on this site](/): fill all 24 doors without an account — photos, messages and video links — one door opens a day on the calendar's time zone, and you get one share link to send.",
   "ctas": [
     {
       "label": "Start building free",
@@ -16,9 +17,15 @@
   ],
   "sections": [
     {
-      "id": "digital-vs-paper",
-      "title": "Digital vs paper calendars: the trade-offs",
-      "body": "Paper wins the ritual. The cardboard sheet on the breakfast table, the flap torn a little too early, the chocolate of dubious quality — a physical advent calendar is something small hands can own with no device, no battery and no adult supervision. Nothing to set up, nothing that can fail on the twenty-third, and it doubles as a decoration in the room.\n\nDigital wins on what goes inside and who can open it. A digital advent calendar for family members scattered across different cities holds photos of the year, a voice message from a grandparent, a video door playing the song that always plays in your kitchen — things no printed flap can carry — and it reaches anyone with a phone, on the first of December, without a stamp or a courier deciding the timing. Doors cannot be raided early, and the calendar can keep its twenty-four days open long after the season ends.\n\nSo the choice is mostly about the recipient. Under the same roof and under five years old, paper still wins. Anyone further away than the next room — a partner who travels, grown-up kids, a friend abroad — gets more from a calendar they open on their phone each morning.",
+      "id": "what-it-is",
+      "title": "What a digital advent calendar is, and how it differs from paper",
+      "body": "A digital advent calendar is the paper countdown moved online: twenty-four doors, one of which unlocks each day from the first of December to Christmas Eve, and the person you are surprising opens them through a link on their phone. Nothing is printed, nothing is bought off a shelf, nothing arrives by post — the calendar exists at a web address the moment you finish filling it.\n\nThe differences from paper follow from that. A paper calendar is chosen finished: its doors hide chocolate, and its only schedule is a hand tearing a flap. A digital one is made by you before December starts — each door holds whatever you put behind it, and the daily unlock runs on a clock you set, in the calendar's own time zone, so no door can be raided early. And where a paper calendar is one object for one household, a digital one is one link that opens the same calendar for everyone you send it to.",
+      "figure": "door-days"
+    },
+    {
+      "id": "paper-vs-digital",
+      "title": "What paper wins, what digital wins",
+      "body": "Neither replaces the other — they are different gifts for different December mornings. Under the same roof with small children, paper usually wins. For anyone further away than the next room, digital carries more.",
       "items": [
         {
           "title": "Where paper wins",
@@ -31,9 +38,9 @@
       ]
     },
     {
-      "id": "who-it-suits",
-      "title": "Three ways to deliver a digital calendar: link, embed, countdown",
-      "body": "However a maker builds the doors, they end up in front of your person one of three ways.\n\nA link is the plainest road: the maker gives you one web address, you send it in a message, and the recipient taps it each morning. No app, no account, nothing for them to install — the calendar lives at that address and opens like any page on their phone. This is the road the maker on the [homepage](/) takes, because for a gift between two people it asks the least of the person receiving it.\n\nAn embed puts the calendar inside a page you already run — a family blog, a club website — so visitors find it where they already come. It suits the person who owns a website and wants the calendar as part of it; the recipient experience is the same, but someone has to keep that page alive all December.\n\nA countdown page leads with the wait rather than the doors: a clock running down to the first of December, then the daily opening on top of it. It sets the scene well for a shared family calendar, though the doors themselves still need filling one by one.\n\nWhichever delivery you picture, the building work is identical: fill the doors, preview them, send what the maker produces.",
+      "id": "delivery",
+      "title": "Three ways to deliver it: link, embed, countdown",
+      "body": "However a maker builds the doors, they end up in front of your person one of three ways.\n\nA link is the plainest road: the maker gives you one web address, you send it in a message, and the recipient taps it each morning. No app, no account, nothing for them to install — the calendar lives at that address and opens like any page on their phone. This is the road the maker on the [homepage](/) takes, because for a gift between two people it asks the least of the person receiving it.\n\nAn embed puts the calendar inside a page you already run — a family blog, a club website — so visitors find it where they already come. It suits the person who owns a website and wants the calendar as part of it; the recipient experience is the same, but someone has to keep that page alive all December.\n\nA countdown page leads with the wait rather than the doors: a clock running down to the first of December, then the daily opening on top of it. It sets the scene well for a shared family calendar, though the doors themselves still need filling one by one.\n\nWhichever road you picture, the doors get filled once, in the maker on the [homepage](/) — the click-by-click build is the [virtual advent calendar walkthrough](/virtual-advent-calendar/)'s job, and this page stays on the digital side: getting the calendar to your person, and what goes inside.",
       "items": [
         {
           "title": "Link — best for one person",
@@ -50,40 +57,50 @@
       ]
     },
     {
-      "id": "digital-vs-virtual",
-      "title": "How a digital calendar differs from a virtual one, in one paragraph",
-      "body": "In everyday use they are the same thing: both words describe twenty-four online doors that unlock one per day, and makers use them interchangeably for the same product. Where the two words do point somewhere different is the kind of help you need — a digital advent calendar page like this one stays with the idea, the trade-offs and the choices, while the hands-on part lives in the [virtual advent calendar guide](/virtual-advent-calendar/), which walks the whole build from opening the maker to sending the link and names the pitfalls that catch first-time makers. Read this page to decide, that one to build. Or skip the reading and build one now in the free [advent calendar maker](/advent-calendar-maker/)."
-    },
-    {
-      "id": "how-to-make-one",
-      "title": "How to make a digital advent calendar free: the steps",
-      "body": "You make a digital advent calendar free, with no account, in the maker at the top of the [homepage](/) — it builds the complete twenty-four-door calendar in a browser, in about an hour. The steps below take you from an empty grid to a link you can send tonight.",
+      "id": "make-it-free",
+      "title": "How to make a digital advent calendar free",
+      "body": "You make a digital advent calendar free in one browser, with no account: the [advent calendar maker](/advent-calendar-maker/) at the top of the homepage builds the complete twenty-four-door calendar with nothing held back, and the [virtual advent calendar walkthrough](/virtual-advent-calendar/) covers the clicking part step by step. What is worth knowing here is what makes a calendar digital rather than paper — four things that decide whether it works on the first of December.",
       "items": [
         {
-          "title": "1. Open the maker",
-          "body": "It is the first thing on the homepage — no sign-up gate in front of it, so you are filling doors within seconds of arriving."
+          "title": "One link does the delivering",
+          "body": "There is nothing to hand over: the maker produces a share link, and that single address is the whole gift. Send it in a message and the calendar opens like any page — no app, no account, nothing to install."
         },
         {
-          "title": "2. Set the frame",
-          "body": "Name the calendar, pick the date the first door opens, and set the time zone to the recipient's so each door unlocks on their morning, not yours."
+          "title": "The time zone, not a flap, sets the schedule",
+          "body": "Each door unlocks on the schedule you gave the calendar, in its time zone. Set it to the recipient's and every door opens on their morning, not yours."
         },
         {
-          "title": "3. Fill the twenty-four doors",
-          "body": "Work through the grid in any order: a photo here, a written message there, a public YouTube link behind another. Half-filled doors can wait while you hunt for the right picture."
+          "title": "Doors hold media, not chocolate",
+          "body": "The same grid carries photo doors, written message doors and public YouTube video doors — all free, all twenty-four, with no view limits and no ads. A paper flap cannot hold a song."
         },
         {
-          "title": "4. Preview every door",
-          "body": "The date picker opens any door exactly as your person will see it on that date — where a typo or a broken video link gets caught by you instead of them."
-        },
-        {
-          "title": "5. Save, then send",
-          "body": "Copy the edit link somewhere safe — it is the only key to the calendar. Then copy the share link, send it, and add one line saying when the first door opens."
+          "title": "Try a few doors before December",
+          "body": "Open several ahead of time — a broken video link or a typo is a one-minute fix today and an apology on the ninth."
         }
       ]
     },
     {
-      "id": "what-doors-can-hold",
-      "title": "What goes behind the doors: photos, messages, videos",
+      "id": "faraway-family",
+      "title": "A digital advent calendar for family far away: time zones, door times, reminders",
+      "body": "This is where a digital advent calendar for family members in other cities or other countries beats any paper version: the calendar travels instantly, and its schedule follows the person who opens it rather than the person who made it. Three settings and one habit make it work.",
+      "items": [
+        {
+          "title": "Time zone — set it to theirs",
+          "body": "The daily unlock follows the zone the calendar was given, not the recipient's device. A calendar made in London for family in Sydney should unlock on Sydney midnight, or doors arrive in the middle of their night."
+        },
+        {
+          "title": "Door time — midnight, and it stays open",
+          "body": "Each door unlocks at midnight in the calendar's zone and keeps waiting: your person opens it whenever their morning starts, and nothing expires by evening."
+        },
+        {
+          "title": "Reminders — yours to send",
+          "body": "The link reminds no one by itself, which is part of why it asks for no email addresses. Send it with a line like \"First door opens 1 December — one a morning until Christmas Eve\", pin it in the family group chat, and nudge once around day three while the ritual is forming."
+        }
+      ]
+    },
+    {
+      "id": "door-contents",
+      "title": "What goes behind the doors: photos, messages, video links",
       "body": "Three kinds of door carry almost every digital calendar, and all three are free here for the full twenty-four.\n\nPhoto doors take any picture you upload — this year's family photo, a scan of a ticket stub, the screenshot of a text conversation that still makes you laugh. Message doors are words only: the daily note, a memory you have never written down, reason number eleven of twenty-four. Video doors play any public YouTube video you paste a link to — a song, a film clip, a video someone else made that says it better than you could.\n\nPlanning something media-heavy, a picture or a clip behind most of the doors? The [advent calendar with photos and videos](/advent-calendar-with-photos-and-videos/) guide goes deeper on how the photo and video doors behave day by day and how to keep clips loading quickly on a phone.",
       "items": [
         {
@@ -101,8 +118,8 @@
       ]
     },
     {
-      "id": "share-checklist",
-      "title": "A checklist before you share",
+      "id": "checklist",
+      "title": "A checklist before you send",
       "body": "Five minutes here saves a December of small apologies. Run down the list before the link leaves your hands.",
       "items": [
         {
