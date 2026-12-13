@@ -34,7 +34,7 @@
   --type-heading: 1.35rem;
   --type-lead: 1.1rem;
   --type-body: 17px;
-  --measure: 64ch;
+  --measure: 640px;
 }
 
 @theme inline {
@@ -687,11 +687,24 @@ table.ss-table {
 .contact-form-card {
   background: var(--surface); border-radius: var(--radius); padding: 26px;
   display: grid; gap: var(--space-related);
-  max-width: 640px;
+  max-width: var(--measure);
 }
 .contact-status { min-height: 1.4em; margin: 0; font-weight: 600; }
 .contact-status[data-state="ok"] { color: var(--ok); }
 .contact-status[data-state="error"] { color: var(--bad); }
+
+/* The two contact lists: each point reads as its own card — a scannable
+   title line, then the detail — with real room between points. */
+.contact-points {
+  list-style: none; margin: 0 0 var(--space-group); padding: 0;
+  display: grid; gap: var(--space-group);
+}
+.contact-point {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.contact-point h3 { margin: 0 0 4px; font-size: 16px; }
+.contact-point p { margin: 0; }
 
 /* ---------- misc ---------- */
 .hero { padding-block: 36px 24px; }
@@ -716,7 +729,7 @@ table.ss-table {
     align-items: start;
   }
 }
-.hero-lede { font-size: var(--type-lead); color: var(--text-muted); max-width: 46ch; }
+.hero-lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); }
 @media (max-width: 1019px) {
   .hero-lede { font-size: 1rem; }
 }
@@ -741,7 +754,7 @@ figure.ss-figure figcaption {
   font-size: 1.15rem;
   line-height: 1.55;
   font-weight: 600;
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 /* ---------- builder example control ---------- */
@@ -790,7 +803,7 @@ figure.ss-figure figcaption {
 .door-demo { margin-top: 4px; }
 .door-demo .door-grid { list-style: none; margin: 0; padding: 0; }
 .door-demo-head { font-weight: 600; margin: 0 0 14px; }
-.door-demo-note { margin-top: 14px; font-size: 0.925rem; max-width: 640px; }
+.door-demo-note { margin-top: 14px; font-size: 0.925rem; max-width: var(--measure); }
 
 /* ---------- contact teaser on content pages ---------- */
 .contact-teaser .contact-form-card { margin-top: var(--space-related); }
@@ -818,7 +831,7 @@ nav a:hover{color:var(--text)}
 .heroSide{grid-area:side;display:flex;flex-direction:column;border-radius:var(--radius-card);overflow:hidden}
 .heroSide img{flex:1;min-height:300px;width:100%;object-fit:cover;filter:brightness(.85) saturate(.9)}
 h1{font-size:clamp(34px,3.4vw,50px);line-height:1.12}
-.lead{margin-top:14px;color:var(--text);max-width:58ch}
+.lead{margin-top:14px;color:var(--text);max-width:var(--measure)}
 .heroCap{margin-top:18px;font-size:13px;color:var(--secondary)}
 .tool{background:var(--surface);border-radius:var(--radius-card);padding:28px}
 .tool h2{font-size:20px;margin-bottom:18px}
@@ -902,4 +915,53 @@ footer a:hover{color:var(--accent)}
   /* The photo credit only describes the photo, which is hidden here. */
   .heroCap { display: none; }
   header { padding: 8px 0; }
+}
+
+/* ---------- code-drawn landing points ---------- */
+/* A lead with nothing beside it sits centred in the container (the kit's
+   "column centred when nothing goes beside it"), so a prose-only section
+   never leaves an empty half on desktop. */
+.section-lead.alone { margin-inline: auto; }
+
+/* The 24-door motif drawn in code, with the flow steps beside it. */
+.door-flow { margin: var(--space-group) auto 0; max-width: var(--measure); }
+.door-flow-track { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.door-flow-mini {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+  width: 78px; flex: none;
+}
+.door-flow-mini span {
+  aspect-ratio: 1 / 1; border-radius: 3px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+}
+.door-flow-mini span:nth-child(4n+1) { background: var(--accent); }
+.door-flow-steps {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 0.925rem; color: var(--text-muted);
+}
+.door-flow-steps span {
+  background: var(--surface-alt); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 12px;
+}
+.door-flow-steps .door-flow-arrow {
+  border: none; background: none; color: var(--accent);
+  font-weight: 700; padding: 0;
+}
+
+/* Key numbers: a scannable landing beside or under a long stretch of prose. */
+.key-nums {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin: var(--space-group) auto 0; max-width: var(--measure);
+}
+.key-nums > div {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-alt); padding: 10px 16px;
+}
+.key-nums b {
+  display: block; font-family: var(--font-display);
+  font-size: 1.3rem; color: var(--accent);
+}
+.key-nums small { color: var(--text-muted); }
+.key-nums figcaption {
+  width: 100%; font-size: 0.9rem; color: var(--text-muted);
 }

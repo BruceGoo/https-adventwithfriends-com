@@ -37,8 +37,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                     <p className="quiet">{about.body}</p>
                     <ul className="contact-points">
                       {(about.items ?? []).map((it) => (
-                        <li key={it.title}>
-                          <strong>{it.title}</strong> — {it.body}
+                        <li key={it.title} className="contact-point">
+                          <h3>{it.title}</h3>
+                          <p className="quiet">{it.body}</p>
                         </li>
                       ))}
                     </ul>
@@ -50,8 +51,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                     <p className="quiet">{not.body}</p>
                     <ul className="contact-points">
                       {(not.items ?? []).map((it) => (
-                        <li key={it.title}>
-                          <strong>{it.title}</strong> — {it.body}
+                        <li key={it.title} className="contact-point">
+                          <h3>{it.title}</h3>
+                          <p className="quiet">{it.body}</p>
                         </li>
                       ))}
                     </ul>

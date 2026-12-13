@@ -183,7 +183,49 @@
     {
       "id": "media-paywall",
       "title": "Who puts photos and videos behind a paywall",
-      "body": "Every maker in the table puts pictures or video in a calendar, on different terms. Photos are free here and on AdventMyFriend (which adds songs and GIFs); MyAdvent's free tier includes photos and YouTube videos with 20 s voice messages; DailyReveal's free creation and preview come with an account. Advent Calendar Maker is the one that holds pictures back: its free calendar holds text and YouTube videos only, and its paid Premium unlocks images, links and video files. Here, uploading your own video and audio files — up to 250 MB per video, 50 MB per audio file — is the paid Classic unlock.",
+      "body": "Every maker in the table puts pictures or video in a calendar, on different terms. The media picture, maker by maker:",
+      "table": {
+        "caption": "Photos and videos: what is free and what is paid, maker by maker",
+        "columns": ["Maker", "Free media", "What is paid"],
+        "rows": [
+          {
+            "cells": [
+              "Online Advent Calendar",
+              "Photos, messages and YouTube links, free on every door",
+              "Your own uploaded video and audio files — up to 250 MB per video, 50 MB per audio file — are the paid Classic unlock"
+            ]
+          },
+          {
+            "cells": [
+              "MyAdvent",
+              "Photos, YouTube videos and 20 s voice messages on the free tier",
+              "Pro €5.99 / Pro+ €11.99, one-time per calendar"
+            ]
+          },
+          {
+            "cells": [
+              "DailyReveal",
+              "Free creation and preview, with an account",
+              "One-time purchase from €3.90, no subscription"
+            ]
+          },
+          {
+            "cells": [
+              "Advent Calendar Maker",
+              "The one that holds pictures back: its free calendar holds text and YouTube videos only",
+              "Paid Premium unlocks images, links and video files"
+            ]
+          },
+          {
+            "cells": [
+              "AdventMyFriend",
+              "Photos, videos, songs and GIFs, completely free",
+              "Nothing paid was shown on the page read"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      },
       "items": [
         {
           "title": "One-time fees, never a subscription",

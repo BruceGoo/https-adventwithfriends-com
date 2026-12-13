@@ -188,6 +188,29 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="ss-container stage-lead">
             <p className="lead"><Rich text={content.heroText} /></p>
           </div>
+          {/* A landing point drawn in code — the 24-door motif and the four
+             steps — so the text run under the tool is not a wall of prose. */}
+          <div className="ss-container">
+            <figure className="door-flow">
+              <div className="door-flow-track" aria-hidden="true">
+                <div className="door-flow-mini">
+                  {Array.from({ length: 24 }, (_, i) => (
+                    <span key={i} />
+                  ))}
+                </div>
+                <div className="door-flow-steps">
+                  <span>Fill the 24 doors</span>
+                  <span className="door-flow-arrow">→</span>
+                  <span>Save</span>
+                  <span className="door-flow-arrow">→</span>
+                  <span>Share one link</span>
+                  <span className="door-flow-arrow">→</span>
+                  <span>A door opens each day</span>
+                </div>
+              </div>
+              <figcaption className="quiet">From empty doors to a shared calendar — the whole flow, free.</figcaption>
+            </figure>
+          </div>
         </section>
 
         {early.map((s) => (
