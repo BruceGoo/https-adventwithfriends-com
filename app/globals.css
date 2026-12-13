@@ -34,7 +34,7 @@
   --type-heading: 1.35rem;
   --type-lead: 1.1rem;
   --type-body: 17px;
-  --measure: 640px;
+  --measure: 560px;
 }
 
 @theme inline {
@@ -456,6 +456,19 @@ table.ss-table {
 .door-editor-pair .door-editor-row { margin-bottom: 0; }
 @media (max-width: 719px) { .door-editor-pair { grid-template-columns: minmax(0, 1fr); } }
 .builder-note { margin-top: 12px; }
+
+/* The guide pages' handoff line: a set-apart call to the maker, distinct
+   from body copy but quieter than the primary button above it. */
+.tool-handoff {
+  margin: 18px auto 0;
+  max-width: 68ch;
+  padding: 12px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.tool-handoff a { color: var(--accent-strong); }
 .builder-fill { margin-top: var(--space-group); }
 .builder-fill-label {
   font-family: var(--font-display); font-weight: 700; margin-bottom: 10px;
@@ -935,6 +948,10 @@ footer a:hover{color:var(--accent)}
   background: var(--accent-soft); border: 1px solid var(--accent-line);
 }
 .door-flow-mini span:nth-child(4n+1) { background: var(--accent); }
+/* The guides' day-count variant: every door starts shut, the days that have
+   passed are unlocked (gold), so the figure shows the calendar mid-December. */
+.door-flow-mini.door-days span:nth-child(4n+1) { background: var(--accent-soft); }
+.door-flow-mini.door-days span.door-open { background: var(--accent); border-color: var(--accent-strong); }
 .door-flow-steps {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
   font-size: 0.925rem; color: var(--text-muted);
