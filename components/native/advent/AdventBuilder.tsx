@@ -191,14 +191,17 @@ export default function AdventBuilder({
   // The free plan's one-calendar cap met: holds the calendar the maker
   // already has, while the cap card explains where the second calendar lives.
   const [atCap, setAtCap] = useState<{ id: string; editUrl: string } | null>(null);
-  // The entry offer, in the contract's own words and price: every buy control
-  // goes straight to Classic's checkout, never through /pricing/.
+  // The entry offer, in the pricing contract's own words and price. Payments
+  // are not launched yet (the site is free-first), so the control links the
+  // pricing page's own "coming soon" plan instead of a checkout that answers
+  // stripe_not_connected; when payments go live, point href back at
+  // "/api/pay/checkout?plan=classic".
   const classicOffer: PaywallOffer = {
     id: "classic",
     tierId: "classic",
     button: strings.offerClassicButton,
     terms: null,
-    href: "/api/pay/checkout?plan=classic",
+    href: "/pricing/",
   };
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.

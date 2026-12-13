@@ -26,13 +26,15 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only, rel="nofollow" (a crawler that follows it opens a real
-// checkout). There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout with rel="nofollow" (a crawler that follows it opens a real
+// checkout) — or, while the site's payments are not launched yet, the pricing page's own "coming soon" plan
+// (/pricing/), with the same funnel marks but no checkout mark. There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
-// data-shipsite-cta with the same tags, data-shipsite-checkout and data-product. With `experiment` the card also carries
-// data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
+// data-shipsite-cta with the same tags, data-product and, when the link is a checkout, data-shipsite-checkout.
+// With `experiment` the card also carries data-experiment and data-variant (lib/experiments.ts
+// applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
@@ -49,7 +51,7 @@ export type PaywallOffer = {
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** The plan's checkout ("/api/pay/checkout?plan=studio") or, while payments are not launched, "/pricing/". */
   href: string;
 };
 
@@ -64,16 +66,27 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
+/** Whether an offer's link is a real checkout on the site's own /api/pay route. */
+export function isCheckoutHref(href: string): boolean {
+  return /^\/api\/pay\/checkout\/?\?/.test(href);
+}
+
+/** Whether an offer can be shown: words for its button, a funnel id, and a link to checkout — or, while the site's
+ * payments are not launched, a link to the pricing page's own coming-soon plan. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
   return checkoutOffer(offer) !== null;
 }
 
 // The entry contract supplies a plan URL and a separate offer id. Carry
 // introductory terms through a plain link even without analytics or JS.
+// Until payments launch, the offer may link /pricing/ instead (the same card
+// and funnel marks, no checkout mark); any other href is not an offer.
 function checkoutOffer(offer: PaywallOffer | null | undefined): PaywallOffer | null {
   if (!offer || typeof offer.id !== "string" || !TAG.test(offer.id) || !TAG.test(offer.tierId)
-    || typeof offer.button !== "string" || !offer.button.trim() || !/^\/api\/pay\/checkout\/?\?/.test(offer.href)) return null;
+    || typeof offer.button !== "string" || !offer.button.trim()) return null;
+  if (!isCheckoutHref(offer.href)) {
+    return /^\/pricing\/?([?#].*)?$/.test(offer.href) ? offer : null;
+  }
   const url = new URL(offer.href, "https://site.invalid");
   const plans = [...url.searchParams.getAll("plan"), ...url.searchParams.getAll("product")];
   const offers = url.searchParams.getAll("offer");
@@ -173,7 +186,8 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
+  if (isCheckoutHref(offer.href)) out["data-shipsite-checkout"] = "";
   if (/[?&]offer=/.test(offer.href)) out["data-offer"] = offer.id;
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
@@ -218,9 +232,10 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  const checkout = isCheckoutHref(offer.href);
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel={checkout ? "nofollow" : undefined} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
