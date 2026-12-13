@@ -45,7 +45,23 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                 </>
               ) : s.table ? (
                 <>
-                  <p className="quiet section-lead"><Rich text={s.body} /></p>
+                  <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
+                    <p className={(s.items ?? []).length ? "quiet section-lead" : "quiet section-lead alone"}>
+                      <Rich text={s.body} />
+                    </p>
+                    {(s.items ?? []).length ? (
+                      <div className="cards two">
+                        {(s.items ?? []).map((it) => (
+                          <div key={it.title} className="card">
+                            <h3>{it.title}</h3>
+                            <p className="quiet">
+                              <Rich text={it.body} />
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                   <DatedTable table={s.table} />
                   {s.table.lastCheckedAt ? (
                     <p className="quiet table-date">
@@ -67,20 +83,33 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
                   ) : null}
                 </>
               ) : (
-                <>
-                  <p className="quiet section-lead"><Rich text={s.body} /></p>
-                  <div className="cards two">
-                    {(s.items ?? []).map((it) => (
-                      <div key={it.title} className="card">
-                        <h3>{it.title}</h3>
-                        <p className="quiet">
-                          <Rich text={it.body} />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </>
+                <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
+                  <p className={(s.items ?? []).length ? "quiet section-lead" : "quiet section-lead alone"}>
+                    <Rich text={s.body} />
+                  </p>
+                  {(s.items ?? []).length ? (
+                    <div className="cards two">
+                      {(s.items ?? []).map((it) => (
+                        <div key={it.title} className="card">
+                          <h3>{it.title}</h3>
+                          <p className="quiet">
+                            <Rich text={it.body} />
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               )}
+              {s.id === "free-tier-includes" ? (
+                <figure className="key-nums">
+                  <div><b>24</b><small>doors, all free</small></div>
+                  <div><b>3</b><small>door kinds: photo, message, YouTube</small></div>
+                  <div><b>0</b><small>accounts anywhere</small></div>
+                  <div><b>1</b><small>free calendar per person</small></div>
+                  <figcaption className="quiet">The free tier, in numbers.</figcaption>
+                </figure>
+              ) : null}
             </div>
           </section>
         ))}
@@ -155,7 +184,7 @@ function ComparisonTable({ section }: { section: PageSection }) {
     <section id={section.id} className="section">
       <div className="ss-container">
         <h2>{section.title}</h2>
-        <p className="quiet section-lead"><Rich text={section.body} /></p>
+        <p className="quiet section-lead alone"><Rich text={section.body} /></p>
         <DatedTable table={table} />
         {table.lastCheckedAt ? (
           <p className="quiet table-date">
