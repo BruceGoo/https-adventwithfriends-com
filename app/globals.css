@@ -342,12 +342,12 @@ table.ss-table {
   background: var(--surface); color: var(--text);
   text-align: left; padding: 12px 16px; font-weight: 600;
 }
-.ss-table th + th, .ss-table td + td { min-width: 170px; }
+.ss-table th + th, .ss-table th + td, .ss-table td + td { min-width: 170px; }
 @media (max-width: 719px) {
   /* Term columns keep a real width on phones — wide enough for a row label
      like "Recipient comments" on one line — while .table-wrap scrolls instead
      of crushing either column. */
-  .ss-table th + th, .ss-table td + td { min-width: 140px; }
+  .ss-table th + th, .ss-table th + td, .ss-table td + td { min-width: 140px; }
   .ss-table th, .ss-table td { padding: 10px 10px; }
   .ss-table th:first-child, .ss-table td:first-child { min-width: 210px; }
   .ss-table { word-break: normal; overflow-wrap: anywhere; }
