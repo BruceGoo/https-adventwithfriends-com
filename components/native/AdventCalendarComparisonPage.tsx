@@ -25,9 +25,6 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
               <Link href="/#maker" className="btn btn-primary">
                 {content.ctas?.[0]?.label ?? "Build my calendar free"}
               </Link>
-              <Link href="/pricing/" className="link-quiet">
-                {content.ctas?.[1]?.label ?? "See the one-time Classic plan"}
-              </Link>
             </div>
           </div>
         </section>
@@ -110,12 +107,6 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
             </Link>
-            <Link href="/virtual-advent-calendar/" className="linkrow closing-link">
-              New here? Read the virtual advent calendar guide →
-            </Link>
-            <Link href="/digital-advent-calendar/" className="linkrow closing-link">
-              New to the idea? What a digital advent calendar is →
-            </Link>
           </div>
         </section>
       </main>
@@ -183,7 +174,8 @@ function ComparisonTable({ section }: { section: PageSection }) {
         {table.lastCheckedAt ? (
           <p className="quiet table-date">
             Prices and free-tier limits checked{" "}
-            <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> on each maker&apos;s own live pricing page.
+            <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> on each maker&apos;s own site, cell by cell; cells
+            not re-checked that day keep the date they carry in the table.
           </p>
         ) : null}
       </div>
