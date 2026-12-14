@@ -389,7 +389,9 @@ table.ss-table {
 /* ---------- pricing ---------- */
 .plan-grid {
   display: grid; gap: var(--space-group);
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* min(…, 100%) — as the frame kit's own .ss-plans does — keeps a plan card
+     inside a phone (320px) instead of forcing a 280px column past the edge. */
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   align-items: stretch;
 }
 .plan-card {
