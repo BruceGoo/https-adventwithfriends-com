@@ -91,6 +91,14 @@
     {
       "question": "What time does each day's door unlock?",
       "answer": "The calendar follows one time zone, which you set when you build it. Set it to the zone of the person who will open the doors, and each day's door unlocks on their morning, not yours."
+    },
+    {
+      "question": "Is this a free online advent calendar maker?",
+      "answer": "Yes. The whole calendar is free: all twenty-four doors, including photo doors, written messages and public YouTube video doors, with no account to create and no ads. The only things that need the one-time Classic unlock are your own uploaded video or audio files and password protection."
+    },
+    {
+      "question": "Can I use it as an advent calendar creator for someone far away?",
+      "answer": "Yes, and that is what it is built for. You fill the doors here, send one link, and the person on the other side of the world opens one door a day on their own clock — just set the calendar's time zone to theirs when you build it."
     }
   ],
   "schema": {
@@ -133,6 +141,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The calendar follows one time zone, which you set when you build it. Set it to the zone of the person who will open the doors, and each day's door unlocks on their morning, not yours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a free online advent calendar maker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The whole calendar is free: all twenty-four doors, including photo doors, written messages and public YouTube video doors, with no account to create and no ads. The only things that need the one-time Classic unlock are your own uploaded video or audio files and password protection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it as an advent calendar creator for someone far away?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and that is what it is built for. You fill the doors here, send one link, and the person on the other side of the world opens one door a day on their own clock — just set the calendar's time zone to theirs when you build it."
             }
           }
         ]
