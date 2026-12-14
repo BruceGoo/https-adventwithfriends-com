@@ -100,22 +100,8 @@
     },
     {
       "id": "what-doors-can-hold",
-      "title": "What goes behind the doors: photos, messages, video links",
-      "body": "Three kinds of door carry almost every digital calendar, and all three are free here for the full twenty-four.\n\nThe examples write themselves once you start: this year's family photo or a scan of a ticket stub behind one door, a memory you have never written down or reason number eleven of twenty-four behind the next, a song or a film clip behind another — the cards below name the three kinds and what each holds.\n\nPlanning something media-heavy, a picture or a clip behind most of the doors? The [advent calendar with photos and videos](/advent-calendar-with-photos-and-videos/) guide goes deeper on how the photo and video doors behave day by day and how to keep clips loading quickly on a phone.",
-      "items": [
-        {
-          "title": "Photo doors",
-          "body": "Upload a picture, add a caption if you want one. Screenshots count — a map pin, a text exchange, a ticket scan."
-        },
-        {
-          "title": "Message doors",
-          "body": "Words only. The note to a partner, the thank-you, the in-joke the whole family will recognise on sight."
-        },
-        {
-          "title": "Video doors",
-          "body": "Any public YouTube video, played by pasting its link. A door that sings, or plays the clip you both know by heart."
-        }
-      ]
+      "title": "What goes in the doors: photos, messages and video",
+      "body": "Three kinds of door carry almost every digital calendar. A photo door holds a picture with an optional caption — this year's family photo, a map pin, a scan of a ticket stub; screenshots count. A message door holds words only: the note to a partner, the thank-you, the in-joke the whole family will recognise on sight. A video door holds any public YouTube video, played by pasting its link — a door that sings, or plays the clip you both know by heart. Everything past that one paragraph — how the doors behave day by day, how to keep clips loading quickly on a phone, a day-by-day plan for all twenty-four — is the [virtual advent calendar walkthrough](/virtual-advent-calendar/)'s job, not this page's."
     },
     {
       "id": "checklist",
@@ -147,16 +133,16 @@
   ],
   "faq": [
     {
-      "question": "Do I need to register to create or open a calendar?",
-      "answer": "No. Building needs no account and opening needs nothing but the share link — the maker at the top of the homepage works from the first click, and the recipient taps the day's door and that is the whole experience."
+      "question": "Does the daily unlock work across time zones?",
+      "answer": "Yes. The doors open on the time zone the calendar was given, not the recipient's device. Set it to theirs and every door waits for their morning: a calendar made in London unlocks on Sydney midnight for family there, and nothing opens early or lands in the middle of their night."
     },
     {
-      "question": "Which door types can I use, and are they all free?",
-      "answer": "Photo doors, text message doors and public YouTube video doors — all free, for the full twenty-four doors, with no view limits for your recipient and no ads in the calendar."
+      "question": "Paper or digital — which one should I send?",
+      "answer": "Paper usually wins under one roof with small children: the tactile ritual, zero setup, no screen time. Digital wins for anyone further away than the next room — one link, photos, messages and videos behind the doors, a schedule you control. Many households give both."
     },
     {
-      "question": "What does the recipient need to open the doors?",
-      "answer": "A phone and the link. No app, no account, no email address asked of them — they open the page each morning and tap today's door, which is already unlocked on the calendar's schedule."
+      "question": "Should I send a link, an embed or a countdown page?",
+      "answer": "For a gift between two people, the link: the maker hands you one address and it asks the least of the person receiving it. An embed suits a family blog you already run; a countdown page suits a shared build-up to December. All three start from the same filled calendar."
     }
   ]
 }

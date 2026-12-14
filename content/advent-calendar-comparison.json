@@ -1,27 +1,22 @@
 {
   "title": "Online Advent Calendar Comparison – Prices & Free Tiers, Dated",
-  "description": "Five online advent calendar makers compared: prices and free tiers re-checked 13 December 2026; sign-up rules, daily unlock behaviour and previews not re-checked that day keep their 2 December date.",
+  "description": "Five online advent calendar makers compared: prices and free tiers re-checked 14 December 2026, cell by cell; sign-up rules, daily unlock behaviour and previews not re-checked that day keep their 2 December date.",
   "h1": "Online advent calendar comparison: prices and free tiers, dated",
   "heroText": "You are picking where to build your calendar, and every maker prices it differently. This page lines up five of them side by side — what is free, what the paid tiers are priced at, whether you need an account, and how each one handles the daily unlock — with the date each fact was checked, so a price you read here is a price that was true on that day.",
   "ctas": [
     {
       "label": "Build my calendar free",
-      "href": "/",
+      "href": "/#maker",
       "primary": true
-    },
-    {
-      "label": "See the one-time Classic plan",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "comparison-table",
-      "title": "Prices and free tiers re-checked 13 December 2026",
-      "body": "Prices and free tiers in this table were re-checked on 13 December 2026 on each maker's own site; the columns about accounts, unlock behaviour and preview were not re-checked that day and keep their 2 December read. Where a price is shown in euros on the maker's page, it is shown that way here. \"Daily unlock by time zone\" means the calendar opens each door on the calendar's own chosen zone, not the server's clock.",
+      "title": "Prices and free tiers re-checked 14 December 2026, cell by cell",
+      "body": "Prices and free tiers in this table were re-checked on 14 December 2026, cell by cell, on each maker's own site; the columns about accounts, unlock behaviour and preview were not re-checked that day and keep their 2 December read. Where a price is shown in euros on the maker's page, it is shown that way here. \"Daily unlock by time zone\" means the calendar opens each door on the calendar's own chosen zone, not the server's clock.",
       "table": {
-        "caption": "Online advent calendar makers compared — prices and free tiers re-checked 13 December 2026",
+        "caption": "Online advent calendar makers compared — prices and free tiers re-checked 14 December 2026",
         "columns": [
           "Maker",
           "Free tier",
@@ -57,7 +52,7 @@
             "evidenceRefs": [
               "ev_069"
             ],
-            "observedAt": "2026-12-13",
+            "observedAt": "2026-12-14",
             "sourceUrl": "https://www.myadvent.net/en/"
           },
           {
@@ -74,14 +69,14 @@
             "evidenceRefs": [
               "ev_070"
             ],
-            "observedAt": "2026-12-13",
+            "observedAt": "2026-12-14",
             "sourceUrl": "https://dailyreveal.app/en"
           },
           {
             "cells": [
               "Advent Calendar Maker",
               "Free 24-door calendar with text and YouTube videos, sign-up required",
-              "Premium unlocks images, links and video files (price on their pricing page)",
+              "Premium unlocks images, links and video files — no price shown on the page read",
               "Yes",
               "Not stated on the page read",
               "Not stated on the page read"
@@ -91,7 +86,7 @@
             "evidenceRefs": [
               "ev_071"
             ],
-            "observedAt": "2026-12-13",
+            "observedAt": "2026-12-14",
             "sourceUrl": "https://adventcalendarmaker.com/"
           },
           {
@@ -108,11 +103,11 @@
             "evidenceRefs": [
               "ev_072"
             ],
-            "observedAt": "2026-12-13",
+            "observedAt": "2026-12-14",
             "sourceUrl": "https://adventmyfriend.com/"
           }
         ],
-        "lastCheckedAt": "2026-12-13"
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
@@ -123,12 +118,66 @@
       "itemColumns": ["Date kept", "What it covers"],
       "items": [
         {
-          "title": "Dated 13 December 2026",
-          "body": "The price and free-tier cells for all five makers: MyAdvent's Pro and Pro+ one-time prices, DailyReveal's one-time range, Advent Calendar Maker's Premium unlock, AdventMyFriend's free-only page and this maker's Classic unlock."
+          "title": "Dated 14 December 2026",
+          "body": "The price and free-tier cells for all five makers: MyAdvent's Pro and Pro+ one-time prices, DailyReveal's one-time range, Advent Calendar Maker's Premium unlock — their page shows no Premium price — AdventMyFriend's free-only page and this maker's Classic unlock."
         },
         {
           "title": "Kept from 2 December 2026",
           "body": "The account-needed, daily-unlock and preview columns, and every other read this page quotes, dated where it is stated."
+        }
+      ]
+    },
+    {
+      "id": "free-tier-caps",
+      "title": "What each free tier actually caps: text, photos, video files",
+      "body": "A \"free tier\" is only as good as what it holds back. This table names each maker's real cap — the thing you reach for on day 3 and cannot have — from the same 14 December 2026 reads as the table above.",
+      "itemRender": "table",
+      "itemColumns": ["Maker", "What the free tier caps"],
+      "items": [
+        {
+          "title": "Online Advent Calendar",
+          "body": "Nothing behind the doors: all 24 doors take photos, messages and YouTube links free. The caps sit outside the doors — one calendar, and your own uploaded video and audio files are the Classic unlock."
+        },
+        {
+          "title": "MyAdvent",
+          "body": "The free tier's voice messages stop at 20 seconds and its date range at 90 days; uploaded video files are not in the free list — that is what the one-time Pro (€5.99) and Pro+ (€11.99) unlocks sit above."
+        },
+        {
+          "title": "DailyReveal",
+          "body": "The door count itself: a free account gives 2 Discovery calendars of up to 7 doors, so a full 24-door calendar is already a purchase (from €5.90 one-time)."
+        },
+        {
+          "title": "Advent Calendar Maker",
+          "body": "Images, links and video files: the free 24-door calendar takes text and YouTube videos only — Premium unlocks the rest."
+        },
+        {
+          "title": "AdventMyFriend",
+          "body": "Nothing found: photos, videos, songs and GIFs are free on every door, with no paid tier shown on the page read."
+        }
+      ]
+    },
+    {
+      "id": "choose-by-facts",
+      "title": "Choose by four dated facts: price, account, unlock, preview",
+      "body": "Everything in this comparison reduces to four facts, each with its own check date. Read the four rows in order and usually one maker is left standing.",
+      "itemRender": "table",
+      "itemColumns": ["The fact, dated", "What it decides"],
+      "items": [
+        {
+          "title": "Price — read 14 December 2026",
+          "body": "All five build free; the paid tier is a one-time charge wherever one is shown: Classic $9.99 here, MyAdvent Pro €5.99 / Pro+ €11.99, DailyReveal from €3.90 (a 24-door calendar from €5.90). AdventMyFriend shows nothing paid, and Advent Calendar Maker shows no Premium price at all."
+        },
+        {
+          "title": "Account — read 2 December 2026",
+          "body": "DailyReveal and Advent Calendar Maker ask you to register before you build; this maker, MyAdvent and AdventMyFriend do not. If typing an email is the step you refuse, that removes two of the five."
+        },
+        {
+          "title": "Unlock — read 2 December 2026",
+          "body": "Only this maker states that each door opens on the calendar's chosen time zone; MyAdvent and AdventMyFriend unlock a door a day on their own schedule, and DailyReveal says midnight local. For a recipient abroad, this is the fact that decides it."
+        },
+        {
+          "title": "Preview — read 2 December 2026",
+          "body": "Only this maker states a date-picker preview that opens any door exactly as its recipient will see it. DailyReveal offers a free interactive preview; MyAdvent and Advent Calendar Maker state nothing on the pages read."
         }
       ]
     },
@@ -308,7 +357,7 @@
     },
     {
       "question": "What does a paid calendar cost, compared across these tools?",
-      "answer": "Every figure sits in the dated table above and in the pay-once section of this page: each of them is a one-time charge per calendar, not a subscription, with the date it was checked. Advent Calendar Maker's Premium price sits on its own pricing page."
+      "answer": "Every figure sits in the dated table above and in the pay-once section of this page: each of them is a one-time charge per calendar, not a subscription, with the date it was checked. Advent Calendar Maker's page shows no Premium price; the cell records that instead."
     },
     {
       "question": "Do doors open at the same time everywhere in the world?",
@@ -351,7 +400,7 @@
             "name": "What does a paid calendar cost, compared across these tools?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "All five tools sell one-time charges per calendar, not subscriptions; the dated table above lists each price with the date it was checked. Advent Calendar Maker's Premium price sits on its own pricing page."
+              "text": "All five tools sell one-time charges per calendar, not subscriptions; the dated table above lists each price with the date it was checked. Advent Calendar Maker's page shows no Premium price; the cell records that instead."
             }
           }
         ]
