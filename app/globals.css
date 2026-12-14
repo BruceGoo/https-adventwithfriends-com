@@ -478,7 +478,10 @@ table.ss-table {
   display: grid; gap: 10px;
   grid-template-columns: repeat(6, 1fr);
 }
-@media (max-width: 720px) { .door-grid { grid-template-columns: repeat(4, 1fr); } }
+/* Three columns on a phone: at 390px the tool card's content column is only
+   ~178px wide, and 4 columns would leave a two-digit door number 6px from the
+   button edge. 3 columns keeps the number clear of the edge. */
+@media (max-width: 720px) { .door-grid { grid-template-columns: repeat(3, 1fr); } }
 [data-door] {
   position: relative; border: 2px solid var(--line); border-radius: 10px;
   background: #3f1e1a;
@@ -617,8 +620,10 @@ table.ss-table {
 .builder-output-list li { margin-bottom: 4px; }
 .builder-output-empty { margin: 6px 0 0; border: 0; padding: 0; background: none; }
 .saved-doors-list li { margin-bottom: 4px; }
-/* A pricing table's term column must not collapse to a word per line. */
-.table-wrap th, .ss-table th { min-width: 150px; }
+/* A pricing table's term column must not collapse to a word per line. The
+   home page's two-column .data-table is small enough to wrap on a phone, so
+   the fixed minimum applies only to the scrollable .ss-tables. */
+.table-wrap .ss-table th { min-width: 150px; }
 
 /* The legal pages' point lists: each item is a bold lead line with its body
    under it, and room between items so they read as separate points. */
@@ -636,6 +641,7 @@ table.ss-table {
    the page reads in the order it is used: inputs, then result and its controls.
    Desktop keeps its three-column grid placement, which ignores DOM order. */
 @media (max-width: 719px) {
+  .capability.tool-card { padding: 16px; }
   .stage .capability.tool-card { display: flex; flex-direction: column; }
   .stage .capability.tool-card[data-state="success"] > .builder-fill,
   .stage .capability.tool-card[data-state="success"] > .door-editor { order: -1; }
