@@ -101,7 +101,21 @@
     {
       "id": "what-doors-can-hold",
       "title": "What goes in the doors: photos, messages and video",
-      "body": "Three kinds of door carry almost every digital calendar. A photo door holds a picture with an optional caption — this year's family photo, a map pin, a scan of a ticket stub; screenshots count. A message door holds words only: the note to a partner, the thank-you, the in-joke the whole family will recognise on sight. A video door holds any public YouTube video, played by pasting its link — a door that sings, or plays the clip you both know by heart. Everything past that one paragraph — how the doors behave day by day, how to keep clips loading quickly on a phone, a day-by-day plan for all twenty-four — is the [virtual advent calendar walkthrough](/virtual-advent-calendar/)'s job, not this page's."
+      "body": "Three kinds of door carry almost every digital calendar.\n\nEverything past that one paragraph — how the doors behave day by day, how to keep clips loading quickly on a phone, a day-by-day plan for all twenty-four — is the [virtual advent calendar walkthrough](/virtual-advent-calendar/)'s job, not this page's.",
+      "items": [
+        {
+          "title": "A photo door",
+          "body": "Holds a picture with an optional caption — this year's family photo, a map pin, a scan of a ticket stub; screenshots count."
+        },
+        {
+          "title": "A message door",
+          "body": "Holds words only: the note to a partner, the thank-you, the in-joke the whole family will recognise on sight."
+        },
+        {
+          "title": "A video door",
+          "body": "Holds any public YouTube video, played by pasting its link — a door that sings, or plays the clip you both know by heart."
+        }
+      ]
     },
     {
       "id": "checklist",

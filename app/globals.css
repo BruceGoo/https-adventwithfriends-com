@@ -130,6 +130,13 @@ strong { color: var(--text); }
    only inside .prose: past ~90 characters a line the eye loses the next
    line's start. Headings keep the page's own width. */
 main :is(p, li) { max-width: var(--measure); }
+/* One measure per role, so a block's right edge never jumps from the block
+   above it: reading text sits at the site measure, section headings sit in
+   the layout kit's reading column (--ss-measure is 80ch of the 17px root
+   font, which resolves wider against a heading's own larger font, so the
+   column width is pinned here: 39rem = 663px). The home stage and the
+   pricing hero keep their own, wider blocks. */
+main .section :is(h2, h3) { max-width: 39rem; }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 var(--space-related); }
 .prose li { margin-bottom: 6px; }
 
@@ -891,6 +898,9 @@ figure{margin:0}
 figure img{width:100%;border-radius:var(--radius-card);display:block}
 figcaption{font-size:13px;color:var(--secondary);margin-top:8px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+/* A lone card fills the row, so a one-item section never leaves an empty
+   half beside its lead prose. */
+.cards>.card:only-child{grid-column:1/-1}
 .card{background:var(--surface);border-radius:var(--radius-card);padding:20px}
 .card h3{font-size:17px;margin-bottom:6px}
 .card p{font-size:15px;color:var(--secondary)}
