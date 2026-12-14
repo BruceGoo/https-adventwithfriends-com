@@ -36,7 +36,14 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
         </section>
 
         {content.sections.map((s) => (
-          <section key={s.id} id={s.id} className="section">
+          // A section whose body is prose only (no cards, not the FAQ)
+          // reads at the kit's 80ch column: `.section.reading` in
+          // app/globals.css, so no empty half-column sits beside its text.
+          <section
+            key={s.id}
+            id={s.id}
+            className={s.items?.length || s.id === "faq" ? "section" : "section reading"}
+          >
             <div className="ss-container">
               <h2>{s.title}</h2>
               <Paragraphs text={s.body} leadFirst />

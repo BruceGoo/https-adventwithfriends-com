@@ -91,9 +91,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
     "what-free-includes": (s) => (
-      <>
-        <p className="section-lead quiet"><Rich text={s.body} /></p>
-        <div className="sec-grid">
+      // The section's prose and cards share the feature line with the
+      // limits table as their aside, so no half of the screen is empty.
+      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+        <div>
+          <p className="section-lead quiet"><Rich text={s.body} /></p>
           <div className="cards">
             {(s.items ?? []).map((it) => (
               <div key={it.title} className="card">
@@ -102,9 +104,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
             ))}
           </div>
-          {s.table ? <TableBlock table={s.table} /> : null}
         </div>
-      </>
+        {s.table ? <TableBlock table={s.table} /> : null}
+      </div>
     ),
     "how-it-works": (s) => (
       <div className="steps-wrap">
@@ -120,9 +122,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       </div>
     ),
     "door-ideas": (s) => (
-      <>
-        <p className="section-lead quiet"><Rich text={s.body} /></p>
-        <div className="sec-grid">
+      // Same composition as the free-tier section: prose and the door card
+      // beside the table, nothing alone in a half-width column.
+      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+        <div>
+          <p className="section-lead quiet"><Rich text={s.body} /></p>
           <div className="cards">
             {(s.items ?? []).map((it) => (
               <div key={it.title} className="card">
@@ -131,9 +135,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
             ))}
           </div>
-          {s.table ? <TableBlock table={s.table} /> : null}
         </div>
-      </>
+        {s.table ? <TableBlock table={s.table} /> : null}
+      </div>
     ),
     "who-it-is-for": (s) => (
       <>

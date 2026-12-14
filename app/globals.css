@@ -130,6 +130,12 @@ strong { color: var(--text); }
    only inside .prose: past ~90 characters a line the eye loses the next
    line's start. Headings keep the page's own width. */
 main :is(p, li) { max-width: var(--measure); }
+/* A prose-only section of a long guide (nothing sits beside its text)
+   reads in the layout kit's content column: one centred 80ch measure
+   (39rem, pinned like the headings below), not a half column at the
+   feature edge with an empty half beside it. */
+.section.reading .ss-container { inline-size: min(100%, 39rem); }
+.section.reading .ss-container p { max-width: 100%; }
 /* One measure per role, so a block's right edge never jumps from the block
    above it: reading text sits at the site measure, section headings sit in
    the layout kit's reading column (--ss-measure is 80ch of the 17px root
@@ -556,14 +562,16 @@ table.ss-table {
   color: var(--text); font-weight: 600;
 }
 @media (min-width: 1000px) {
-  /* Stage: headline beside the hero photo, tool full width below, so the
-     whole loop — input, start, result, controls — stays inside one 900px
-     screen (P4). .stage raises specificity over the base .stage-grid rule. */
+  /* Stage: the one-line headline, then the tool directly under it — the
+     first screen's subject (F6) — with the hero photo as a lamplit band
+     and the lead below the tool. The whole loop — input, start, result,
+     controls — stays inside one 900px screen (P4). .stage raises
+     specificity over the base .stage-grid rule. */
   .stage .stage-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "top side" "tool tool";
+    grid-template-columns: 1fr;
+    grid-template-areas: "top" "tool" "side";
   }
-  .stage .heroSide img { min-height: 0; max-height: 230px; }
+  .stage .heroSide img { min-height: 0; flex: none; height: 220px; }
   /* The tool card sheds its own paint (the .tool wrapper is the card) and
      splits into three columns: setup, fill, result and preview. */
   .stage .capability.tool-card {
@@ -629,10 +637,26 @@ table.ss-table {
 .builder-output-list li { margin-bottom: 4px; }
 .builder-output-empty { margin: 6px 0 0; border: 0; padding: 0; background: none; }
 .saved-doors-list li { margin-bottom: 4px; }
-/* A pricing table's term column must not collapse to a word per line. The
-   home page's two-column .data-table is small enough to wrap on a phone, so
-   the fixed minimum applies only to the scrollable .ss-tables. */
+/* A pricing table's term column must not collapse to a word per line: the
+   label cell keeps room for a two-word term like "Share link" on one line
+   (the value columns may still wrap, and the table scrolls if it must). */
 .table-wrap .ss-table th { min-width: 150px; }
+.table-wrap .data-table td:first-child,
+.table-wrap .data-table th:first-child { min-width: 120px; }
+/* On a phone the term column cannot hold both its min-width and the value
+   column's share, so terms sit above their values instead: each row reads
+   as one card (term bold on top, its value under it). The column headers
+   stay in the table for screen readers. */
+@media (max-width: 480px) {
+  .table-wrap .data-table thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .table-wrap .data-table tbody tr { display: block; margin-bottom: 14px; }
+  .table-wrap .data-table td { display: block; min-width: 0; }
+  .table-wrap .data-table td:first-child { font-weight: 700; }
+  .table-wrap .data-table td:first-child + td { margin-top: 2px; }
+}
 
 /* The legal pages' point lists: each item is a bold lead line with its body
    under it, and room between items so they read as separate points. */

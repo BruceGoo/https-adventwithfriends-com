@@ -171,13 +171,6 @@ function ComparisonTable({ section }: { section: PageSection }) {
         <h2>{section.title}</h2>
         <p className="quiet section-lead alone"><Rich text={section.body} /></p>
         <DatedTable table={table} />
-        {table.lastCheckedAt ? (
-          <p className="quiet table-date">
-            Prices and free-tier limits checked{" "}
-            <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> on each maker&apos;s own site, cell by cell; cells
-            not re-checked that day keep the date they carry in the table.
-          </p>
-        ) : null}
       </div>
     </section>
   );
