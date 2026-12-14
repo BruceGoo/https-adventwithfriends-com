@@ -18,7 +18,10 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="section page-head">
+        {/* On the kit's lines, like the reading sections below: their shared
+           left edge is the section's, not the centred container's, so the
+           headline does not start a column further in than the page's blocks. */}
+        <section className="section page-head ss-lines">
           <div className="ss-container">
             <h1>{content.h1}</h1>
             <p className="lead page-lead">

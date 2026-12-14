@@ -26,11 +26,18 @@ function LegalDoc({ content, config, echo }: NativeRouteProps & { echo?: React.R
             <div className="ss-container">
               <div className="legal-col">
                 <h2>{s.title}</h2>
-                {s.body ? (
-                  <p>
-                    <Rich text={s.body} />
-                  </p>
-                ) : null}
+                {s.body
+                  ? // Approved copy may carry several paragraphs in one body,
+                    // separated by a blank line; render each in turn.
+                    s.body
+                      .split("\n\n")
+                      .filter((p) => p.trim().length > 0)
+                      .map((p, i) => (
+                        <p key={i}>
+                          <Rich text={p} />
+                        </p>
+                      ))
+                  : null}
                 {s.table ? (
                   <div className="table-wrap">
                     <table className="ss-table">
