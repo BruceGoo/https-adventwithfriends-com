@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import Link from "next/link";
+import { Section } from "@/components/Layout";
 import { Rich, SectionFaq } from "@/components/site/Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
@@ -6,7 +8,9 @@ import type { NativeRouteProps } from "@/components/native/registry";
 
 /** The photo-and-video guide: the same family as the virtual and digital
  *  guides — page-head with the h1, lead and calls to action, then every
- *  section of the approved copy in order (body paragraphs), the FAQ
+ *  section of the approved copy in order, built from the layout kit's
+ *  reading Section so the prose keeps its 80ch measure and the page's
+ *  "On this page" rail fills the desktop half beside it, then the FAQ
  *  (top-level in this page's copy), and a last action back to the maker,
  *  the walkthroughs and the comparison. */
 export default function AdventCalendarWithPhotosAndVideosPage({ content, config }: NativeRouteProps) {
@@ -37,15 +41,14 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
         </section>
 
         {content.sections.map((s) => (
-          <section key={s.id} id={s.id} className="section">
-            <div className="ss-container">
-              {(s.anchors ?? []).map((a) => (
-                <div key={a} id={a} aria-hidden="true" />
-              ))}
-              <h2>{s.title}</h2>
-              <Paragraphs text={s.body} leadFirst />
-            </div>
-          </section>
+          <Fragment key={s.id}>
+            {(s.anchors ?? []).map((a) => (
+              <div key={a} id={a} aria-hidden="true" />
+            ))}
+            <Section id={s.id} title={s.title}>
+              {paragraphs(s.body, true)}
+            </Section>
+          </Fragment>
         ))}
 
         <section id="faq" className="section">
@@ -84,18 +87,16 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
 }
 
 /** The approved copy sometimes carries more than one paragraph in a body,
- *  separated by a blank line; render each as its own paragraph, words as
- *  they are written. */
-function Paragraphs({ text, leadFirst }: { text?: string | null; leadFirst?: boolean }) {
+ *  separated by a blank line; each becomes its own paragraph, words as
+ *  they are written, so the kit's Section reads them in its column. */
+function paragraphs(text: string | null | undefined, leadFirst?: boolean) {
   if (!text) return null;
-  const paragraphs = text.split("\n\n").filter((p) => p.trim().length > 0);
-  return (
-    <>
-      {paragraphs.map((p, i) => (
-        <p key={i} className={leadFirst && i === 0 ? "quiet section-lead" : "quiet"}>
-          <Rich text={p} />
-        </p>
-      ))}
-    </>
-  );
+  return text
+    .split("\n\n")
+    .filter((p) => p.trim().length > 0)
+    .map((p, i) => (
+      <p key={i} className={leadFirst && i === 0 ? "quiet section-lead" : "quiet"}>
+        <Rich text={p} />
+      </p>
+    ));
 }
