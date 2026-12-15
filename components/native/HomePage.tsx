@@ -91,23 +91,36 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   // The section's prose and cards share the feature line with its table as
   // their aside, so no half of the screen is empty. One composition, used by
-  // every fact section on the page.
-  const factGrid = (s: Section) => (
-    <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
-      <div>
-        <p className="section-lead quiet"><Rich text={s.body} /></p>
-        <div className="cards">
-          {(s.items ?? []).map((it) => (
-            <div key={it.title} className="card">
-              <h3>{it.title}</h3>
-              <p className="quiet"><Rich text={it.body} /></p>
-            </div>
-          ))}
+  // every fact section on the page. A section with no cards to sit beside the
+  // table keeps the short lead above the long table instead — a one-sided
+  // grid would leave a whole column of empty air beside it.
+  const factGrid = (s: Section) => {
+    const items = s.items ?? [];
+    if (items.length === 0) {
+      return (
+        <>
+          <p className="section-lead quiet"><Rich text={s.body} /></p>
+          {s.table ? <TableBlock table={s.table} /> : null}
+        </>
+      );
+    }
+    return (
+      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+        <div>
+          <p className="section-lead quiet"><Rich text={s.body} /></p>
+          <div className="cards">
+            {items.map((it) => (
+              <div key={it.title} className="card">
+                <h3>{it.title}</h3>
+                <p className="quiet"><Rich text={it.body} /></p>
+              </div>
+            ))}
+          </div>
         </div>
+        {s.table ? <TableBlock table={s.table} /> : null}
       </div>
-      {s.table ? <TableBlock table={s.table} /> : null}
-    </div>
-  );
+    );
+  };
 
   const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
     "what-free-includes": factGrid,
