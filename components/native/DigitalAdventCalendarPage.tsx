@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Rich, SectionFaq } from "@/components/site/Prose";
+import { Rich, SectionFaq, SectionTable } from "@/components/site/Prose";
+import { DoorDaysFigure, DeliveryFigure } from "@/components/site/DoorFigures";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -42,11 +43,17 @@ export default function DigitalAdventCalendarPage({ content, config }: NativeRou
         </section>
 
         {content.sections.map((s) => (
-          <section key={s.id} id={s.id} className="section">
+          <section
+            key={s.id}
+            id={s.id}
+            className={s.items?.length ? "section" : "section reading"}
+          >
             <div className="ss-container">
               <h2>{s.title}</h2>
               <Paragraphs text={s.body} leadFirst />
               {s.figure === "door-days" ? <DoorDaysFigure /> : null}
+              {s.figure === "delivery" ? <DeliveryFigure /> : null}
+              {s.table ? <SectionTable section={s} /> : null}
               {s.items?.length ? (
                 <div className="cards two">
                   {s.items.map((it) => (
@@ -86,32 +93,6 @@ export default function DigitalAdventCalendarPage({ content, config }: NativeRou
       </main>
       <SiteFooter config={config} />
     </>
-  );
-}
-
-/** The 24-door motif drawn in code, mid-December: six doors unlocked, the
- *  rest still shut — the paper countdown moved online, beside the prose. */
-function DoorDaysFigure() {
-  return (
-    <figure className="door-flow">
-      <div className="door-flow-track" aria-hidden="true">
-        <div className="door-flow-mini door-days">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} className={i < 6 ? "door-open" : undefined} />
-          ))}
-        </div>
-        <div className="door-flow-steps">
-          <span>1 Dec: door 1 unlocks</span>
-          <span className="door-flow-arrow">→</span>
-          <span>one a day</span>
-          <span className="door-flow-arrow">→</span>
-          <span>24 Dec: all open</span>
-        </div>
-      </div>
-      <figcaption className="quiet">
-        The same grid, six mornings in: doors 1–6 unlocked on the calendar&rsquo;s schedule, the rest still waiting — nothing can be opened early.
-      </figcaption>
-    </figure>
   );
 }
 

@@ -23,7 +23,21 @@
     {
       "id": "free-vs-paid",
       "title": "What is free and what the unlock adds",
-      "body": "The free tier here is a complete calendar, not a demo of one. It builds all twenty-four doors — photos, written messages and public video doors included — with no cap on how often doors are viewed, no account to create, and no ads interrupting the morning door opening. If your doors hold photos, words and public videos, you can finish the entire gift without paying anything.\n\nOne thing sits behind the one-time unlock: uploading your own audio and video files, password-protecting the calendar, and the promise that the calendar does not expire. That unlock is the Classic plan, $9.99 once per calendar — no subscription, and nothing about the free calendar is hobbled to push you toward it."
+      "body": "The free tier here is a complete calendar, not a demo of one. It builds all twenty-four doors — photos, written messages and public video doors included — with no cap on how often doors are viewed, no account to create, and no ads interrupting the morning door opening. If your doors hold photos, words and public videos, you can finish the entire gift without paying anything.\n\nOne thing sits behind the one-time unlock: uploading your own audio and video files, password-protecting the calendar, and the promise that the calendar does not expire. That unlock is the Classic plan, $9.99 once per calendar — no subscription, and nothing about the free calendar is hobbled to push you toward it.",
+      "table": {
+        "caption": "The free tier against the one-time Classic unlock",
+        "columns": ["What you are comparing", "Free tier", "Classic unlock, one-time"],
+        "rows": [
+          { "cells": ["Doors you can build", "All twenty-four — photos, written messages and public video doors", "The same twenty-four doors"] },
+          { "cells": ["Your own audio and video file uploads", "Not included", "Included"] },
+          { "cells": ["Password protection", "Not included", "Included"] },
+          { "cells": ["Non-expiry promise", "Not included", "Included"] },
+          { "cells": ["How often doors can be viewed", "No cap", "No cap"] },
+          { "cells": ["Account needed", "None", "None"] },
+          { "cells": ["Ads", "None", "None"] },
+          { "cells": ["Price", "Free", "$9.99 once per calendar, no subscription"] }
+        ]
+      }
     },
     {
       "id": "how-to-make-one",

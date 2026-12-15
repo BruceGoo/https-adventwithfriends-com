@@ -27,7 +27,12 @@
       "items": [
         {
           "title": "The surprise for a partner",
-          "body": "Twenty-four small reasons you love them, one per door. A photo from a trip, the message from the day you met, a video of you saying the thing you would be embarrassed to say out loud. Partners read every door slowly, on the same phone every morning — this is where message doors carry the most weight. Save your strongest door for the twenty-fourth."
+          "body": "Twenty-four small reasons you love them, one per door. Partners read every door slowly, on the same phone every morning — this is where message doors carry the most weight. Save your strongest door for the twenty-fourth.",
+          "points": [
+            "A photo from a trip",
+            "The message from the day you met",
+            "A video of you saying the thing you would be embarrassed to say out loud"
+          ]
         },
         {
           "title": "The family spread across cities",
@@ -41,6 +46,7 @@
     },
     {
       "id": "step-by-step",
+      "figure": "maker-doors",
       "title": "Build it in an afternoon: the five steps",
       "body": "The whole thing happens in your browser, starting from the maker on the [homepage](/). No account, no sign-up — you build first and decide later whether to pay for anything.",
       "items": [
@@ -91,6 +97,7 @@
     },
     {
       "id": "share",
+      "figure": "door-days",
       "title": "Share it with the family",
       "body": "When the doors are filled and previewed, the maker produces a single share link. Send it once; it works for everyone you give it to.\n\nFrom the first of December, one door unlocks each day on the schedule the calendar's time zone sets. They open the link and tap today's door — no app, no account, no email asked of them."
     },

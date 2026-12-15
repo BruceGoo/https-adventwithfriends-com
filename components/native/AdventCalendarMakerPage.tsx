@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Rich, SectionFaq } from "@/components/site/Prose";
+import { Rich, SectionFaq, SectionTable } from "@/components/site/Prose";
+import { MakerDoorsFigure } from "@/components/site/DoorFigures";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import DoorCalendarDemo from "@/components/site/DoorDemo";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -39,10 +40,16 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
         </section>
 
         {content.sections.map((s) => (
-          <section key={s.id} id={s.id} className="section">
+          <section
+            key={s.id}
+            id={s.id}
+            className={s.items?.length || s.id === "proof" ? "section" : "section reading"}
+          >
             <div className="ss-container">
               <h2>{s.title}</h2>
               <Paragraphs text={s.body} leadFirst />
+              {s.id === "what-a-maker-does" ? <MakerDoorsFigure /> : null}
+              {s.table ? <SectionTable section={s} /> : null}
               {s.id === "proof" ? <DoorCalendarDemo /> : null}
               {s.items?.length ? (
                 <div className="cards two">
@@ -60,13 +67,6 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
           </section>
         ))}
 
-        <section id="faq" className="section">
-          <div className="ss-container">
-            <h2>Frequently asked questions</h2>
-            <SectionFaq content={content} />
-          </div>
-        </section>
-
         <section id="where-next" className="section closing-section">
           <div className="ss-container closing-inner">
             <Link href="/#maker" className="linkrow closing-link">
@@ -81,6 +81,13 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
             <Link href="/advent-calendar-comparison/" className="linkrow closing-link">
               Compare the five online makers →
             </Link>
+          </div>
+        </section>
+
+        <section id="faq" className="section">
+          <div className="ss-container">
+            <h2>Frequently asked questions</h2>
+            <SectionFaq content={content} />
           </div>
         </section>
       </main>

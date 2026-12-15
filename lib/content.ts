@@ -61,7 +61,7 @@ export type PageSection = {
   anchors?: string[];
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: string; points?: string[] }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -70,7 +70,7 @@ export type PageSection = {
   // site's 24-door grid mid-December (some doors unlocked, the rest shut);
   // "maker-doors" is the same grid as the maker's empty canvas (every door
   // still shut, waiting to be filled).
-  figure?: "door-days" | "maker-doors";
+  figure?: "door-days" | "maker-doors" | "delivery";
   // Render this section's items as a two-column table (itemColumns names the
   // headers, item titles become the first cell, bodies the second) instead of
   // a card grid — for long stretches of prose that need a landing point.
