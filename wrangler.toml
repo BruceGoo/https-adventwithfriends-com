@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-26a739e5-572-https-adventwit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_26a739e5-572"
 
 [env.preview]
 name = "shipsite-site-prj-26a739e5-572-https-adventwit-preview"
@@ -51,6 +52,7 @@ bucket_name = "adventcal-media-preview"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-26a739e5-572-https-adventwit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_26a739e5-572"
 
 [env.production]
 name = "shipsite-site-prj-26a739e5-572-https-adventwit"
@@ -81,3 +83,4 @@ bucket_name = "adventcal-media-production"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-26a739e5-572-https-adventwit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_26a739e5-572"

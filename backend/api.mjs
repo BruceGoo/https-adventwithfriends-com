@@ -623,15 +623,27 @@ async function handleSiteEvent(request, env) {
   if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
     return errorJson("Revenue events are recorded by the payment webhook, not the page.", 400);
   }
-  const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
   const path = typeof body?.path === "string" ? body.path.slice(0, 300) : null;
   const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : null;
   const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : null;
-  await ensureSchema(env);
-  await env.DB.prepare("INSERT INTO shipssite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, name, path, props, new Date().toISOString(), sid)
-    .run();
+  const id = await recordEvent(env, name, path, props, sid);
   return json({ ok: true, id }, 202);
+}
+
+// One helper at the moment each event happens: every row written into
+// shipsite_events carries this deployment's fixed Shipsite project id, read
+// from the SHIPSITE_PROJECT_ID Worker var. The value never comes from the
+// request or props. Server-written revenue events (checkout_started) use the
+// "evs_" id prefix; page-posted events keep "evt_".
+async function recordEvent(env, name, path, props, sid, serverEvent = false) {
+  await ensureSchema(env);
+  const id = (serverEvent ? "evs_" : "evt_") + randomHex(8);
+  await env.DB.prepare(
+    "INSERT INTO shipssite_events (id, name, path, props, occurred_at, sid, shipsite_project_id) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  )
+    .bind(id, name, path, props, new Date().toISOString(), sid, env.SHIPSITE_PROJECT_ID || null)
+    .run();
+  return id;
 }
 
 // The week's real results count for the home page: how many calendars were
@@ -695,18 +707,14 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
   // this event (handleSiteEvent refuses it); purchase and refund stay with
   // the webhook. A failed log never blocks the checkout.
   try {
-    await ensureSchema(env);
-    const eventId = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
-    await env.DB.prepare("INSERT INTO shipssite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(
-        eventId,
-        "checkout_started",
-        new URL(requestUrl).pathname,
-        JSON.stringify({ plan: tier.id, session: data.id }),
-        new Date().toISOString(),
-        null,
-      )
-      .run();
+    await recordEvent(
+      env,
+      "checkout_started",
+      new URL(requestUrl).pathname,
+      JSON.stringify({ plan: tier.id, session: data.id }),
+      null,
+      true,
+    );
   } catch {}
   return json({ url: data.url, id: data.id }, 201);
 }
@@ -817,7 +825,8 @@ CREATE TABLE IF NOT EXISTS shipssite_events (
   path TEXT,
   props TEXT,
   occurred_at TEXT NOT NULL,
-  sid TEXT
+  sid TEXT,
+  shipsite_project_id TEXT
 );
 CREATE TABLE IF NOT EXISTS door_opens (
   calendar_id TEXT NOT NULL,
@@ -842,6 +851,7 @@ CREATE TABLE IF NOT EXISTS rate_hits (
   hit_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS rate_hits_by_bucket ON rate_hits (bucket, hit_at);
+CREATE INDEX IF NOT EXISTS shipssite_events_by_project ON shipssite_events (shipsite_project_id, occurred_at);
 `;
 
 const schemaCache = new WeakMap();
@@ -859,9 +869,13 @@ export function ensureSchema(env) {
           .map((s) => env.DB.prepare(s))
       )
       .then(() =>
-        // Older databases lack the creator column; a duplicate-column error
-        // here simply means the schema is already current.
-        env.DB.prepare("ALTER TABLE calendars ADD COLUMN creator TEXT").run().catch(() => {})
+        // Older databases lack the creator column and the events' project id
+        // (migrations/004); a duplicate-column error here simply means the
+        // schema is already current.
+        Promise.all([
+          env.DB.prepare("ALTER TABLE calendars ADD COLUMN creator TEXT").run().catch(() => {}),
+          env.DB.prepare("ALTER TABLE shipssite_events ADD COLUMN shipsite_project_id TEXT").run().catch(() => {}),
+        ])
       )
       .catch((err) => {
       schemaCache.delete(env.DB);
