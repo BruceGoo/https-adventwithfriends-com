@@ -69,6 +69,7 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
 
         <section id="where-next" className="section closing-section">
           <div className="ss-container closing-inner">
+            <h2>Where next</h2>
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
             </Link>
