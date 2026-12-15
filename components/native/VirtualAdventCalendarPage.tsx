@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Rich, SectionFaq } from "@/components/site/Prose";
+import { DoorDaysFigure, MakerDoorsFigure } from "@/components/site/DoorFigures";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -47,6 +48,8 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
             <div className="ss-container">
               <h2>{s.title}</h2>
               <Paragraphs text={s.body} leadFirst />
+              {s.figure === "maker-doors" ? <MakerDoorsFigure /> : null}
+              {s.figure === "door-days" ? <DoorDaysFigure /> : null}
               {s.id === "faq" ? <SectionFaq content={content} /> : null}
               {s.items?.length ? (
                 <div className="cards two">
@@ -56,6 +59,13 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
                       <p className="quiet">
                         <Rich text={it.body} />
                       </p>
+                      {it.points?.length ? (
+                        <ul className="card-points quiet">
+                          {it.points.map((p) => (
+                            <li key={p}>{p}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
                   ))}
                 </div>

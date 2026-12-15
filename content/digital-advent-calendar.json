@@ -26,6 +26,18 @@
       "id": "digital-vs-paper",
       "title": "What paper wins, what digital wins",
       "body": "Neither replaces the other — they are different gifts for different December mornings. Under the same roof with small children, paper usually wins. For anyone further away than the next room, digital carries more.",
+      "table": {
+        "caption": "Paper against digital: where each wins.",
+        "columns": ["", "Paper", "Digital"],
+        "rows": [
+          { "cells": ["Behind the doors", "Chocolate", "Photos, messages and videos"] },
+          { "cells": ["Who it reaches", "One household", "One link, anyone anywhere"] },
+          { "cells": ["Setup", "Zero: buy it and hang it", "Filled in a browser before December"] },
+          { "cells": ["Screen time", "None", "Opened on their phone each morning"] },
+          { "cells": ["The schedule", "A hand tearing a flap", "Daily unlock you control, in the calendar's own time zone"] },
+          { "cells": ["What can go wrong", "Nothing, but it reaches one house", "Nothing a courier can lose"] }
+        ]
+      },
       "items": [
         {
           "title": "Where paper wins",
@@ -39,6 +51,7 @@
     },
     {
       "id": "delivery",
+      "figure": "delivery",
       "title": "Three ways to deliver it: link, embed, countdown",
       "body": "However a maker builds the doors, they end up in front of your person one of three ways.\n\nA link is the plainest road: the maker gives you one web address, you send it in a message, and the recipient taps it each morning. No app, no account, nothing for them to install — the calendar lives at that address and opens like any page on their phone. This is the road the maker on the [homepage](/) takes: you fill the doors once, send the link once, and the same address serves a new door every morning until the last one opens on the 24th — nothing for you to maintain after you have sent it.\n\nAn embed puts the calendar inside a page you already run — a family blog, a club website — so visitors find it where they already come. It suits the person who owns a website and wants the calendar as part of it; the recipient experience is the same, but someone has to keep that page alive all December.\n\nA countdown page leads with the wait rather than the doors: a clock running down to the first of December, then the daily opening on top of it. It sets the scene well for a shared family calendar, though the doors themselves still need filling one by one.\n\nWhichever road you picture, the doors get filled once, in the maker on the [homepage](/) — the click-by-click build is the [virtual advent calendar walkthrough](/virtual-advent-calendar/)'s job, and this page stays on the digital side: getting the calendar to your person, and what goes inside.",
       "items": [

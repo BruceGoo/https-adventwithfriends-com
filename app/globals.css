@@ -663,6 +663,11 @@ table.ss-table {
 .legal-points { list-style: none; padding: 0; margin: 0 0 1em; }
 .legal-points > li + li { margin-top: 0.75em; }
 .legal-points > li > strong { display: block; margin-bottom: 0.2em; }
+/* A legal page's column reads centred at the kit's 80ch measure (the same
+   width .section.reading gives prose-only sections): legal prose has
+   nothing beside it, so it never leaves an empty half at the feature edge. */
+.legal-col { inline-size: min(100%, 39rem); margin-inline: auto; }
+.legal-col :is(p, li, .faq-list) { max-width: 100%; }
 .door-file-name { margin-top: 4px; font-size: 0.85rem; }
 
 /* The example control and its credit share one row; the door grid gets a
@@ -1008,6 +1013,13 @@ footer a:hover{color:var(--accent)}
   background: var(--surface-alt); border: 1px solid var(--line);
   border-radius: 999px; padding: 4px 12px;
 }
+.door-flow figcaption {
+  margin-top: 10px; font-size: 0.875rem; color: var(--text-muted);
+}
+/* A card body that lists concrete examples scans as a short list under its
+   lead line, keeping every example and the same facts. */
+.card-points { margin: 0.3em 0 0; padding-left: 1.15em; }
+.card-points li + li { margin-top: 4px; }
 .door-flow-steps .door-flow-arrow {
   border: none; background: none; color: var(--accent);
   font-weight: 700; padding: 0;
