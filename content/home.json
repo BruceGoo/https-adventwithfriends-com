@@ -48,6 +48,23 @@
       }
     },
     {
+      "id": "whats-actually-free",
+      "title": "What's actually free in this free online advent calendar",
+      "body": "You searched for a free online advent calendar, so here are the facts, checked against the live tool on 15 December 2026 rather than copied from a feature list: the photo and video doors, the no-sign-up build and the single share link are all free, no account is asked for anywhere on the free tier, and the only paid thing in the product is the optional Classic unlock — $9.99 once per calendar.",
+      "table": {
+        "caption": "What is free here, checked 15 December 2026",
+        "lastCheckedAt": "2026-12-15",
+        "columns": ["What", "Checked 15 December 2026"],
+        "rows": [
+          { "cells": ["Photo and video doors", "Free — upload a photo to any door; a public YouTube link plays behind any of the 24"] },
+          { "cells": ["Sign-up", "None — you build with no account, and your recipient opens the share link with none either"] },
+          { "cells": ["Where the calendar lives", "Against a link, not an account — saving returns one share link and one edit link; no sign-up, no password to remember"] },
+          { "cells": ["What your recipient pays", "Nothing — no app, no account, no view limit, no ads"] },
+          { "cells": ["The only paid thing", "The optional Classic unlock — $9.99 once per calendar, coming soon: a second calendar, your own audio and video uploads, password protection"] }
+        ]
+      }
+    },
+    {
       "id": "how-it-works",
       "title": "Three steps to a finished calendar",
       "body": "Three steps, and the first screen of this page is the tool itself. Everything happens in your browser; nothing to install.",

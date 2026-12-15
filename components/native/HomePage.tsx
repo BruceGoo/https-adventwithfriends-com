@@ -85,29 +85,33 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // the free tier can do, then the three steps — all before the demo — with
   // the rest of the sections (share, door ideas, who it is for, free vs paid,
   // closing) after the demo.
-  const earlyIds = new Set(["what-free-includes", "how-it-works"]);
+  const earlyIds = new Set(["what-free-includes", "whats-actually-free", "how-it-works"]);
   const early = sections.filter((s) => earlyIds.has(s.id));
   const late = sections.filter((s) => !earlyIds.has(s.id));
 
-  const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
-    "what-free-includes": (s) => (
-      // The section's prose and cards share the feature line with the
-      // limits table as their aside, so no half of the screen is empty.
-      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
-        <div>
-          <p className="section-lead quiet"><Rich text={s.body} /></p>
-          <div className="cards">
-            {(s.items ?? []).map((it) => (
-              <div key={it.title} className="card">
-                <h3>{it.title}</h3>
-                <p className="quiet"><Rich text={it.body} /></p>
-              </div>
-            ))}
-          </div>
+  // The section's prose and cards share the feature line with its table as
+  // their aside, so no half of the screen is empty. One composition, used by
+  // every fact section on the page.
+  const factGrid = (s: Section) => (
+    <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+      <div>
+        <p className="section-lead quiet"><Rich text={s.body} /></p>
+        <div className="cards">
+          {(s.items ?? []).map((it) => (
+            <div key={it.title} className="card">
+              <h3>{it.title}</h3>
+              <p className="quiet"><Rich text={it.body} /></p>
+            </div>
+          ))}
         </div>
-        {s.table ? <TableBlock table={s.table} /> : null}
       </div>
-    ),
+      {s.table ? <TableBlock table={s.table} /> : null}
+    </div>
+  );
+
+  const sectionMarkup: Record<string, (s: Section) => React.ReactNode> = {
+    "what-free-includes": factGrid,
+    "whats-actually-free": factGrid,
     "how-it-works": (s) => (
       <div className="steps-wrap">
         <ol className="steps">
@@ -121,24 +125,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {s.image ? <Figure image={s.image} /> : null}
       </div>
     ),
-    "door-ideas": (s) => (
-      // Same composition as the free-tier section: prose and the door card
-      // beside the table, nothing alone in a half-width column.
-      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
-        <div>
-          <p className="section-lead quiet"><Rich text={s.body} /></p>
-          <div className="cards">
-            {(s.items ?? []).map((it) => (
-              <div key={it.title} className="card">
-                <h3>{it.title}</h3>
-                <p className="quiet"><Rich text={it.body} /></p>
-              </div>
-            ))}
-          </div>
-        </div>
-        {s.table ? <TableBlock table={s.table} /> : null}
-      </div>
-    ),
+    "door-ideas": factGrid,
     "who-it-is-for": (s) => (
       <>
         <p className="section-lead quiet"><Rich text={s.body} /></p>
