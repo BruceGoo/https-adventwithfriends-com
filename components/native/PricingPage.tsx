@@ -159,7 +159,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <div className="ss-container">
                 <h2>{s.title}</h2>
                 <p className="section-lead quiet"><Rich text={s.body} /></p>
-                <div className={s.items?.length ? "sec-grid" : undefined} style={s.items?.length ? { gridTemplateColumns: "7fr 5fr" } : undefined}>
+                <div className={s.items?.length ? "sec-grid" : undefined} style={s.items?.length ? ({ "--sec-cols": "7fr 5fr" } as React.CSSProperties) : undefined}>
                   {s.items?.length ? (
                     <div className="cards">
                       {(s.items ?? []).map((it) => (

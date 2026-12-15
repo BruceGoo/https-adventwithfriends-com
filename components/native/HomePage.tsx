@@ -97,15 +97,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const factGrid = (s: Section) => {
     const items = s.items ?? [];
     if (items.length === 0) {
+      // The lead beside the table keeps the whole feature line filled: a
+      // stacked lead over a full-width table leaves a one-sided stretch of
+      // empty screen beside the short paragraph.
       return (
-        <>
+        // columns as a custom property so the shared ≤900px rule can still collapse the grid
+        <div className="sec-grid" style={{ "--sec-cols": "7fr 5fr" } as React.CSSProperties}>
           <p className="section-lead quiet"><Rich text={s.body} /></p>
           {s.table ? <TableBlock table={s.table} /> : null}
-        </>
+        </div>
       );
     }
     return (
-      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+      <div className="sec-grid" style={{ "--sec-cols": "7fr 5fr" } as React.CSSProperties}>
         <div>
           <p className="section-lead quiet"><Rich text={s.body} /></p>
           <div className="cards">
@@ -153,7 +157,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       </>
     ),
     "free-vs-paid": (s) => (
-      <div className="sec-grid" style={{ gridTemplateColumns: "7fr 5fr" }}>
+      <div className="sec-grid" style={{ "--sec-cols": "7fr 5fr" } as React.CSSProperties}>
         <div>
           <div className="card">
             <h3>The free calendar</h3>
