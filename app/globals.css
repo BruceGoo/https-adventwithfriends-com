@@ -34,7 +34,10 @@
   --type-heading: 1.35rem;
   --type-lead: 1.1rem;
   --type-body: 17px;
-  --measure: 560px;
+  /* Reading measure: 560px of body text (~70 chars at 17px). As min(560px, 65ch)
+     it shrinks with the text's own font size, so smaller type (14px notes,
+     section leads) never runs past ~90 characters a line. */
+  --measure: min(560px, 65ch);
 }
 
 @theme inline {
