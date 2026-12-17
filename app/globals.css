@@ -867,6 +867,10 @@ figure.ss-figure figcaption {
 .door-demo .door-grid { list-style: none; margin: 0; padding: 0; }
 .door-demo-head { font-weight: 600; margin: 0 0 14px; }
 .door-demo-note { margin-top: 14px; font-size: 0.925rem; max-width: var(--measure); }
+/* The demo's own controls stack (label, door picker, open button): give each
+   rounded input and action its own vertical gap so they never touch, the
+   same spacing the builder's setup form uses between its fields. */
+.door-demo-controls { display: grid; gap: var(--space-related); margin-top: 14px; }
 
 /* ---------- contact teaser on content pages ---------- */
 .contact-teaser .contact-form-card { margin-top: var(--space-related); }
