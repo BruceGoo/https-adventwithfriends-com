@@ -62,7 +62,7 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
           </div>
         </section>
 
-        <section id="when-to-pay" className="section closing-section">
+        <section id="start-building" className="section closing-section">
           <div className="ss-container closing-inner">
             {content.closing?.title ? <h2>{content.closing.title}</h2> : null}
             {content.closing?.text ? (
@@ -72,6 +72,9 @@ export default function AdventCalendarWithPhotosAndVideosPage({ content, config 
             ) : null}
             <Link href="/#maker" className="linkrow closing-link">
               Build your calendar now →
+            </Link>
+            <Link href="/advent-calendar-maker/" className="linkrow closing-link">
+              Read what the advent calendar maker holds, door by door →
             </Link>
             <Link href="/virtual-advent-calendar/" className="linkrow closing-link">
               Ready to build? Read the full walkthrough →
@@ -157,27 +160,6 @@ const asides: Record<string, ReactNode> = {
       </div>
       <figcaption className="quiet">
         The whole build happens on one screen — saving hands you the share link and the edit link together.
-      </figcaption>
-    </figure>
-  ),
-  "share-link-recipient": (
-    <figure className="door-flow">
-      <div className="door-flow-track" aria-hidden="true">
-        <div className="door-flow-mini door-days">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} className={i < 6 ? "door-open" : undefined} />
-          ))}
-        </div>
-        <div className="door-flow-steps">
-          <span>before: the date only</span>
-          <span className="door-flow-arrow">→</span>
-          <span>on its day: it opens</span>
-          <span className="door-flow-arrow">→</span>
-          <span>after: still open</span>
-        </div>
-      </div>
-      <figcaption className="quiet">
-        One link in any browser: doors stay open once their day has passed, so yesterday&rsquo;s picture can be looked at again this morning.
       </figcaption>
     </figure>
   ),
