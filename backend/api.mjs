@@ -586,13 +586,42 @@ const PRICING_PLANS = [
 ];
 
 function stripeKey(env) {
-  const key = env.STRIPE_SECRET_KEY || "";
+  // The Worker picks its key by the environment it runs in (wrangler.toml):
+  // the preview charges with the owner's TEST key, production with the live
+  // one at go-live. The mode is read from the key itself (sk_live_/rk_live_
+  // is live), never from a flag.
+  const key =
+    env.SHIPSITE_ENVIRONMENT === "production"
+      ? env.PAYMENT_SECRET_KEY || ""
+      : env.PAYMENT_TEST_SECRET_KEY || "";
   return key.startsWith("sk_live_") || key.startsWith("rk_live_") ? { key, mode: "live" } : key ? { key, mode: "test" } : null;
+}
+
+// A paid tier's Stripe catalog ids are wrangler.toml vars named for the tier,
+// picked by the environment: [env.preview.vars] carries the TEST ids,
+// [env.production.vars] the live ids once go-live makes them.
+function tierVar(env, tierId, kind) {
+  return env[`STRIPE_${kind}_${tierId.toUpperCase()}`] || "";
+}
+
+function payProducts(env) {
+  const products = {};
+  for (const tier of PRICING_PLANS) {
+    if (tier.id === "free") continue;
+    const productId = tierVar(env, tier.id, "PRODUCT");
+    if (productId) products[tier.id] = productId;
+  }
+  return products;
 }
 
 async function handlePayStatus(env) {
   const stripe = stripeKey(env);
-  return json({ keysBound: !!stripe, mode: stripe ? stripe.mode : "test" });
+  return json({
+    keysBound: !!stripe,
+    mode: stripe ? stripe.mode : "test",
+    project: env.SHIPSITE_PROJECT_ID || null,
+    products: payProducts(env),
+  });
 }
 
 // GET /api/pay/plan — the caller's plan state plus every tier's enforced
@@ -672,18 +701,54 @@ async function handlePayCheckout(request, env) {
 async function startCheckout(env, plan, calendarId, requestUrl) {
   const tier = PRICING_PLANS.find((p) => p.id === plan && p.id !== "free");
   if (!tier) return errorJson("Unknown paid plan.", 400);
+  if (tier.period !== "one-time") return errorJson("This plan does not sell for that billing period.", 400);
   const stripe = stripeKey(env);
   if (!stripe) return errorJson("stripe_not_connected", 503);
+  // The tier's catalog price: the checkout charges the exact active price
+  // recorded in wrangler.toml for the environment it runs in. Without one
+  // there is nothing to charge, so checkout refuses rather than inventing an
+  // amount (reject: missing_price).
+  const priceId = tierVar(env, tier.id, "PRICE");
+  if (!priceId) return errorJson("missing_price", 400);
+  // The catalog price itself is verified before the session opens: it must
+  // be active, carry the tier's billing period (a one-time tier charges a
+  // one_time price) and the approved amount and currency, else checkout
+  // refuses (reject: wrong_period, amount_mismatch, missing_price).
+  let price = null;
+  try {
+    const priceRes = await fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}`, {
+      headers: { Authorization: `Bearer ${stripe.key}` },
+    });
+    if (priceRes.ok) price = await priceRes.json();
+  } catch {}
+  if (!price || price.active === false) return errorJson("missing_price", 400);
+  if (tier.period === "one-time" && price.type !== "one_time") return errorJson("wrong_period", 400);
+  if (tier.period !== "one-time" && (!price.recurring || price.recurring.interval !== tier.period)) return errorJson("wrong_period", 400);
+  if (Math.round(Number(price.unit_amount)) !== Math.round(tier.price * 100) || String(price.currency || "").toUpperCase() !== "USD") {
+    return errorJson("amount_mismatch", 400);
+  }
   const origin = siteOrigin(env, requestUrl);
+  const orderId = `pay_${randomHex(10)}`;
+  // The order is persisted before the redirect: an opaque key bound to the
+  // project, store, mode, tier, period, approved amount and currency, so the
+  // return and the webhook can only ever grant what was recorded here.
+  await ensureSchema(env);
+  await env.DB.prepare(
+    `INSERT INTO pay_orders (id, project, store, mode, tier, period, amount_usd, currency, price_id, calendar, status, created_at)
+     VALUES (?, ?, 'stripe', ?, ?, ?, ?, 'USD', ?, ?, 'pending', ?)`
+  )
+    .bind(orderId, env.SHIPSITE_PROJECT_ID || null, stripe.mode, tier.id, tier.period, tier.price, priceId, calendarId || null, nowIso())
+    .run();
   const params = new URLSearchParams({
     mode: "payment",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(tier.price * 100),
-    "line_items[0][price_data][product_data][name]": `Online Advent Calendar — ${tier.name} (per calendar, one-time)`,
+    "line_items[0][price]": priceId,
     "line_items[0][quantity]": "1",
-    success_url: `${origin}/api/pay/return?plan=${tier.id}${calendarId ? `&calendar=${encodeURIComponent(calendarId)}` : ""}`,
+    success_url: `${origin}/api/pay/return?order=${orderId}${calendarId ? `&calendar=${encodeURIComponent(calendarId)}` : ""}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/`,
+    client_reference_id: orderId,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "metadata[shipsite_tier_id]": tier.id,
+    "metadata[order_id]": orderId,
   });
   let res;
   try {
@@ -701,7 +766,11 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
   } catch {
     data = null;
   }
-  if (!res.ok) return errorJson(data?.error?.message || "checkout_upstream_failed", 502);
+  if (!res.ok) {
+    await env.DB.prepare("UPDATE pay_orders SET status = 'failed' WHERE id = ?").bind(orderId).run().catch(() => {});
+    return errorJson(data?.error?.message || "checkout_upstream_failed", 502);
+  }
+  await env.DB.prepare("UPDATE pay_orders SET session_id = ?, status = 'opened' WHERE id = ?").bind(data.id || null, orderId).run().catch(() => {});
   // The funnel's "opened checkout" step: the session exists and the buyer is
   // on their way to the provider's hosted page. The page itself may not send
   // this event (handleSiteEvent refuses it); purchase and refund stay with
@@ -716,12 +785,82 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
       true,
     );
   } catch {}
-  return json({ url: data.url, id: data.id }, 201);
+  return json({ url: data.url, id: data.id, order: orderId }, 201);
 }
 
+// One atomic, idempotent grant, keyed by store, mode and order. Both the
+// signed webhook and the return-side server verification call this. The
+// order's recorded bindings (project, tier, period, amount, currency) must
+// match what the provider settled before a single conditional UPDATE flips
+// the status, so a duplicate callback grants nothing twice and a pending,
+// refunded or mismatched session never grants at all.
+async function grantOrder(env, { store, mode, orderId, projectId, tier, amountUsd, currency }) {
+  if (!orderId || !tier) return { granted: false, reason: "missing_binding" };
+  await ensureSchema(env);
+  const order = await env.DB.prepare("SELECT * FROM pay_orders WHERE id = ?").bind(orderId).first();
+  if (!order) return { granted: false, reason: "unknown_order" };
+  if (order.store !== store || order.mode !== mode) return { granted: false, reason: "store_or_mode_mismatch" };
+  if (order.tier !== tier || order.period !== "one-time") return { granted: false, reason: "tier_mismatch" };
+  if (projectId && order.project && order.project !== projectId) return { granted: false, reason: "project_mismatch" };
+  if (Math.round(Number(order.amount_usd) * 100) !== Math.round(Number(amountUsd) * 100)) return { granted: false, reason: "amount_mismatch" };
+  if (String(order.currency).toUpperCase() !== String(currency).toUpperCase()) return { granted: false, reason: "currency_mismatch" };
+  const flipped = await env.DB.prepare(
+    "UPDATE pay_orders SET status = 'granted', granted_at = ? WHERE id = ? AND store = ? AND mode = ? AND status IN ('pending','opened')"
+  ).bind(nowIso(), orderId, store, mode).run();
+  if (!flipped.meta || flipped.meta.changes !== 1) {
+    const after = await env.DB.prepare("SELECT status FROM pay_orders WHERE id = ?").bind(orderId).first();
+    if (after && after.status === "granted") return { granted: true, already: true }; // duplicate callback: idempotent replay
+    return { granted: false, reason: "not_grantable" };
+  }
+  // the entitlement itself: the calendar this order was created for unlocks
+  if (order.calendar) {
+    await env.DB.prepare("UPDATE calendars SET classic = 1 WHERE id = ?").bind(order.calendar).run().catch(() => {});
+  }
+  recordEvent(env, "purchase", "/api/pay/webhook", JSON.stringify({ plan: tier, amount_usd: amountUsd, currency, order: orderId }), null, true).catch(() => {});
+  return { granted: true, already: false };
+}
+
+// Delivery receipt on return: the original checkout is retrieved
+// server-side with the key this environment charges with, never trusted
+// from the URL. A settled session whose bindings match its recorded order
+// grants the tier; anything pending, mismatched or unverifiable stays
+// ungranted and the visitor lands back on pricing.
 async function handlePayReturn(request, env) {
   const url = new URL(request.url);
-  const target = `${siteOrigin(env, request.url)}/pricing/?paid=${encodeURIComponent(url.searchParams.get("plan") || "classic")}`;
+  const origin = siteOrigin(env, request.url);
+  const orderId = url.searchParams.get("order") || "";
+  const sessionId = url.searchParams.get("session_id") || "";
+  const calendarId = url.searchParams.get("calendar") || "";
+  const stripe = stripeKey(env);
+  let receipt = null;
+  if (sessionId) {
+    if (stripe) {
+      try {
+        const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+          headers: { Authorization: `Bearer ${stripe.key}` },
+        });
+        if (res.ok) receipt = await res.json();
+      } catch {}
+    }
+  }
+  let granted = false;
+  if (receipt && receipt.payment_status === "paid" && receipt.mode === "payment") {
+    const id = receipt.client_reference_id || orderId || receipt.metadata?.order_id || "";
+    granted = (
+      await grantOrder(env, {
+        store: "stripe",
+        mode: stripe.mode,
+        orderId: id,
+        projectId: receipt.metadata?.shipsite_project_id,
+        tier: receipt.metadata?.shipsite_tier_id,
+        amountUsd: (receipt.amount_total || 0) / 100,
+        currency: receipt.currency || "usd",
+      })
+    ).granted;
+  }
+  const target = calendarId
+    ? `${origin}/c/${encodeURIComponent(calendarId)}/?paid=${granted ? "classic" : "pending"}&order=${encodeURIComponent(orderId)}`
+    : `${origin}/pricing/?paid=${granted ? "classic" : "pending"}&order=${encodeURIComponent(orderId)}`;
   return new Response(null, { status: 302, headers: { Location: target } });
 }
 
@@ -739,9 +878,37 @@ async function handlePayWebhook(request, env) {
   } catch {
     return errorJson("Invalid webhook payload.", 400);
   }
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+  const session = event.data?.object || {};
+  const orderId = session.client_reference_id || session.metadata?.order_id || "";
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    const session = event.data?.object || {};
-    await env.DB.prepare("UPDATE calendars SET classic = 1 WHERE id = ?").bind(session.metadata?.calendar || "").run().catch(() => {});
+    if (session.payment_status === "paid" || event.type === "checkout.session.async_payment_succeeded") {
+      await grantOrder(env, {
+        store: "stripe",
+        mode,
+        orderId,
+        projectId: session.metadata?.shipsite_project_id,
+        tier: session.metadata?.shipsite_tier_id,
+        amountUsd: (session.amount_total || 0) / 100,
+        currency: session.currency || "usd",
+      });
+    }
+  } else if (event.type === "checkout.session.async_payment_failed" || event.type === "checkout.session.expired") {
+    if (orderId) {
+      await env.DB.prepare("UPDATE pay_orders SET status = 'failed' WHERE id = ? AND store = 'stripe' AND status IN ('pending','opened')")
+        .bind(orderId)
+        .run()
+        .catch(() => {});
+    }
+  } else if (event.type === "charge.refunded") {
+    const refundId = session.metadata?.order_id || "";
+    if (refundId) {
+      const order = await env.DB.prepare("SELECT * FROM pay_orders WHERE id = ? AND store = 'stripe'").bind(refundId).first().catch(() => null);
+      if (order && order.status === "granted") {
+        await env.DB.prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ?").bind(refundId).run().catch(() => {});
+        recordEvent(env, "refund", "/api/pay/webhook", JSON.stringify({ plan: order.tier, amount_usd: (session.amount_refunded || session.amount || 0) / 100, order: refundId }), null, true).catch(() => {});
+      }
+    }
   }
   return json({ received: true });
 }
@@ -852,6 +1019,24 @@ CREATE TABLE IF NOT EXISTS rate_hits (
 );
 CREATE INDEX IF NOT EXISTS rate_hits_by_bucket ON rate_hits (bucket, hit_at);
 CREATE INDEX IF NOT EXISTS shipssite_events_by_project ON shipssite_events (shipsite_project_id, occurred_at);
+CREATE TABLE IF NOT EXISTS pay_orders (
+  id TEXT PRIMARY KEY,
+  project TEXT,
+  store TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  tier TEXT NOT NULL,
+  period TEXT NOT NULL,
+  amount_usd REAL NOT NULL,
+  currency TEXT NOT NULL,
+  price_id TEXT,
+  session_id TEXT,
+  calendar TEXT,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL,
+  granted_at TEXT
+);
+CREATE INDEX IF NOT EXISTS pay_orders_by_session ON pay_orders (session_id);
+CREATE INDEX IF NOT EXISTS pay_orders_by_project ON pay_orders (project, created_at);
 `;
 
 const schemaCache = new WeakMap();

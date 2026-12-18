@@ -58,6 +58,7 @@ export function cspRouteKey(pathname) {
 // Access-Control-Allow-Origin (measured 2026-11-17). Under
 // strict-origin-when-cross-origin every preview's on-device model failed to
 import { handleApi, ensureSchema } from "./backend/api.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 // load and the tool fell back silently (Mashup Creator HTDemucs). A page on
 // workers.dev (previews, dev Workers, a site with no domain yet) therefore
@@ -144,8 +145,8 @@ export async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default {
-  async fetch(request, env, ctx) {
+async function handleRequest(request, env, ctx) {
+  {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const pathname = new URL(request.url).pathname;
@@ -240,5 +241,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
-};
+  }
+}
+
+// The platform kit's inline checkout handoff: the funnel negotiates
+// X-Shipsite-Checkout: inline-v1 and gets { redirect } JSON instead of a
+// cross-origin 303. Every other request passes through untouched, so the
+// pages' free-first, sales-closed state never changes.
+export default { fetch: checkoutHandoff(handleRequest) };
