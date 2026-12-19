@@ -45,19 +45,28 @@ function Figure({ image }: { image: NonNullable<Section["image"]> }) {
 }
 
 /** A card body may carry several short paragraphs separated by a blank line;
- *  each renders as its own paragraph so long blocks stay scannable. */
+ *  they render as one scannable list (a bulleted item per lead-in phrase) so
+ *  long bodies never read as a wall; a single paragraph stays a paragraph. */
 function CardParas({ body }: { body?: string }) {
+  const paras = (body ?? "")
+    .split("\n\n")
+    .filter((p) => p.trim().length > 0);
+  if (paras.length === 0) return null;
+  if (paras.length === 1) {
+    return (
+      <p className="quiet">
+        <Rich text={paras[0]} />
+      </p>
+    );
+  }
   return (
-    <>
-      {(body ?? "")
-        .split("\n\n")
-        .filter((p) => p.trim().length > 0)
-        .map((p, i) => (
-          <p key={i} className="quiet">
-            <Rich text={p} />
-          </p>
-        ))}
-    </>
+    <ul className="card-list">
+      {paras.map((p, i) => (
+        <li key={i} className="quiet">
+          <Rich text={p} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
