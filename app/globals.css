@@ -938,8 +938,7 @@ section{padding:56px 0}
 section h2{font-size:28px;margin-bottom:8px}
 .sec-grid{display:grid;grid-template-columns:var(--sec-cols,6fr 6fr);gap:48px;align-items:start}
 .steps{list-style:none}
-.steps li{padding:14px 0;border-top:1.5px solid var(--edge)}
-.steps li:first-child{border-top:none}
+.steps li{padding:14px 0}
 .steps .n{font-size:14px;color:var(--secondary)}
 .steps h3{font-size:18px;margin:2px 0 4px}
 figure{margin:0}
@@ -960,7 +959,7 @@ tr:last-child td{border-bottom:none}
 .closing{text-align:center;padding:64px 0}
 .closing p{color:var(--secondary);margin-bottom:16px}
 .closing a{font-weight:700;text-decoration:underline;font-size:18px}
-footer{border-top:1.5px solid var(--edge);padding:40px 0}
+footer{padding:40px 0}
 footer h3{font-size:14px;color:var(--secondary);margin-bottom:10px}
 footer ul{list-style:none}
 footer li{margin-bottom:8px}
