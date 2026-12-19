@@ -952,7 +952,7 @@ tr:last-child td{border-bottom:none}
 .closing{text-align:center;padding:64px 0}
 .closing p{color:var(--secondary);margin-bottom:16px}
 .closing a{font-weight:700;text-decoration:underline;font-size:18px}
-footer{border-top:1.5px solid var(--edge);padding:40px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+footer{border-top:1.5px solid var(--edge);padding:40px 0}
 footer h3{font-size:14px;color:var(--secondary);margin-bottom:10px}
 footer ul{list-style:none}
 footer li{margin-bottom:8px}
@@ -969,7 +969,6 @@ footer a:hover{color:var(--accent)}
  .fields{grid-template-columns:1fr}
  .sec-grid{grid-template-columns:1fr;gap:28px}
  .cards{grid-template-columns:1fr}
- footer{grid-template-columns:1fr}
  .mini{grid-template-columns:repeat(8,1fr)}
 }
 @media (max-width:430px){.mini{grid-template-columns:repeat(6,1fr)}}

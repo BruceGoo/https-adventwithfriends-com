@@ -44,6 +44,23 @@ function Figure({ image }: { image: NonNullable<Section["image"]> }) {
   );
 }
 
+/** A card body may carry several short paragraphs separated by a blank line;
+ *  each renders as its own paragraph so long blocks stay scannable. */
+function CardParas({ body }: { body?: string }) {
+  return (
+    <>
+      {(body ?? "")
+        .split("\n\n")
+        .filter((p) => p.trim().length > 0)
+        .map((p, i) => (
+          <p key={i} className="quiet">
+            <Rich text={p} />
+          </p>
+        ))}
+    </>
+  );
+}
+
 function TableBlock({ table }: { table: Table }) {
   return (
     <div className="table-wrap">
@@ -150,7 +167,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {(s.items ?? []).map((it) => (
             <div key={it.title} className="card">
               <h3>{it.title}</h3>
-              <p className="quiet"><Rich text={it.body} /></p>
+              <CardParas body={it.body} />
             </div>
           ))}
         </div>
