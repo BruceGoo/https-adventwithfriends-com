@@ -438,6 +438,13 @@ table.ss-table {
 }
 .plan-card .plan-btn,
 .plan-card .btn { width: 100%; margin-top: auto; }
+/* Free-first: the paid tier has no checkout yet, so its action slot is a
+   plain-text status note sitting where the Free card's button sits. */
+.plan-card .plan-cta-note {
+  margin: auto 0 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
 .plan-card .plan-lead { margin: 0; color: var(--text); }
 .plan-card .plan-note { font-size: 0.9rem; margin: 0; }
 .plan-terms { font-size: 0.85rem; color: var(--text-muted); margin: 0; }

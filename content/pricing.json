@@ -1,6 +1,6 @@
 {
   "title": "Online Advent Calendar Pricing – Free and Classic Plans",
-  "description": "Online advent calendar pricing: build and share a full calendar free with no account, or unlock Classic's video and audio doors for $9.99 once.",
+  "description": "Online advent calendar pricing: build and share a full calendar free with no account; Classic's video and audio doors cost $9.99 once — payments open soon.",
   "h1": "Online advent calendar pricing: one payment per calendar, then it is yours",
   "heroText": "You are here to make a Christmas countdown for one person, so the plans are sized for that. The free plan finishes the whole job. Classic adds your own video and voice behind the doors, a protected link and the full festive look — paid once, never a subscription.",
   "ctas": [
@@ -8,11 +8,6 @@
       "label": "Build a calendar free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Classic — $9.99 once",
-      "href": "/api/pay/checkout?plan=classic",
-      "primary": true
     }
   ],
   "sections": [
@@ -35,8 +30,8 @@
         },
         {
           "title": "Classic — $9.99 once",
-          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry. One-time per calendar, refunds honoured under our [refund policy](/refund/).",
-          "badge": "Available now",
+          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry, one payment of $9.99 per calendar, never a subscription. Payments open soon; the free plan finishes the whole job today.",
+          "badge": "Coming soon",
           "features": [
             "Uploaded video doors — 250 MB each",
             "Audio recordings — 50 MB each",
@@ -44,10 +39,10 @@
             "Premium themes, animations, calendar music",
             "Comments, up to 3 calendars"
           ],
-          "note": "Classic upgrades the same calendar in place the moment the payment clears, and the share link keeps working.",
-          "terms": "One-time payment, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
-          "cta": { "label": "Get Classic — $9.99 once", "href": "/api/pay/checkout?plan=classic" }
-        }
+          "note": "Once payments open, Classic upgrades the same calendar in place the moment the payment clears, and the share link keeps working.",
+      "terms": "Payments open soon. When they do: one-time payment of $9.99 per calendar, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
+      "ctaNote": "Classic — coming soon"
+    }
       ],
       "table": {
         "caption": "What separates the plans",
@@ -151,19 +146,19 @@
   "faq": [
     {
       "question": "How is Classic charged?",
-      "answer": "Once, $9.99 per calendar. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
+      "answer": "Payments open soon. When they do, Classic is charged once — $9.99 per calendar. There is no subscription and nothing renews: when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
     },
     {
-      "question": "What happens if I already sent the free link and then buy Classic?",
-      "answer": "The same share link keeps working. The upload, password, theme and comment options open in the calendar you were editing, and your recipient sees the upgraded doors from the next day onward with no new link."
+      "question": "What happens to a link I already sent when Classic arrives?",
+      "answer": "The same share link keeps working. Once payments are open and you upgrade, the upload, password, theme and comment options open in the calendar you were editing, and your recipient sees the upgraded doors from the next day onward with no new link."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes. If a calendar you paid for does not work as described, ask through the contact form and the terms on our refund policy page apply."
+      "answer": "Yes. When payments are open and a calendar you paid for does not work as described, ask through the contact form and the terms on our refund policy page apply."
     },
     {
       "question": "Do I need an account for either plan?",
-      "answer": "The free plan needs no account at all. For Classic you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
+      "answer": "The free plan needs no account at all — it finishes the whole job today. When payments open, Classic will need no account either: you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
     }
   ],
   "schema": {
