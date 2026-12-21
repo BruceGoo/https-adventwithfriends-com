@@ -13,6 +13,7 @@ type Plan = Item & {
   featured?: boolean;
   features?: string[];
   cta?: PlanCta;
+  ctaNote?: string;
   note?: string;
   terms?: string;
 };
@@ -90,6 +91,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         {p.cta ? (
                           <CheckoutControl href={p.cta.href} label={p.cta.label} className="btn btn-primary plan-btn" marks={{ "data-shipsite-cta": "", "data-shipsite-moment": "pricing" }} />
                         ) : null}
+                        {p.ctaNote ? <p className="plan-cta-note">{p.ctaNote}</p> : null}
                         {p.note ? (
                           <p className="quiet plan-note"><Rich text={p.note} /></p>
                         ) : null}
