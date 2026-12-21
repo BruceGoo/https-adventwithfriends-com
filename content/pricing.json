@@ -30,7 +30,7 @@
         },
         {
           "title": "Classic — $9.99 once",
-          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry, one payment of $9.99 per calendar, never a subscription. Payments open soon; the free plan finishes the whole job today.",
+          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry, one payment of $9.99 per calendar, never a subscription. Payments open soon.",
           "badge": "Coming soon",
           "features": [
             "Uploaded video doors — 250 MB each",
@@ -158,7 +158,7 @@
     },
     {
       "question": "Do I need an account for either plan?",
-      "answer": "The free plan needs no account at all — it finishes the whole job today. When payments open, Classic will need no account either: you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
+      "answer": "The free plan needs no account at all — your calendar is saved in your own browser, so there is nothing to register and nothing about you is stored on a server. When payments open, Classic will need no account either: you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
     }
   ],
   "schema": {
