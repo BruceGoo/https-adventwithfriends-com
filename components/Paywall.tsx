@@ -32,12 +32,14 @@
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
-// data-shipsite-cta with the same tags, data-product and, when the link is a checkout, data-shipsite-checkout.
+// data-shipsite-cta with the same tags and data-product (free-first launch: no
+// checkout mark sits on any control — the platform's later change adds it).
 // With `experiment` the card also carries data-experiment and data-variant (lib/experiments.ts
 // applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { CheckoutControl } from "@/components/CheckoutControl";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -187,7 +189,6 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
   const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
-  if (isCheckoutHref(offer.href)) out["data-shipsite-checkout"] = "";
   if (/[?&]offer=/.test(offer.href)) out["data-offer"] = offer.id;
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
@@ -232,20 +233,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  const checkout = isCheckoutHref(offer.href);
-  // While the checkout opens (navigation may take a beat), the button says so:
-  // aria-busy for assistive tech, and the state clears on its own if the
-  // navigation is cancelled so the button never stays stuck busy.
-  const [opening, setOpening] = useState(false);
-  const open = checkout
-    ? () => {
-        setOpening(true);
-        window.setTimeout(() => setOpening(false), 4000);
-      }
-    : undefined;
+  // The checkout control is a real link only once the backend reports the tier's
+  // checkout ready (GET /api/pay/plan); until then it renders as a disabled
+  // "Coming soon" button with the same funnel marks and no href into /api/pay.
   return (
     <>
-      <a href={offer.href} rel={checkout ? "nofollow" : undefined} onClick={open} aria-busy={opening || undefined} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <CheckoutControl href={offer.href} tierId={offer.tierId} label={offer.button} marks={ctaMarks(moment, offer, marks)} style={look.button} />
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -336,7 +329,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <CheckoutControl href={offer.href} tierId={offer.tierId} label={offer.button} marks={ctaMarks("wait", offer, marks)} style={look.link} />
         {offer.terms ? <span>{offer.terms}</span> : null}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>

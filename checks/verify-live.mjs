@@ -59,10 +59,22 @@ try {
   await watch(page);
   await coreFlow(page);
 
-  // pricing page: every paid tier has its own checkout link
+  // pricing page: every paid tier shows its checkout control. While payments are
+  // not ready it is a disabled "Coming soon" button with no href into /api/pay;
+  // once the backend reports the tier ready it is a real checkout link.
   await page.goto(URL + "/pricing/", { waitUntil: "load", timeout: 45000 });
-  const checkouts = await page.$$eval("a[data-shipsite-checkout]", (as) => as.map((a) => a.getAttribute("href")));
-  ok("checkout-links", checkouts.some((h) => h && h.includes("/api/pay/checkout")), JSON.stringify(checkouts).slice(0, 120));
+  await page.waitForTimeout(1200); // hydration + GET /api/pay/plan may flip the state
+  const controls = await page.$$eval("[data-shipsite-cta][data-state]", (els) => els.map((el) => ({
+    tag: el.tagName,
+    href: el.getAttribute("href"),
+    state: el.getAttribute("data-state"),
+    label: (el.textContent || "").trim().slice(0, 40),
+  })));
+  const checkoutsOk = controls.length > 0 && controls.every((c) =>
+    c.state === "coming-soon"
+      ? c.tag === "BUTTON" && !c.href
+      : c.tag === "A" && !!c.href && c.href.includes("/api/pay/checkout"));
+  ok("checkout-links", checkoutsOk, JSON.stringify(controls).slice(0, 160));
   const plans = await (await page.request.get(URL + "/api/pay/plan")).json();
       const tierIds = plans?.plans ? Object.keys(plans.plans) : (Array.isArray(plans?.plans) ? plans.plans.map((p) => p.id) : []);
       ok("pay-plan-tiers", tierIds.length >= 2, JSON.stringify(tierIds).slice(0, 120));
