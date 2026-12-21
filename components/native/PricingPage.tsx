@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Rich } from "@/components/site/Prose";
 import WeekResults from "@/components/site/WeekResults";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { CheckoutControl } from "@/components/CheckoutControl";
 
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -87,9 +88,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           </ul>
                         ) : null}
                         {p.cta ? (
-                          <Link href={p.cta.href} className="btn btn-primary plan-btn">
-                            {p.cta.label}
-                          </Link>
+                          <CheckoutControl href={p.cta.href} label={p.cta.label} className="btn btn-primary plan-btn" marks={{ "data-shipsite-cta": "", "data-shipsite-moment": "pricing" }} />
                         ) : null}
                         {p.note ? (
                           <p className="quiet plan-note"><Rich text={p.note} /></p>

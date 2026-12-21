@@ -10,8 +10,8 @@
       "primary": false
     },
     {
-      "label": "Classic — coming soon, $9.99 once",
-      "href": "/pricing/",
+      "label": "Classic — $9.99 once",
+      "href": "/api/pay/checkout?plan=classic",
       "primary": true
     }
   ],
@@ -36,7 +36,7 @@
         {
           "title": "Classic — $9.99 once",
           "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry. One-time per calendar, refunds honoured under our [refund policy](/refund/).",
-          "badge": "Coming soon",
+          "badge": "Available now",
           "features": [
             "Uploaded video doors — 250 MB each",
             "Audio recordings — 50 MB each",
@@ -44,8 +44,9 @@
             "Premium themes, animations, calendar music",
             "Comments, up to 3 calendars"
           ],
-          "note": "Classic has not launched yet, so there is nothing to buy today. Build the calendar free now; when Classic arrives, the same calendar upgrades in place and the share link keeps working.",
-          "terms": "One-time payment, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page)."
+          "note": "Classic upgrades the same calendar in place the moment the payment clears, and the share link keeps working.",
+          "terms": "One-time payment, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
+          "cta": { "label": "Get Classic — $9.99 once", "href": "/api/pay/checkout?plan=classic" }
         }
       ],
       "table": {
@@ -150,7 +151,7 @@
   "faq": [
     {
       "question": "How is Classic charged?",
-      "answer": "Once, $9.99 per calendar, when Classic launches. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
+      "answer": "Once, $9.99 per calendar. There is no subscription and nothing renews — when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
     },
     {
       "question": "What happens if I already sent the free link and then buy Classic?",
