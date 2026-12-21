@@ -1824,15 +1824,15 @@
     }
   ],
   "footerNote": "Online Advent Calendar is an independent site run by its owner, not affiliated with MyAdvent, DailyReveal, Advent Calendar Maker or AdventMyFriend. Competitor prices on the comparison page were read on the makers' own pages on 2 December 2026.",
+  "analyticsTags": {
+    "ga4": "G-Q9422CZ9NB"
+  },
+  "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "analyticsTags": {
-    "ga4": "G-Q9422CZ9NB"
-  },
-  "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
+  }
 }
