@@ -40,7 +40,7 @@
             "Comments, up to 3 calendars"
           ],
           "note": "Once payments open, Classic upgrades the same calendar in place the moment the payment clears, and the share link keeps working.",
-      "terms": "Payments open soon. When they do: one-time payment of $9.99 per calendar, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
+      "terms": "Payments open soon. When they do: one payment per calendar, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
       "ctaNote": "Classic — coming soon"
     }
       ],
@@ -146,7 +146,7 @@
   "faq": [
     {
       "question": "How is Classic charged?",
-      "answer": "Payments open soon. When they do, Classic is charged once — $9.99 per calendar. There is no subscription and nothing renews: when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
+      "answer": "Payments open soon. When they do, Classic is charged once per calendar. There is no subscription and nothing renews: when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
     },
     {
       "question": "What happens to a link I already sent when Classic arrives?",
