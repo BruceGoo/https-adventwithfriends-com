@@ -715,17 +715,6 @@ export default function AdventBuilder({
               {busy ? strings.creating : ready ? strings.create : strings.notReady}
             </button>
           </div>
-          <div className="builder-example">
-            <button type="button" className="example-btn" data-shipsite-example onClick={() => void loadExample()}>
-              {strings.exampleLabel}
-            </button>
-            <p className="quiet example-credit" data-shipsite-example-credit>
-              {strings.exampleCredit}
-              <a href="https://www.rawpixel.com/image/6072426/free-public-domain-cc0-photo" target="_blank" rel="noopener noreferrer">
-                rawpixel.com
-              </a>
-            </p>
-          </div>
         </form>
       ) : null}
 
@@ -975,8 +964,21 @@ export default function AdventBuilder({
       ) : null}
     </div>
     {/* The draft note is a limit/privacy note, not a control: it reads below
-       the tool so the first screen stays explanation-light. */}
+       the tool so the first screen stays explanation-light. The example run
+       and its image licence sit below the tool too (first-screen load: the
+       setup screen asks for the calendar's inputs only). */}
     <p className="quiet tool-hint builder-note">{strings.draftNote}</p>
+    <div className="builder-example">
+      <button type="button" className="example-btn" data-shipsite-example onClick={() => void loadExample()}>
+        {strings.exampleLabel}
+      </button>
+      <p className="quiet example-credit" data-shipsite-example-credit>
+        {strings.exampleCredit}
+        <a href="https://www.rawpixel.com/image/6072426/free-public-domain-cc0-photo" target="_blank" rel="noopener noreferrer">
+          rawpixel.com
+        </a>
+      </p>
+    </div>
     </>
   );
 }
