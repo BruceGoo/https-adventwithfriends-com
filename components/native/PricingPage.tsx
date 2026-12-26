@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Rich } from "@/components/site/Prose";
-import WeekResults from "@/components/site/WeekResults";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { CheckoutControl } from "@/components/CheckoutControl";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -31,16 +30,29 @@ type Section = {
   image?: { src: string; alt: string; credit?: string; sourceUrl?: string };
 };
 
+// Plan titles in the contract read "Free – try the maker" (en dash) or
+// "Pro Calendar — $5.99 once" (em dash): the part after the dash is the
+// price the card shows large, the part before it the plan's name.
 function planNamePrice(title: string): { name: string; price: string } {
-  const dash = title.indexOf(" — ");
-  if (dash === -1) return { name: title, price: "" };
-  return { name: title.slice(0, dash), price: title.slice(dash + 3) };
+  for (const dash of [" — ", " – "]) {
+    const at = title.indexOf(dash);
+    if (at !== -1) return { name: title.slice(0, at), price: title.slice(at + dash.length) };
+  }
+  return { name: title, price: "" };
+}
+
+// Free-first launch: a plan is free when its price is empty or $0; paid
+// plans show their contract prices with a coming-soon note, nothing to buy.
+function isFreePlan(p: Plan): boolean {
+  const { price } = planNamePrice(p.title);
+  return !price || price.startsWith("$0");
 }
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
   const sections = content.sections as Section[];
   const plans = sections.find((s) => s.id === "plans");
-  const planCards = (plans?.items ?? []).filter((i): i is Plan => "featured" in i || "badge" in i);
+  const planCards = (plans?.items ?? []) as Plan[];
 
   return (
     <>
@@ -49,9 +61,21 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <section className="page-hero">
           <div className="ss-container narrow">
             <h1>{content.h1}</h1>
-            <p className="lead">
-              <Rich text={content.heroText} />
-            </p>
+            {content.heroText ? (
+              <p className="lead">
+                <Rich text={content.heroText} />
+              </p>
+            ) : null}
+            {(content.ctas ?? []).map((cta) => (
+              <p key={cta.href + cta.label} className="hero-ctas">
+                <Link
+                  href={cta.href}
+                  className={(cta as { primary?: boolean }).primary ? "btn btn-primary" : "btn btn-ghost"}
+                >
+                  {cta.label}
+                </Link>
+              </p>
+            ))}
           </div>
         </section>
 
@@ -62,7 +86,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <div className="ss-container">
                   <h2>{s.title}</h2>
                   <p className="section-lead quiet"><Rich text={s.body} /></p>
-                  <WeekResults className="quiet plan-week-results" />
                   <div className="plan-grid">
                     {planCards.map((p) => {
                       const { name, price } = planNamePrice(p.title);
@@ -88,9 +111,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                             ))}
                           </ul>
                         ) : null}
-                        {p.cta ? (
-                          <CheckoutControl href={p.cta.href} label={p.cta.label} className="btn btn-primary plan-btn" marks={{ "data-shipsite-cta": "", "data-shipsite-moment": "pricing" }} />
-                        ) : null}
+                        {/* Free-first launch: paid plans show their contract
+                            prices with nothing to buy today; the free plan
+                            links straight to the builder on the home page. */}
+                        {isFreePlan(p) ? (
+                          <Link href="/" className="btn btn-primary plan-btn">
+                            {strings.freeBuilderButton}
+                          </Link>
+                        ) : (
+                          <p className="plan-cta-note">{strings.comingSoon}</p>
+                        )}
                         {p.ctaNote ? <p className="plan-cta-note">{p.ctaNote}</p> : null}
                         {p.note ? (
                           <p className="quiet plan-note"><Rich text={p.note} /></p>
@@ -100,57 +130,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       );
                     })}
                   </div>
-                  {plans?.table ? (
-                    <div className="table-wrap">
-                      <table className="ss-table">
-                        <caption>{plans.table.caption}</caption>
-                        <thead>
-                          <tr>
-                            <th scope="col" aria-label="Feature" />
-                            {plans.table.columns.map((c) => (
-                              <th key={c} scope="col">
-                                {c}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {plans.table.rows.map((row, i) => (
-                            <tr key={i}>
-                              <th scope="row">{row.cells[0]}</th>
-                              {row.cells.slice(1).map((cell, j) => (
-                                <td key={j}>{cell}</td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ) : null}
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "faq") {
-            return (
-              <section key={s.id} id={s.id} className="section faq-section">
-                <div className="ss-container narrow">
-                  <h2>{s.title}</h2>
-                  <p className="section-lead quiet"><Rich text={s.body} /></p>
-                  <div className="faq-list">
-                    {(content.faq ?? []).map((f) => (
-                      <details key={f.question} className="faq">
-                        <summary>{f.question}</summary>
-                        <p className="quiet">
-                          <Rich text={f.answer} />
-                        </p>
-                      </details>
-                    ))}
-                  </div>
-                  <p className="quiet closing-echo">
-                    The whole job finishes on the{" "}
-                    <Link href="/#maker">calendar builder</Link> — free, no account.
-                  </p>
                 </div>
               </section>
             );
@@ -160,6 +139,42 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <div className="ss-container">
                 <h2>{s.title}</h2>
                 <p className="section-lead quiet"><Rich text={s.body} /></p>
+                {s.table ? (
+                  <>
+                    <div className="table-wrap table-cards">
+                      <table className="ss-table compare-table plan-table">
+                        <caption>{s.table.caption}</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" aria-label="Feature" />
+                            {s.table.columns.slice(1).map((c) => (
+                              <th key={c} scope="col">
+                                {c}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.table.rows.map((row, i) => (
+                            <tr key={i}>
+                              <th scope="row">{row.cells[0]}</th>
+                              {row.cells.slice(1).map((cell, j) => (
+                                <td key={j} data-label={s.table!.columns[j + 1]}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {s.table.lastCheckedAt ? (
+                      <p className="quiet plan-note">
+                        Checked <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+                      </p>
+                    ) : null}
+                  </>
+                ) : null}
                 <div className={s.items?.length ? "sec-grid" : undefined} style={s.items?.length ? ({ "--sec-cols": "7fr 5fr" } as React.CSSProperties) : undefined}>
                   {s.items?.length ? (
                     <div className="cards">
@@ -190,6 +205,27 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             </section>
           );
         })}
+
+        {content.faq?.length ? (
+          <section className="section faq-section" id="faq">
+            <div className="ss-container narrow">
+              <h2>Frequently asked questions</h2>
+              <div className="faq-list">
+                {content.faq.map((f) => (
+                  <details key={f.question} className="faq">
+                    <summary>{f.question}</summary>
+                    <p className="quiet">
+                      <Rich text={f.answer} />
+                    </p>
+                  </details>
+                ))}
+              </div>
+              <p className="quiet closing-echo">
+                The whole job finishes on the <Link href="/#tool">calendar builder</Link> — free, no account.
+              </p>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

@@ -11,7 +11,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { beginJob, endJob, installJobFlush, reportEvent, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
-import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type DoorKind = "message" | "photo" | "youtube";
 
@@ -193,18 +192,13 @@ export default function AdventBuilder({
   // device instead: the links are real, the note says so plainly.
   const [localOnly, setLocalOnly] = useState(false);
   // The free tier's cap met (three calendars a season): holds the calendar
-  // the maker already has, while the cap card points back to it.
+  // the maker already has, while the cap note points back to it.
   const [atCap, setAtCap] = useState<{ id: string; editUrl: string } | null>(null);
-  // Every upgrade moment leads with the contract's entry offer: Pro Calendar,
-  // $5.99 once, straight to the site's own checkout. Season Pass is the
-  // pricing page's comparison, never a second button at a paywall moment.
-  const entryOffer: PaywallOffer = {
-    id: "pro-calendar",
-    tierId: "pro-calendar",
-    button: strings.offerEntryButton,
-    terms: strings.offerEntryTerms,
-    href: "/api/pay/checkout?plan=pro-calendar",
-  };
+  // Free-first launch (publicSalesAllowed false in lib/site-config.json): no
+  // offer cards and no checkout controls render anywhere. The plan limits
+  // stay honest notes — the free allowance and the way back to the calendars
+  // already made — and the paid tiers' numbers live on the pricing page,
+  // shown as coming soon until checkout opens.
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.
   const SAMPLE_PREVIEW_DOORS: Record<string, Door> = {
@@ -341,7 +335,7 @@ export default function AdventBuilder({
         reason: "free_plan_calendar_cap",
         free_allowance: FREE_CALENDAR_LIMIT,
         existing_calendar: existing.id,
-        offer_shown: true,
+        offer_shown: false,
       });
       return;
     }
@@ -782,6 +776,9 @@ export default function AdventBuilder({
                 {strings.localSaveNote}
               </p>
             ) : null}
+            <p className="quiet tool-hint" data-credit-note>
+              {strings.shareCreditNote}
+            </p>
           </>
         ) : null}
         {filled > 0 ? (
@@ -795,22 +792,9 @@ export default function AdventBuilder({
         ) : null}
       </div>
 
-      {/* The result moment: the calendar just came back, so the paid tier's
-          gain sits beside it (one card per moment). On desktop it takes the
-          setup column the form just left, so the loop — fill, result, share
-          and the offer — stays inside one 900px screen (P4) instead of the
-          offer pushing the preview's date input and result below the fold. */}
-      {cal ? (
-        <div className="builder-offer">
-          <OfferCard
-            moment="result"
-            offer={entryOffer}
-            title={strings.resultOfferTitle}
-            bullets={[strings.offerBullet1, strings.offerBullet2, strings.offerBullet3]}
-            workaround={strings.limitBody}
-          />
-        </div>
-      ) : null}
+      {/* Free-first launch: no offer card at the result moment. The plan
+          limits stay honest notes, and the paid tiers' numbers stay on the
+          pricing page, shown as coming soon until checkout opens. */}
 
       <div className="builder-fill">
         <h3 className="builder-fill-label">{strings.fillHeading}</h3>
@@ -909,15 +893,10 @@ export default function AdventBuilder({
           </div>
         </div>
         {photoLimit ? (
-          <LimitCard
-            title={formatMessage(strings.limitPhotoTitle, { name: photoLimit.name, size: photoLimit.size })}
-            limit={{ free: 5, paid: 50, unit: "megabyte" }}
-            freeLabel={strings.limitFreeLabel}
-            paidLabel={strings.limitPhotoPaidLabel}
-            formatValue={(n) => `${n} MB`}
-            workaround={strings.limitPhotoWorkaround}
-            offer={entryOffer}
-          />
+          <p className="tool-error" role="status" data-limit-note>
+            {formatMessage(strings.limitPhotoTitle, { name: photoLimit.name, size: photoLimit.size })}{" "}
+            {strings.limitPhotoWorkaround}
+          </p>
         ) : null}
         <div className="capability-actions">
           <button type="button" className="btn btn-tonal" data-door-save onClick={() => void saveDoor(activeDoor)}>
@@ -982,15 +961,9 @@ export default function AdventBuilder({
 
       {atCap && !cal ? (
         <>
-          <LimitCard
-            offer={entryOffer}
-            title={strings.limitHeading}
-            limit={{ free: 3, paid: 25, unit: "calendar" }}
-            freeLabel={strings.limitFreeLabel}
-            paidLabel={strings.limitPaidLabel}
-            workaround={strings.limitBody}
-            formatValue={(n) => (n === 1 ? "1 calendar" : `${n} calendars`)}
-          />
+          <p className="tool-error" role="status" data-limit-note>
+            {strings.limitHeading} {strings.limitBody}
+          </p>
           <div className="capability-actions">
             <a className="btn btn-ghost" href={atCap.editUrl}>
               {strings.limitOpenExisting}

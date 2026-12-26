@@ -5,20 +5,9 @@
   "heroText": "",
   "ctas": [
     {
-      "label": "Get Pro Calendar – $5.99",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-calendar",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Season Pass – $4.99/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "season-pass",
-      "provider": "stripe"
+      "label": "Build a free calendar",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
@@ -29,7 +18,7 @@
       "items": [
         {
           "title": "Free – try the maker",
-          "body": "Build a full 24-door advent calendar with photos, notes and YouTube links, and share it with one link. The free maker is the whole tool on the [home page](/)."
+          "body": "Build up to three full 24-door advent calendars a season, kept until 31 January, each with photos, notes and YouTube links and its own share link. The free maker is the whole tool on the [home page](/)."
         },
         {
           "title": "Pro Calendar – $5.99 once",
@@ -52,6 +41,7 @@
       "table": {
         "caption": "Online Advent Calendar plans compared",
         "columns": [
+          "",
           "Free maker",
           "Pro Calendar",
           "Season Pass",
@@ -63,7 +53,8 @@
               "Price",
               "$0",
               "$5.99 once",
-              "$4.99/mo or $29.99/yr"
+              "$4.99/mo or $29.99/yr",
+              "$9.99/mo or $99.99/yr"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -72,9 +63,10 @@
           {
             "cells": [
               "Calendars",
-              "Make and share a 24-door calendar",
+              "3 a season",
               "1 per season",
-              "25 per month (25 per season)"
+              "25 per month",
+              "100 per month"
             ],
             "status": "working",
             "recordKey": "plan-calendars",
@@ -83,7 +75,8 @@
           {
             "cells": [
               "Max photo per door",
-              "Same door format for everyone",
+              "5 MB",
+              "50 MB",
               "50 MB",
               "50 MB"
             ],
@@ -94,7 +87,8 @@
           {
             "cells": [
               "Max video per door",
-              "Same door format for everyone",
+              "YouTube links",
+              "200 MB",
               "200 MB",
               "200 MB"
             ],
@@ -107,6 +101,7 @@
               "Renews",
               "Never",
               "Never",
+              "Monthly or yearly until cancelled",
               "Monthly or yearly until cancelled"
             ],
             "status": "working",
@@ -119,8 +114,8 @@
     },
     {
       "id": "trust",
-      "title": "Checkout",
-      "body": "Payment runs through Stripe with verified payment methods; card details never reach this site."
+      "title": "When checkout opens",
+      "body": "Paid plans arrive with checkout through Stripe: card details never reach this site, and the prices above stay as listed until then. Nothing is for sale today — the free maker is the whole tool, with no account."
     }
   ],
   "faq": [
@@ -142,7 +137,11 @@
     },
     {
       "question": "Which payment methods can I use?",
-      "answer": "Checkout is handled by Stripe, so major credit and debit cards work. You never enter card details on this site itself."
+      "answer": "Paid plans are not on sale yet. When checkout opens it runs through Stripe, so major credit and debit cards will work, and card details never touch this site itself."
+    },
+    {
+      "question": "Can I buy a paid plan today?",
+      "answer": "Not yet. The plans and prices above are what the site will sell when checkout opens; until then the free maker is the whole tool, with no account and nothing to buy."
     }
   ],
   "schema": {

@@ -8,7 +8,7 @@
     {
       "id": "what-we-store",
       "title": "What we store",
-      "body": "Three kinds of data, no more.",
+      "body": "Everything the site can hold, and when each kind exists.",
       "items": [
         {
           "title": "What you give the tool",
@@ -16,11 +16,11 @@
         },
         {
           "title": "Your account email",
-          "body": "If you sign in, we keep your email address to recognise your account. That is the only account data we hold."
+          "body": "The site has no accounts today, so none of this data exists yet. If sign-in is ever added, we would keep only the email address to recognise the account, and this page would say so before it starts."
         },
         {
           "title": "Checkout records",
-          "body": "If you buy a plan, the payment provider keeps its own records of the charge. We see what the provider needs us to see to give you what you paid for."
+          "body": "Checkout is not open today, so no payment records exist. When it opens, the payment provider keeps its own records of any charge, and we see only what we need in order to give you what you paid for."
         }
       ]
     },
@@ -32,7 +32,7 @@
     {
       "id": "your-control",
       "title": "Your control",
-      "body": "You can ask us to delete a calendar or your account data at any time through the [contact form](/contact/). Include the calendar's share or edit link, or the email on the account, so we can find it. We promise no particular outcome from the tool beyond what it does: it builds calendars and serves them, nothing more. This site is independent and not affiliated with any other advent calendar service named on it."
+      "body": "You can ask us to delete a calendar you have stored at any time through the [contact form](/contact/). Include the calendar's share or edit link so we can find it. We promise no particular outcome from the tool beyond what it does: it builds calendars and serves them, nothing more. This site is independent and not affiliated with any other advent calendar service named on it."
     },
     {
       "id": "your-files",

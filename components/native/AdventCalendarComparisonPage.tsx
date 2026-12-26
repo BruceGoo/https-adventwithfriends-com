@@ -1,17 +1,88 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Rich, SectionFaq } from "@/components/site/Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 import type { NativeRouteProps } from "@/components/native/registry";
-import type { PageSection } from "@/lib/content";
 
-/** The comparison page: the dated five-maker table first (that is why the
- *  visitor came), then how to choose, the methodology note, the questions,
- *  and a last action back to our own maker. */
+type Item = { title: string; body?: string | null };
+type TableRow = {
+  cells: string[];
+  status?: string;
+  recordKey?: string;
+  observedAt?: string;
+  sourceUrl?: string;
+};
+type TableData = {
+  caption?: string | null;
+  columns: string[];
+  rows: TableRow[];
+  lastCheckedAt?: string | null;
+};
+type Section = {
+  id: string;
+  title: string;
+  body?: string | null;
+  items?: Item[];
+  table?: TableData;
+};
+
+/** The comparison page, in the approved composition: a page head (h1, one
+ *  call to action), the what-differs prose, the one dated table (the date
+ *  stated once in the sentence above it, a Source link on each competitor
+ *  row), the verdict row — who each tool suits beside how this tool
+ *  approaches it — and the FAQ closing the page. Sections render in the
+ *  copy's order; nothing maps the site's other pages. */
 export default function AdventCalendarComparisonPage({ content, config }: NativeRouteProps) {
-  const strings = content.sections;
-  const tableSection = strings.find((s) => s.id === "comparison-table");
-  const rest = strings.filter((s) => s.id !== "comparison-table");
+  const sections = content.sections as Section[];
+
+  const flow: ReactNode[] = [];
+  for (let i = 0; i < sections.length; i++) {
+    const s = sections[i];
+    if (s.items?.length && !s.table) {
+      const next = sections[i + 1];
+      // The card section and the prose section that follows it share one
+      // row, as the composition intent groups them; the copy's order holds.
+      if (next && !next.items?.length && !next.table) {
+        flow.push(
+          <section className="section" key={`${s.id}-${next.id}`}>
+            <div className="ss-container">
+              <div className="sec-row">
+                <div id={s.id}>
+                  <h2>{s.title}</h2>
+                  <div className="cards">
+                    {s.items.map((item) => (
+                      <div key={item.title} className="card">
+                        <h3>{item.title}</h3>
+                        <p className="quiet">
+                          <Rich text={item.body ?? ""} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div id={next.id}>
+                  <h2>{next.title}</h2>
+                  <Paragraphs text={next.body} />
+                </div>
+              </div>
+            </div>
+          </section>,
+        );
+        i++;
+        continue;
+      }
+    }
+    flow.push(
+      <section key={s.id} id={s.id} className="section">
+        <div className="ss-container">
+          <h2>{s.title}</h2>
+          <Paragraphs text={s.body} leadFirst={s.table != null} />
+          {s.table ? <CompareTable table={s.table} /> : null}
+        </div>
+      </section>,
+    );
+  }
 
   return (
     <>
@@ -20,93 +91,28 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
         <section className="section page-head">
           <div className="ss-container">
             <h1>{content.h1}</h1>
-            <p className="lead page-lead"><Rich text={content.heroText} /></p>
             <div className="page-ctas">
-              <Link href="/#maker" className="btn btn-primary">
-                {content.ctas?.[0]?.label ?? "Build my calendar free"}
-              </Link>
+              {(content.ctas ?? []).map((cta) =>
+                (cta as { primary?: boolean }).primary ? (
+                  <Link key={cta.href} href={cta.href} className="btn btn-primary">
+                    {cta.label}
+                  </Link>
+                ) : (
+                  <Link key={cta.href} href={cta.href} className="link-quiet">
+                    {cta.label}
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </section>
 
-        {tableSection ? <ComparisonTable section={tableSection} /> : null}
+        {flow}
 
-        {rest.map((s) => (
-          <section key={s.id} id={s.id} className="section">
-            <div className="ss-container">
-              <h2>{s.title}</h2>
-              {s.id === "faq" ? (
-                <>
-                  <p className="quiet section-lead"><Rich text={s.body} /></p>
-                  <SectionFaq content={content} />
-                </>
-              ) : s.table ? (
-                <>
-                  <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
-                    <p className={(s.items ?? []).length ? "quiet section-lead" : "quiet section-lead alone"}>
-                      <Rich text={s.body} />
-                    </p>
-                    {(s.items ?? []).length ? (
-                      <div className="cards two">
-                        {(s.items ?? []).map((it) => (
-                          <div key={it.title} className="card">
-                            <h3>{it.title}</h3>
-                            <p className="quiet">
-                              <Rich text={it.body} />
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                  <DatedTable table={s.table} />
-                  {s.table.lastCheckedAt ? (
-                    <p className="quiet table-date">
-                      Figures copied from the dated table above — checked{" "}
-                      <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
-                    </p>
-                  ) : null}
-                </>
-              ) : s.itemRender === "table" && s.itemColumns ? (
-                <>
-                  <p className="quiet section-lead alone">
-                    <Rich text={s.body} />
-                  </p>
-                  <ItemsTable items={s.items ?? []} columns={s.itemColumns} />
-                </>
-              ) : (
-                <div className={(s.items ?? []).length ? "sec-grid" : undefined}>
-                  <p className={(s.items ?? []).length ? "quiet section-lead" : "quiet section-lead alone"}>
-                    <Rich text={s.body} />
-                  </p>
-                  {s.figure ? <SectionFigure kind={s.figure} /> : null}
-                  {(s.items ?? []).length ? (
-                    <div className="cards two">
-                      {(s.items ?? []).map((it) => (
-                        <div key={it.title} className="card">
-                          <h3>{it.title}</h3>
-                          <p className="quiet">
-                            <Rich text={it.body} />
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              )}
-            </div>
-          </section>
-        ))}
-
-        <section className="section closing-section">
-          <div className="ss-container closing-inner">
-            <p>
-              Every maker here can host a countdown. Only this one hands you the whole tool free, on the first screen, with
-              no account.
-            </p>
-            <Link href="/#maker" className="linkrow closing-link">
-              Build your calendar now →
-            </Link>
+        <section className="section" id="faq">
+          <div className="ss-container">
+            <h2>Frequently asked questions</h2>
+            <SectionFaq content={content} />
           </div>
         </section>
       </main>
@@ -115,43 +121,39 @@ export default function AdventCalendarComparisonPage({ content, config }: Native
   );
 }
 
-/** One dated table, used by the five-maker comparison table. */
-function DatedTable({ table }: { table: NonNullable<PageSection["table"]> }) {
+/** The dated comparison table. The checked date is stated once, in the
+ *  sentence above; each competitor row carries its own Source link. On a
+ *  phone the table restacks as labelled row cards, the tool name the
+ *  stable header of each card. */
+function CompareTable({ table }: { table: TableData }) {
+  const own = table.rows.findIndex((row) => row.status === "working");
   return (
-    <div className="table-wrap">
-      <table className="ss-table">
-        <caption>{table.caption}</caption>
+    <div className="table-wrap table-cards">
+      <table className="ss-table compare-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
-            {table.columns.map((c, i) => (
-              <th key={i} scope="col">
-                {c}
+            {table.columns.map((col) => (
+              <th key={col} scope="col">
+                {col}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {table.rows.map((row, i) => (
-            <tr key={i}>
+            <tr key={row.recordKey ?? i} className={i === own ? "row-own" : undefined}>
               {row.cells.map((cell, j) => (
-                <td key={j} className={j === 0 ? "row-head" : undefined}>
+                <td key={j} data-label={table.columns[j]} className={j === 0 ? "cell-tool" : undefined}>
                   {cell}
-                  {j === row.cells.length - 1 && (row.sourceUrl || row.observedAt) ? (
-                <>
-                  {" "}
-                  {row.sourceUrl ? (
-                    <a className="table-source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      Source
-                    </a>
+                  {j === row.cells.length - 1 && row.sourceUrl ? (
+                    <>
+                      {" "}
+                      <a className="table-source" href={row.sourceUrl}>
+                        Source
+                      </a>
+                    </>
                   ) : null}
-                  {row.sourceUrl && row.observedAt ? " · " : null}
-                  {row.observedAt ? (
-                    <span className="quiet">
-                      read <time dateTime={row.observedAt}>{row.observedAt}</time>
-                    </span>
-                  ) : null}
-                </>
-              ) : null}
                 </td>
               ))}
             </tr>
@@ -162,83 +164,18 @@ function DatedTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   );
 }
 
-function ComparisonTable({ section }: { section: PageSection }) {
-  const table = section.table;
-  if (!table) return null;
+/** A body may carry more than one paragraph, separated by a blank line;
+ *  render each as its own paragraph, words as they are written. */
+function Paragraphs({ text, leadFirst }: { text?: string | null; leadFirst?: boolean }) {
+  if (!text) return null;
+  const paragraphs = text.split("\n\n").filter((p) => p.trim().length > 0);
   return (
-    <section id={section.id} className="section">
-      <div className="ss-container">
-        <h2>{section.title}</h2>
-        <p className="quiet section-lead alone"><Rich text={section.body} /></p>
-        <DatedTable table={table} />
-      </div>
-    </section>
+    <>
+      {paragraphs.map((p, i) => (
+        <p key={i} className={leadFirst && i === 0 ? "quiet section-lead" : "quiet"}>
+          <Rich text={p} />
+        </p>
+      ))}
+    </>
   );
 }
-
-/** A section's items as a two-column scannable table (the item title in the
- *  row-head column, its body beside it) instead of a card grid. */
-function ItemsTable({
-  items,
-  columns,
-}: {
-  items: NonNullable<PageSection["items"]>;
-  columns: string[];
-}) {
-  if (!items.length) return null;
-  return (
-    <div className="table-wrap">
-      <table className="ss-table">
-        <thead>
-          <tr>
-            {columns.map((c, i) => (
-              <th key={i} scope="col">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((it) => (
-            <tr key={it.title}>
-              <td className="row-head">{it.title}</td>
-              <td>
-                <Rich text={it.body} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** The maker's canvas drawn in code: the same 24-door grid the home builder
- *  starts from, every door still shut and waiting to be filled, with the
- *  three steps beside it. */
-function SectionFigure({ kind }: { kind: NonNullable<PageSection["figure"]> }) {
-  if (kind !== "maker-doors") return null;
-  return (
-    <figure className="door-flow">
-      <div className="door-flow-track" aria-hidden="true">
-        <div className="door-flow-mini">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </div>
-        <div className="door-flow-steps">
-          <span>name the calendar</span>
-          <span className="door-flow-arrow">→</span>
-          <span>fill all 24 doors</span>
-          <span className="door-flow-arrow">→</span>
-          <span>save · one link</span>
-        </div>
-      </div>
-      <figcaption className="quiet">
-        The maker&rsquo;s empty canvas: all twenty-four doors ready to be filled — a photo, a message or a link
-        behind each — then one saved link to send. This is what the free tier gives away in full.
-      </figcaption>
-    </figure>
-  );
-}
-

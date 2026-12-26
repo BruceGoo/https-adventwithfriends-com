@@ -6,6 +6,7 @@
 // same component the home page's live demo drives.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import DoorGrid, { doorDay } from "@/components/native/advent/DoorGrid";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type Door = {
   n: number;
@@ -36,6 +37,7 @@ function ymdInTimezone(date: Date, timeZone: string): string {
 }
 
 export default function DoorPage() {
+  const strings = uiStringsFor("en");
   const [cal, setCal] = useState<Calendar | null>(null);
   const [state, setState] = useState<"loading" | "locked" | "ready" | "missing" | "error">("loading");
   const [error, setError] = useState("");
@@ -226,6 +228,9 @@ export default function DoorPage() {
         </p>
       </header>
       <DoorGrid cal={cal} doors={doors} todayIso={today} onOpenDoor={postOpen} />
+      <p className="door-credit">
+        <a href="/">{strings.creditLine}</a>
+      </p>
     </div>
   );
 }

@@ -26,11 +26,11 @@
         },
         {
           "title": "A billing or plan question",
-          "body": "A charge you didn't expect, a plan that isn't behaving as described, a renewal you want to stop. Include the email address you paid with."
+          "body": "A question about the plans on the pricing page, or a purchase you make once checkout opens. Tell us which plan and what you expected."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Ask us to delete a calendar or your account data. Include the share or edit link of the calendar concerned, or the email on the account."
+          "body": "Ask us to delete a calendar stored for sharing, or the messages you sent us. Include the calendar's edit link, or write from the email address you used."
         }
       ]
     },

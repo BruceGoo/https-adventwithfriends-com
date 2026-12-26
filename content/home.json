@@ -19,49 +19,49 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four short steps take you from an empty December to a finished calendar. Most people finish in about ten minutes.",
+      "body": "The builder is one screen: name the calendar, fill its 24 doors, press save. The four steps below are the whole job.",
       "steps": [
         {
           "title": "1. Set up the calendar",
-          "body": "Name it, pick the time zone your friends live in, and the calendar lays out 24 doors for December 1 to 24. The time zone decides the exact moment each daily door unlocks, so a friend in another country opens theirs on their own morning."
+          "body": "Type a name, pick the date the first door opens and the time zone your friends live in. The calendar lays out 24 doors from that day."
         },
         {
           "title": "2. Fill the doors",
-          "body": "Add what goes behind each door: upload a photo, write a message, or paste a public YouTube link. Fill all 24 at once, or leave some doors for later and finish them from your edit link before December starts. Not sure what fits behind a door? Our guide to [advent calendars with photos and videos](/advent-calendar-with-photos-and-videos/) shows worked examples."
+          "body": "Click a door and give it one thing: a photo up to 5 MB, a text message, or a public YouTube link. Mix the three freely and leave empty doors for later — your edit link reopens the calendar to finish them."
         },
         {
           "title": "3. Save and share",
-          "body": "Saving returns two links. The share link is the one you send to friends and family; the secret edit link stays with you and lets you change any door until Christmas Eve."
+          "body": "Saving takes a few seconds and returns two links: the share link for friends and a secret edit link that reopens the calendar for changes. Nothing to install, no account to make."
         },
         {
           "title": "4. Friends open one door a day",
-          "body": "From December 1 to 24, each friend opens exactly one daily door. A door stays locked until its date arrives in the calendar's time zone, so nobody spoils the surprise early. By the 24th the whole calendar is open."
+          "body": "The share page shows all 24 doors. A door unlocks on its date in your time zone and opens with one click; tomorrow's doors stay shut, so the calendar counts down one door at a time."
         }
       ]
     },
     {
       "id": "what-goes-in-a-door",
       "title": "What goes in a door",
-      "body": "A door holds one small surprise. Mix the three kinds across your calendar so no two days feel the same.",
+      "body": "Each door holds exactly one thing, and the three fills below are the whole list — no fourth format to learn.",
       "items": [
         {
           "title": "A photo",
-          "body": "A picture from a trip, an old scan, a pet, a dish you cooked. Photos upload straight from your phone or computer."
+          "body": "Upload a photo up to 5 MB: today's lunch, the dog meeting snow, a page from an old letter."
         },
         {
           "title": "A message",
-          "body": "A memory, an inside joke, a thank-you. Written messages suit the doors where a photo would say too much."
+          "body": "Write a note, a riddle, or tomorrow's plan. Text doors open fastest on a slow phone."
         },
         {
           "title": "A video",
-          "body": "Paste a public YouTube link and the door plays it. Good for clips too long or too big to upload."
+          "body": "Paste a public YouTube link and the door shows the video with its own thumbnail. Build a song-a-day playlist, one door at a time."
         }
       ]
     },
     {
       "id": "free-plan",
       "title": "Free, with a paid option",
-      "body": "The whole builder and the full door-opening experience are free, with no sign-up. The free tier makes 3 calendars a season, takes photos up to 5 MB per door, and uses YouTube links for video doors; a shared free calendar carries a small credit line and one third-party ad. The paid plans lift those caps and remove the ad from the shared page — the details sit on the [pricing page](/pricing/)."
+      "body": "The builder, the 24 doors and the share page are all free, with no sign-up. The free tier makes 3 calendars a season and takes photos up to 5 MB per door; YouTube links cover the video doors. A shared free calendar carries a small “Made with Online Advent Calendar” credit line. The paid plans lift those caps — the numbers are on the [pricing page](/pricing/)."
     },
     {
       "id": "the-idea",
@@ -71,29 +71,29 @@
     {
       "id": "closing",
       "title": "Start the countdown",
-      "body": "Your calendar can be ready before the kettle boils. The builder at the top of this page is the only thing between you and a finished calendar."
+      "body": "Name the calendar, fill the first door, press save — the share link is yours the minute it finishes."
     }
   ],
   "faq": [
     {
       "question": "Can I change a door after I've shared the link?",
-      "answer": "Yes. The secret edit link you get when saving opens the calendar for changes at any time: swap a photo, rewrite a message, or fill a door you left empty. Friends always see the newest version of the calendar at the same share link, so nothing needs sending twice."
+      "answer": "Yes. Your save returns a secret edit link that reopens the calendar: change any door, swap a photo, or fill a door you left empty, and the shared page updates the moment you save. Keep the edit link to yourself — anyone who has it can edit."
     },
     {
       "question": "Who can see my calendar?",
-      "answer": "Only people who hold your share link. The calendar is not listed anywhere public, so treat the link like the envelope a paper calendar arrives in: anyone you give it to can open the doors, and anyone without it can't."
+      "answer": "Only people with the share link. Calendars are not listed anywhere public, and on the share page a door stays closed until its date, so friends cannot peek early."
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes. The builder and the shared calendar are made for phones first, since that's where most doors get opened. You can build a whole calendar from a phone: photos come from the camera roll and messages type as normal."
+      "answer": "Yes. Filling doors and opening them both work in a phone's browser, and the photo picker reaches the camera roll directly."
     },
     {
       "question": "What happens after December 24?",
-      "answer": "All 24 doors are open, and the calendar stays at its share link so friends can reread every message and photo. When the next December comes round, you build a new calendar the same way and share a fresh link."
+      "answer": "The calendar stays at its share link so friends can reread their doors, and free calendars are kept until 31 January. When the next December comes round, you build a new calendar in minutes."
     },
     {
       "question": "Do my friends need an account to open the doors?",
-      "answer": "No. A friend opens your share link and starts opening doors immediately — no account, no app, nothing to install. The only person who ever needs the edit link is you."
+      "answer": "No. Nobody signs in anywhere: you build without an account, and friends just open the share link."
     }
   ],
   "schema": {

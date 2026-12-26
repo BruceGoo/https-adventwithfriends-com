@@ -138,14 +138,9 @@ strong { color: var(--text); }
    only inside .prose: past ~90 characters a line the eye loses the next
    line's start. Headings keep the page's own width. */
 main :is(p, li) { max-width: var(--measure); }
-/* A prose-only section of a long guide (nothing sits beside its text)
-   reads in the layout kit's content column: one centred 39rem column
-   (pinned like the headings below), not a half column at the feature
-   edge with an empty half beside it. Its paragraphs keep the site's own
-   measure — the full 39rem column runs a line past 90 characters, where
-   the eye loses the next line's start. */
-.section.reading .ss-container { inline-size: min(100%, 39rem); }
-.section.reading .ss-container p { max-width: var(--measure); }
+/* A prose-only section of a long guide keeps the page's one content edge:
+   its heading and blocks line up with every other section on the page, and
+   its paragraphs keep the reading measure already set for all body text. */
 /* One measure per role, so a block's right edge never jumps from the block
    above it: reading text sits at the site measure, section headings sit in
    the layout kit's reading column (--ss-measure is 80ch of the 17px root
@@ -868,6 +863,7 @@ figure.ss-figure figcaption {
 
 /* ---------- recipient door page ---------- */
 .door-page { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+.door-credit { margin: 28px 0 0; font-size: 0.85rem; text-align: center; }
 .door-head { margin-bottom: var(--space-group); }
 .door-head h1 { font-size: var(--type-heading); }
 .door-page .door-grid { list-style: none; margin: 0; padding: 0; }
@@ -1002,6 +998,32 @@ footer a:hover{color:var(--accent)}
 }
 @media (max-width:430px){.mini{grid-template-columns:repeat(6,1fr)}}
 
+/* ---------- guide pages: main column beside a sticky aside ---------- */
+.guide-grid { display: grid; gap: 36px; }
+.guide-main, .guide-aside { display: grid; gap: var(--space-section); align-content: start; }
+.guide-main > section, .guide-aside > section { padding: 0; }
+.guide-main h2, .guide-aside h2 { margin-bottom: var(--space-group); }
+.guide-aside { gap: 28px; }
+@media (min-width: 900px) {
+  .guide-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: start; }
+  .guide-aside { position: sticky; top: 104px; }
+}
+.page-head { padding-bottom: 12px; }
+
+/* Maker steps: a real sequence numbered plainly, the number in a small
+   door-shaped tile, same size as the text around it. */
+.step-list { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.step-list li { counter-increment: step; position: relative; padding-left: 44px; }
+.step-list li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--surface); border: 1.5px solid var(--edge);
+  color: var(--accent); font-weight: 700; font-size: 15px;
+  display: grid; place-items: center;
+}
+.step-list li h3 { font-size: 18px; margin: 2px 0 4px; }
+.step-list li p { color: var(--secondary); margin: 0; }
+
 /* Phone: header keeps one short row (brand + one scrollable nav line), and the
    hero tightens so the builder's fields and button sit on the first screen. */
 @media (max-width: 720px) {
@@ -1085,4 +1107,39 @@ footer a:hover{color:var(--accent)}
 .key-nums small { color: var(--text-muted); }
 .key-nums figcaption {
   width: 100%; font-size: 0.9rem; color: var(--text-muted);
+}
+
+/* ---------- Comparison page ---------- */
+/* The verdict row: the "who each tool suits" cards and the prose answer share
+   one line on a desktop, as the composition groups them. */
+.sec-row { display: grid; gap: var(--space-group); }
+@media (min-width: 900px) {
+  .sec-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+/* The table's point of view: the site's own row carries the surface tint, so
+   the eye lands on this tool first without any badge text. */
+.compare-table tr.row-own { background: var(--surface); }
+/* On a phone the four columns restack as labelled row cards: the tool name is
+   the card's header, every value sits beside its column's label, and the
+   column headers stay in the table for screen readers. */
+@media (max-width: 640px) {
+  .table-wrap .compare-table thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .table-wrap .compare-table tbody tr {
+    display: block; margin-bottom: 14px;
+    border: 1px solid var(--edge); border-radius: var(--radius);
+    padding: 4px 14px 10px;
+  }
+  .table-wrap .compare-table td {
+    display: grid; grid-template-columns: minmax(96px, 42%) 1fr;
+    gap: 4px 14px; padding: 8px 0 0; min-width: 0; width: auto;
+    border-top: 0;
+  }
+  .table-wrap .compare-table td::before { content: attr(data-label); color: var(--text-muted); }
+  .table-wrap .compare-table td:first-child {
+    display: block; font-weight: 700; padding: 8px 0 2px; min-width: 0;
+  }
+  .table-wrap .compare-table td:first-child::before { display: none; }
 }

@@ -22,7 +22,7 @@
         },
         {
           "title": "For a friend group",
-          "body": "Friends add notes and claims a day each, so the group opens a different person's door every morning of the Christmas countdown."
+          "body": "Friends add notes and claim a day each, so the group opens a different person's door every morning of the Christmas countdown."
         },
         {
           "title": "For kids",
@@ -41,17 +41,17 @@
     {
       "id": "formats",
       "title": "What a door can hold",
-      "body": "A digital advent calendar is only as good as what hides behind each door. Three formats cover almost everything: a photo upload for pictures, a text message for words, and a public YouTube link for video. Photos up to 50 MB and videos up to 200 MB fit per door on paid plans; the [photos and videos guide](/advent-calendar-with-photos-and-videos/) shows how to use each format well."
+      "body": "A digital advent calendar is only as good as what hides behind each door. Three formats cover almost everything: a photo upload for pictures (up to 5 MB on the free maker), a text message for words, and a public YouTube link for video. Paid plans raise the ceilings to 50 MB photos and 200 MB videos per door; the [photos and videos guide](/advent-calendar-with-photos-and-videos/) shows how to use each format well."
     },
     {
       "id": "how-to-build",
       "title": "How to build one",
-      "body": "The build itself is short: name the calendar, set each door's unlock date and time zone, fill the doors, save, and share one link. The full walkthrough lives on the [virtual advent calendar guide](/virtual-advent-calendar/); if you are still choosing a tool, the [comparison](/advent-calendar-comparison/) lines up the main options."
+      "body": "The build itself is short: name the calendar, set the time zone, fill the doors — a photo, a note or a YouTube link each — save, and share one link. The full walkthrough lives on the [virtual advent calendar guide](/virtual-advent-calendar/); if you are still choosing a tool, the [comparison](/advent-calendar-comparison/) lines up the main options."
     },
     {
       "id": "timing",
       "title": "Timing the reveal",
-      "body": "Set every door to unlock in the morning of its date in your group's time zone. A door that opens while people sleep loses its moment; the point of an online advent calendar is that everyone opens the same door on the same morning."
+      "body": "Set every door to unlock in the morning of its date in your group's time zone. A door that opens while people sleep loses its moment; the point of an online advent calendar is that everyone opens the same door on the same morning. Each door carries its own unlock date, so one calendar can mix a 6 a.m. door for early risers with an after-school door for kids."
     }
   ],
   "faq": [
@@ -61,11 +61,11 @@
     },
     {
       "question": "How many doors should it have?",
-      "answer": "24, one for each day from December 1 to 24. Fewer doors work for a shorter countdown, but the classic shape is a full 24 doors."
+      "answer": "The maker builds the classic shape: 24 doors, one for each day from December 1 to 24. Fill the days you have something for and leave the rest; each door carries its own unlock date, and doors can still be filled after the calendar is shared."
     },
     {
       "question": "Can I make one without paying?",
-      "answer": "Yes. Building and sharing a calendar with photos, notes and video links is free here. Plans add capacity for people making many calendars or using large files."
+      "answer": "Yes. Building and sharing is free: up to three 24-door calendars a season, each kept until 31 January, with photos up to 5 MB, messages and YouTube links in the doors. Paid plans add more calendars a month and bigger uploads — 50 MB photos, 200 MB videos — listed on the [pricing page](/pricing/)."
     },
     {
       "question": "Is it safe for children to open?",

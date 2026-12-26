@@ -8,12 +8,12 @@
     {
       "id": "the-service",
       "title": "What this service is",
-      "body": "Online Advent Calendar lets you build a 24-door advent calendar in your browser and share it with one link. You name the calendar, set each door's unlock date and time zone, and fill doors with a photo, a text message or a public YouTube link. Saving gives you a share link for recipients and a secret edit link for you."
+      "body": "Online Advent Calendar is a free, browser-based maker for a 24-door advent calendar. You name the calendar, pick its time zone, set the date and time each door unlocks, and fill doors with a photo, a written message or a public YouTube link. Saving gives you a share link for recipients and a private edit link for yourself. No account is needed: the free maker gives you three calendars a season, and a paid plan raises that limit and the per-door file size."
     },
     {
       "id": "your-content",
       "title": "Your content",
-      "body": "You keep ownership of everything you upload or write into a door. Do not put material in a calendar that you have no right to share, and do not use the service to send anything unlawful. We may remove calendars that break these terms or the law."
+      "body": "You keep ownership of everything you upload or write into a door. Do not put material in a calendar that you have no right to share, and do not use the service to send anything unlawful. Photos, messages and links are kept only while you keep the calendar. We may remove calendars that break these terms or the law."
     },
     {
       "id": "paid-plans",

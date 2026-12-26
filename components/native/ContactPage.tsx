@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Rich } from "@/components/site/Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
@@ -59,10 +58,6 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                     </ul>
                   </div>
                 ) : null}
-                <p className="quiet closing-echo">
-                  Lost the edit link? The <Link href="/#maker">home page maker</Link> explains how it is kept on your own
-                  device first.
-                </p>
               </div>
             </div>
           </div>

@@ -19,7 +19,7 @@
     {
       "id": "what-goes-behind-the-doors",
       "title": "What goes behind the doors",
-      "body": "Every door takes one of three things, and a finished calendar can mix them freely. This is the whole list: there is no hidden fourth format."
+      "body": "Every door takes one of three things, and a finished calendar can mix them freely: a photo you upload, a message you type, or a public YouTube link. That is the whole list — there is no hidden fourth format."
     },
     {
       "id": "how-sharing-works",
@@ -51,7 +51,7 @@
         },
         {
           "title": "A clip from the year",
-          "body": "A short video you already have: a first step, a speech, a dog meeting snow. Up to 200 MB per door."
+          "body": "The school play, the first steps, the dog meeting snow. If the clip is on YouTube, paste the link and the door plays it; direct video uploads up to 200 MB arrive with the paid plans."
         },
         {
           "title": "A daily clue",
@@ -66,7 +66,7 @@
     {
       "id": "plans",
       "title": "Free to build, paid when you need more",
-      "body": "Building a digital advent calendar, filling its doors and sharing the link costs nothing. Paid plans start when one calendar is not enough: Pro is $5.99 once for one calendar a season, Season Pass is $4.99 a month and Studio is $9.99 a month, each with its own calendar count.",
+      "body": "Filling doors is free, and the free maker is the whole tool today: photos up to 5 MB, messages, and YouTube video links in any door. The bigger ceilings in the table are the paid plans' — Pro $5.99 once for one calendar a season, Season Pass $4.99 a month, Studio $9.99 a month — listed on the [pricing page](/pricing/) for when checkout opens.",
       "table": {
         "caption": "Door size limits on every plan",
         "columns": [
@@ -108,7 +108,7 @@
     {
       "id": "closing",
       "title": "Open your first door",
-      "body": "The calendar maker is one screen away."
+      "body": "The calendar maker is one screen away — open it, fill today's door, and share the link when you are ready."
     }
   ],
   "faq": [
@@ -126,7 +126,7 @@
     },
     {
       "question": "Can I make more than one calendar?",
-      "answer": "The paid tiers set the count: Pro covers 1 calendar per season, Season Pass 25 per month, Studio 100 per month, all with the same 50 MB photo and 200 MB video door limits. The [pricing page](/pricing/) lists every plan side by side."
+      "answer": "The free maker allows three calendars a season, each kept until 31 January. Paid plans raise the count — Pro 1 per season, Season Pass 25 per month, Studio 100 per month — and arrive with checkout. The [pricing page](/pricing/) lists them side by side."
     }
   ],
   "schema": {

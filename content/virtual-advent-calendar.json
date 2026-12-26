@@ -14,7 +14,7 @@
     {
       "id": "what-it-is",
       "title": "What a virtual advent calendar is",
-      "body": "A virtual advent calendar is the cardboard countdown moved online: 24 doors, one opening each day from December 1 to 24, each hiding a small surprise. Online, the surprise can be a photo, a written note or a video link, and the calendar reaches people who are far away."
+      "body": "Twenty-four numbered doors, one opening each day from December 1 to 24, each hiding a small surprise: a photo you upload, a note you type, or a video that plays in the door. Nothing to install and nothing to post: you build it in a browser, send one link, and people far away open a door a day with you."
     },
     {
       "id": "how-to-make",
@@ -23,23 +23,23 @@
       "steps": [
         {
           "title": "Name it and set the dates",
-          "body": "Give the calendar a title, set the unlock date for each door and the time zone your group lives in, so a door opens at the right morning everywhere."
+          "body": "Open the maker and give the calendar a name, then set the time zone your group lives in, so a door opens at the right morning everywhere. Doors run December 1 to 24, and each door carries its own unlock date you can change when you fill it."
         },
         {
           "title": "Fill the doors",
-          "body": "Upload a photo, write a message, or paste a public YouTube link into each door. A mix works best: a note one day, a photo the next."
+          "body": "Open a door and fill it: upload a photo (up to 5 MB on the free maker), write a message, or paste a public YouTube link. A mix works best: a note one day, a photo the next."
         },
         {
           "title": "Invite friends to help",
-          "body": "Share the edit link with family or friends so they add notes to their own doors. This collaborative advent calendar approach spreads the work across 24 days."
+          "body": "Save, then send the secret edit link to family or friends so they fill doors of their own. The edit link opens the calendar for changes, so the work spreads across the group instead of landing on one person."
         },
         {
           "title": "Send the share link",
-          "body": "Save, then send the share link on any messaging app. Recipients open it in a browser with no sign-up and no app to install."
+          "body": "Send the share link on any messaging app. Recipients open it in a browser with no sign-up and no app to install."
         },
         {
           "title": "Open one door a day",
-          "body": "Each daily door unlocks on its set date, and the calendar becomes a Christmas countdown the whole group follows together."
+          "body": "Each door unlocks on its set date, and the calendar becomes a Christmas countdown the whole group follows together."
         }
       ]
     },
@@ -50,11 +50,11 @@
       "items": [
         {
           "title": "Notes from friends",
-          "body": "Friends add notes in their own words: a memory you share, an inside joke, a promise for the new year."
+          "body": "Friends add notes in their own words: a memory you share, an inside joke, a promise for the new year. Every door takes a message alongside a photo or a video."
         },
         {
           "title": "Photo doors",
-          "body": "One photo per day works well for families: a child's drawing, last year's Christmas, a pet in a hat."
+          "body": "One photo per day works well for families: a child's drawing, last year's Christmas, a pet in a hat. The free maker takes photos up to 5 MB per door."
         },
         {
           "title": "Video doors",
@@ -69,21 +69,21 @@
     {
       "id": "costs",
       "title": "What it costs",
-      "body": "Making and sharing one calendar is free on this site's [online advent calendar](/) tool. Paid plans only add more calendars and bigger files, which matters when a class or club builds several at once."
+      "body": "Making and sharing is free: up to three 24-door calendars a season, each kept until 31 January, with photos up to 5 MB, messages and YouTube links in every door. Paid plans only add more calendars a month and bigger uploads — up to 50 MB photos and 200 MB video doors — listed on the [pricing page](/pricing/) for when checkout opens."
     }
   ],
   "faq": [
     {
       "question": "Do recipients need to install anything?",
-      "answer": "No. A virtual advent calendar here opens in any browser through one share link. No app, no account and no sign-up for anyone who opens a door."
+      "answer": "No. A virtual advent calendar here opens in any browser through one share link — phone, tablet or computer. No app, no account and no sign-up for anyone who opens a door."
     },
     {
       "question": "Can more than one person fill the doors?",
-      "answer": "Yes. Keep the secret edit link among a few people, and everyone adds notes, photos or video links to the doors they chose. Nothing is shared publicly until the send-out."
+      "answer": "Yes. Keep the secret edit link among a few people, and everyone adds notes, photos or video links to the doors they chose. The calendar itself is never public: only people with the share link can open doors."
     },
     {
       "question": "When should I start making one?",
-      "answer": "A few days before December 1 is enough for a 24-door calendar. Groups that collect one note per person usually need a week or two to gather everyone's door."
+      "answer": "A few days before December 1 is enough for a 24-door calendar. Groups that collect one note per person usually need a week or two to gather everyone's door — the edit link makes that easy, since each person fills their own."
     },
     {
       "question": "How long does the calendar stay online?",

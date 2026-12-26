@@ -1,15 +1,60 @@
 import Link from "next/link";
 import { Rich, SectionFaq } from "@/components/site/Prose";
-import { DoorDaysFigure, MakerDoorsFigure } from "@/components/site/DoorFigures";
+import { MakerDoorsFigure } from "@/components/site/DoorFigures";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 import type { NativeRouteProps } from "@/components/native/registry";
 
-/** The virtual-advent-calendar guide: the same family as the comparison
- *  page — page-head with the h1, lead and calls to action, then every
- *  section of the approved copy in order (body paragraphs, card grids,
- *  the FAQ), and a last action back to the maker and the comparison. */
+type Item = { title: string; body?: string | null };
+type Step = { title: string; body?: string | null };
+type Section = {
+  id: string;
+  title: string;
+  body?: string | null;
+  items?: Item[];
+  steps?: Step[];
+};
+
+/** The virtual-advent-calendar guide, in the approved composition: a page
+ *  head (h1, one call to action), then the approved copy in order — the
+ *  main column takes the prose, the maker steps and the idea cards, while
+ *  the last section (the costs, with its link into the tool) sits in a
+ *  sticky aside beside the maker figure so the way in follows the reader.
+ *  The FAQ closes the page; no closing band maps the site's other pages. */
 export default function VirtualAdventCalendarPage({ content, config }: NativeRouteProps) {
+  const sections = content.sections as Section[];
+  const aside = sections[sections.length - 1];
+  const main = sections.slice(0, -1);
+
+  const renderShape = (s: Section, inAside: boolean) => (
+    <>
+      <h2>{s.title}</h2>
+      <Paragraphs text={s.body} leadFirst={!inAside} />
+      {s.steps?.length ? (
+        <ol className="step-list">
+          {s.steps.map((st) => (
+            <li key={st.title}>
+              <h3>{st.title}</h3>
+              <p className="quiet">{st.body}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {s.items?.length ? (
+        <div className="cards">
+          {s.items.map((it) => (
+            <div key={it.title} className="card">
+              <h3>{it.title}</h3>
+              <p className="quiet">
+                <Rich text={it.body ?? ""} />
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+
   return (
     <>
       <SiteHeader config={config} />
@@ -17,12 +62,9 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
         <section className="section page-head">
           <div className="ss-container">
             <h1>{content.h1}</h1>
-            <p className="lead page-lead">
-              <Rich text={content.heroText} />
-            </p>
             <div className="page-ctas">
               {(content.ctas ?? []).map((cta) =>
-                cta.primary ? (
+                (cta as { primary?: boolean }).primary ? (
                   <Link key={cta.href} href={cta.href} className="btn btn-primary">
                     {cta.label}
                   </Link>
@@ -36,55 +78,26 @@ export default function VirtualAdventCalendarPage({ content, config }: NativeRou
           </div>
         </section>
 
-        {content.sections.map((s) => (
-          // A section whose body is prose only (no cards, not the FAQ)
-          // reads at the kit's 80ch column: `.section.reading` in
-          // app/globals.css, so no empty half-column sits beside its text.
-          <section
-            key={s.id}
-            id={s.id}
-            className={s.items?.length || s.id === "faq" ? "section" : "section reading"}
-          >
-            <div className="ss-container">
-              <h2>{s.title}</h2>
-              <Paragraphs text={s.body} leadFirst />
-              {s.figure === "maker-doors" ? <MakerDoorsFigure /> : null}
-              {s.figure === "door-days" ? <DoorDaysFigure /> : null}
-              {s.id === "faq" ? <SectionFaq content={content} /> : null}
-              {s.items?.length ? (
-                <div className="cards two">
-                  {s.items.map((it) => (
-                    <div key={it.title} className="card">
-                      <h3>{it.title}</h3>
-                      <p className="quiet">
-                        <Rich text={it.body} />
-                      </p>
-                      {it.points?.length ? (
-                        <ul className="card-points quiet">
-                          {it.points.map((p) => (
-                            <li key={p}>{p}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
+        <div className="ss-container">
+          <div className="guide-grid">
+            <div className="guide-main">
+              {main.map((s) => (
+                <section key={s.id} id={s.id}>
+                  {renderShape(s, false)}
+                </section>
+              ))}
             </div>
-          </section>
-        ))}
+            <aside className="guide-aside">
+              <MakerDoorsFigure />
+              <section id={aside.id}>{renderShape(aside, true)}</section>
+            </aside>
+          </div>
+        </div>
 
-        <section className="section closing-section">
-          <div className="ss-container closing-inner">
-            <Link href="/#maker" className="linkrow closing-link">
-              Build your calendar now →
-            </Link>
-            <Link href="/advent-calendar-comparison/" className="linkrow closing-link">
-              Compare the five online makers →
-            </Link>
-            <Link href="/digital-advent-calendar/" className="linkrow closing-link">
-              Just exploring the idea? What a digital advent calendar is →
-            </Link>
+        <section className="section" id="faq">
+          <div className="ss-container">
+            <h2>Frequently asked questions</h2>
+            <SectionFaq content={content} />
           </div>
         </section>
       </main>

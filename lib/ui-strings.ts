@@ -122,6 +122,13 @@ const primary = {
   limitPhotoTitle: "“{name}” is {size} — free doors take photos up to 5 MB",
   limitPhotoWorkaround: "Shrink the photo below 5 MB and it still fills the door free.",
   limitPhotoPaidLabel: "Pro Calendar",
+  // Free-first launch: no checkout anywhere. The shared page carries the
+  // free calendar's credit line (said before sharing, at the share moment),
+  // and the pricing page presents paid plans as coming soon.
+  shareCreditNote: "The shared page carries a small “Made with Online Advent Calendar” credit line.",
+  creditLine: "Made with Online Advent Calendar",
+  comingSoon: "Coming soon — paid plans are not on sale yet.",
+  freeBuilderButton: "Build a free calendar",
   // This week's real results, read live from the site's own store: never a
   // rounded-up or invented count — the line only shows the true number.
   weekResultsLabel: "{n} calendars made here in the last 7 days",
