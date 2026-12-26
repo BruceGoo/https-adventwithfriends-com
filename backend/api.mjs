@@ -10,9 +10,9 @@
 // checkout answers 503 stripe_not_connected and GET /api/pay/plan still states
 // the real tiers.
 
-const FREE_PHOTO_LIMIT = 6 * 1024 * 1024; // 6 MB, contract media sample
-const FREE_VIDEO_LIMIT = 250 * 1024 * 1024;
-const FREE_AUDIO_LIMIT = 50 * 1024 * 1024;
+const FREE_PHOTO_LIMIT = 5 * 1024 * 1024; // 5 MB per photo door, free maker (pricing contract)
+const PAID_PHOTO_LIMIT = 50 * 1024 * 1024; // Pro Calendar / Season Pass / Studio per-door photo cap
+const PAID_VIDEO_LIMIT = 200 * 1024 * 1024; // uploaded video doors, paid tiers
 const RATE_CONTACT = { window: 3600, max: 20 };
 const RATE_DEFAULT = { window: 60, max: 60 };
 
@@ -242,8 +242,8 @@ function doorFromInput(n, door, classic) {
     }
     media_key = key;
   }
-  if (kind === "video" && door?.media_key && !classic) return { error: `Door ${n}: uploaded video doors are part of Classic.` };
-  if (kind === "audio" && !classic) return { error: `Door ${n}: audio doors are part of Classic.` };
+  if (kind === "video" && door?.media_key && !classic) return { error: `Door ${n}: uploaded video doors come with a paid plan.` };
+  if (kind === "audio" && !classic) return { error: `Door ${n}: audio doors aren't part of any plan on this site.` };
   return { kind, message, video_url, media_key };
 }
 
@@ -439,10 +439,11 @@ async function handleUploadMedia(request, env) {
   if (!token || (await sha256Hex(token)) !== loaded.cal.edit_token_hash) return errorJson("Invalid edit token.", 403);
   if (!file || typeof file === "string") return errorJson("No file was sent.", 400);
   if (!env.MEDIA) return errorJson("media_storage_not_configured", 503);
-  if (!["photo", "video", "audio"].includes(kind)) return errorJson("kind must be photo, video or audio.", 400);
-  const limits = { photo: FREE_PHOTO_LIMIT, video: FREE_VIDEO_LIMIT, audio: FREE_AUDIO_LIMIT };
+  if (!["photo", "video"].includes(kind)) return errorJson("kind must be photo or video.", 400);
+  const paid = loaded.cal.classic === 1;
+  const limits = { photo: paid ? PAID_PHOTO_LIMIT : FREE_PHOTO_LIMIT, video: PAID_VIDEO_LIMIT };
   if (file.size > limits[kind]) return errorJson(`That ${kind} is larger than the ${Math.round(limits[kind] / 1048576)} MB limit.`, 413);
-  if (kind !== "photo" && loaded.cal.classic !== 1) return errorJson(`${kind === "video" ? "Video" : "Audio"} doors are part of Classic.`, 402);
+  if (kind === "video" && loaded.cal.classic !== 1) return errorJson("Uploaded video doors come with a paid plan.", 402);
   const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "bin";
   const media_key = `${id}/door-${n}-${Date.now().toString(36)}.${ext}`;
   await env.MEDIA.put(media_key, file.stream(), { httpMetadata: { contentType: file.type || "application/octet-stream" } });
@@ -566,22 +567,57 @@ async function handleMyCalendars(request, env) {
 
 // ---------- payments ----------
 
+// The pricing contract's tiers (plan pricing.md): Free maker, then the paid
+// ladder. Every number here is the contract's number — the pricing page, the
+// tool's cap moments and QA's metered checks all read this table.
 const PRICING_PLANS = [
   {
     id: "free",
-    name: "Free",
+    name: "Free maker",
     price: 0,
     currency: "USD",
     period: "one-time",
-    limits: { calendars: 1, photo_door_max_mb: 6, door_kinds: ["photo", "text", "youtube"], password_protect: false, expires: "January 31 after the season" },
+    limits: { calendars_per_season: 3, photo_door_max_mb: 5, video_uploads: false, door_kinds: ["photo", "message", "youtube"], expires: "January 31 after the season" },
   },
   {
-    id: "classic",
-    name: "Classic",
-    price: 9.99,
+    id: "pro-calendar",
+    name: "Pro Calendar",
+    price: 5.99,
     currency: "USD",
     period: "one-time",
-    limits: { calendars: 3, photo_door_max_mb: 6, video_door_max_mb: 250, audio_door_max_mb: 50, door_kinds: ["photo", "text", "youtube", "video", "audio"], password_protect: true, expires: "never" },
+    limits: { calendars_per_season: 1, photo_door_max_mb: 50, video_door_max_mb: 200, video_uploads: true, door_kinds: ["photo", "message", "youtube", "video"], expires: "keep for years" },
+  },
+  {
+    id: "season-pass",
+    name: "Season Pass",
+    price: 4.99,
+    currency: "USD",
+    period: "month",
+    limits: { calendars_per_month: 25, photo_door_max_mb: 50, video_door_max_mb: 200, video_uploads: true, door_kinds: ["photo", "message", "youtube", "video"] },
+  },
+  {
+    id: "season-pass-year",
+    name: "Season Pass (yearly)",
+    price: 29.99,
+    currency: "USD",
+    period: "year",
+    limits: { calendars_per_month: 25, photo_door_max_mb: 50, video_door_max_mb: 200, video_uploads: true, door_kinds: ["photo", "message", "youtube", "video"] },
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    price: 9.99,
+    currency: "USD",
+    period: "month",
+    limits: { calendars_per_month: 100, photo_door_max_mb: 50, video_door_max_mb: 200, video_uploads: true, door_kinds: ["photo", "message", "youtube", "video"], custom_theme: true },
+  },
+  {
+    id: "studio-year",
+    name: "Studio (yearly)",
+    price: 99.99,
+    currency: "USD",
+    period: "year",
+    limits: { calendars_per_month: 100, photo_door_max_mb: 50, video_door_max_mb: 200, video_uploads: true, door_kinds: ["photo", "message", "youtube", "video"], custom_theme: true },
   },
 ];
 
@@ -601,7 +637,7 @@ function stripeKey(env) {
 // picked by the environment: [env.preview.vars] carries the TEST ids,
 // [env.production.vars] the live ids once go-live makes them.
 function tierVar(env, tierId, kind) {
-  return env[`STRIPE_${kind}_${tierId.toUpperCase()}`] || "";
+  return env[`STRIPE_${kind}_${tierId.toUpperCase().replace(/-/g, "_")}`] || "";
 }
 
 function payProducts(env) {
@@ -629,14 +665,51 @@ async function handlePayStatus(env) {
 // Free use needs no account (owner decision 2026-12-02: Cloudflare storage at
 // zero marginal cost): an anonymous caller sits on the free tier and nothing
 // is metered against an identity, so `used` stays empty.
-async function handlePayPlan() {
+async function handlePayPlan(request, env) {
   const [free] = PRICING_PLANS;
-  return json({
+  const plans = Object.fromEntries(PRICING_PLANS.map((p) => [p.id, { limits: { ...p.limits } }]));
+  const freeAnswer = {
     paid: false,
     plan: "free",
     limits: { ...free.limits },
     used: {},
-    plans: Object.fromEntries(PRICING_PLANS.map((p) => [p.id, { limits: { ...p.limits } }])),
+    plans,
+    offers: [],
+  };
+  // A subscription buyer proves themselves with the manage token they were
+  // given once on the return address: the entitlement is read from Stripe
+  // (the subscription's live status), never from a browser claim.
+  const url = new URL(request.url);
+  const orderId = (url.searchParams.get("order") || "").slice(0, 64);
+  const manage = (url.searchParams.get("manage") || "").slice(0, 64);
+  if (!orderId || !manage) return json(freeAnswer);
+  const stripe = stripeKey(env);
+  if (!stripe) return json(freeAnswer);
+  const order = await env.DB.prepare("SELECT * FROM pay_orders WHERE id = ? AND store = 'stripe'").bind(orderId).first().catch(() => null);
+  if (!order || order.manage_token !== manage || order.status !== "granted") return json(freeAnswer);
+  const tier = PRICING_PLANS.find((p) => p.id === order.tier);
+  if (!tier || !order.subscription_id) {
+    // One-time purchases carry no subscription; their entitlement lives on
+    // the calendar the order granted, not on the caller.
+    return json(freeAnswer);
+  }
+  let sub = null;
+  try {
+    const res = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(order.subscription_id)}`, {
+      headers: { Authorization: `Bearer ${stripe.key}` },
+    });
+    if (res.ok) sub = await res.json();
+  } catch {}
+  const active = !!sub && ["active", "trialing", "past_due"].includes(sub.status);
+  if (!active) return json(freeAnswer);
+  return json({
+    paid: true,
+    plan: tier.id,
+    renews: !sub.cancel_at_period_end,
+    planName: tier.name,
+    limits: { ...tier.limits },
+    used: {},
+    plans,
     offers: [],
   });
 }
@@ -701,7 +774,6 @@ async function handlePayCheckout(request, env) {
 async function startCheckout(env, plan, calendarId, requestUrl) {
   const tier = PRICING_PLANS.find((p) => p.id === plan && p.id !== "free");
   if (!tier) return errorJson("Unknown paid plan.", 400);
-  if (tier.period !== "one-time") return errorJson("This plan does not sell for that billing period.", 400);
   const stripe = stripeKey(env);
   if (!stripe) return errorJson("stripe_not_connected", 503);
   // The tier's catalog price: the checkout charges the exact active price
@@ -740,7 +812,7 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
     .bind(orderId, env.SHIPSITE_PROJECT_ID || null, stripe.mode, tier.id, tier.period, tier.price, priceId, calendarId || null, nowIso())
     .run();
   const params = new URLSearchParams({
-    mode: "payment",
+    mode: tier.period === "one-time" ? "payment" : "subscription",
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": "1",
     success_url: `${origin}/api/pay/return?order=${orderId}${calendarId ? `&calendar=${encodeURIComponent(calendarId)}` : ""}&session_id={CHECKOUT_SESSION_ID}`,
@@ -794,13 +866,13 @@ async function startCheckout(env, plan, calendarId, requestUrl) {
 // match what the provider settled before a single conditional UPDATE flips
 // the status, so a duplicate callback grants nothing twice and a pending,
 // refunded or mismatched session never grants at all.
-async function grantOrder(env, { store, mode, orderId, projectId, tier, amountUsd, currency }) {
+async function grantOrder(env, { store, mode, orderId, projectId, tier, amountUsd, currency, subscriptionId }) {
   if (!orderId || !tier) return { granted: false, reason: "missing_binding" };
   await ensureSchema(env);
   const order = await env.DB.prepare("SELECT * FROM pay_orders WHERE id = ?").bind(orderId).first();
   if (!order) return { granted: false, reason: "unknown_order" };
   if (order.store !== store || order.mode !== mode) return { granted: false, reason: "store_or_mode_mismatch" };
-  if (order.tier !== tier || order.period !== "one-time") return { granted: false, reason: "tier_mismatch" };
+  if (order.tier !== tier) return { granted: false, reason: "tier_mismatch" };
   if (projectId && order.project && order.project !== projectId) return { granted: false, reason: "project_mismatch" };
   if (Math.round(Number(order.amount_usd) * 100) !== Math.round(Number(amountUsd) * 100)) return { granted: false, reason: "amount_mismatch" };
   if (String(order.currency).toUpperCase() !== String(currency).toUpperCase()) return { granted: false, reason: "currency_mismatch" };
@@ -812,12 +884,21 @@ async function grantOrder(env, { store, mode, orderId, projectId, tier, amountUs
     if (after && after.status === "granted") return { granted: true, already: true }; // duplicate callback: idempotent replay
     return { granted: false, reason: "not_grantable" };
   }
+  // Provider refs + the buyer's manage token: the subscription id lets the
+  // webhook keep the entitlement alive on renewals and end it when the buyer
+  // cancels; the token is the guest buyer's only key to /api/pay/plan and
+  // /api/pay/cancel (they receive it once on the return address).
+  const manageToken = `mgt_${randomHex(16)}`;
+  await env.DB.prepare("UPDATE pay_orders SET subscription_id = ?, manage_token = ? WHERE id = ?")
+    .bind(subscriptionId || null, manageToken, orderId)
+    .run()
+    .catch(() => {});
   // the entitlement itself: the calendar this order was created for unlocks
   if (order.calendar) {
     await env.DB.prepare("UPDATE calendars SET classic = 1 WHERE id = ?").bind(order.calendar).run().catch(() => {});
   }
   recordEvent(env, "purchase", "/api/pay/webhook", JSON.stringify({ plan: tier, amount_usd: amountUsd, currency, order: orderId }), null, true).catch(() => {});
-  return { granted: true, already: false };
+  return { granted: true, already: false, manageToken };
 }
 
 // Delivery receipt on return: the original checkout is retrieved
@@ -843,24 +924,30 @@ async function handlePayReturn(request, env) {
       } catch {}
     }
   }
+  // A settled one-time payment and a subscription's paid first invoice both
+  // grant; the session's mode comes from Stripe itself, never assumed.
   let granted = false;
-  if (receipt && receipt.payment_status === "paid" && receipt.mode === "payment") {
+  let manageToken = "";
+  if (receipt && receipt.payment_status === "paid" && (receipt.mode === "payment" || receipt.mode === "subscription")) {
     const id = receipt.client_reference_id || orderId || receipt.metadata?.order_id || "";
-    granted = (
-      await grantOrder(env, {
-        store: "stripe",
-        mode: stripe.mode,
-        orderId: id,
-        projectId: receipt.metadata?.shipsite_project_id,
-        tier: receipt.metadata?.shipsite_tier_id,
-        amountUsd: (receipt.amount_total || 0) / 100,
-        currency: receipt.currency || "usd",
-      })
-    ).granted;
+    const grant = await grantOrder(env, {
+      store: "stripe",
+      mode: stripe.mode,
+      orderId: id,
+      projectId: receipt.metadata?.shipsite_project_id,
+      tier: receipt.metadata?.shipsite_tier_id,
+      amountUsd: (receipt.amount_total || 0) / 100,
+      currency: receipt.currency || "usd",
+      subscriptionId: receipt.subscription || null,
+    });
+    granted = grant.granted;
+    manageToken = grant.manageToken || "";
   }
+  const paidMarker = granted ? "1" : "pending";
+  const manage = granted && manageToken ? `&manage=${encodeURIComponent(manageToken)}` : "";
   const target = calendarId
-    ? `${origin}/c/${encodeURIComponent(calendarId)}/?paid=${granted ? "classic" : "pending"}&order=${encodeURIComponent(orderId)}`
-    : `${origin}/pricing/?paid=${granted ? "classic" : "pending"}&order=${encodeURIComponent(orderId)}`;
+    ? `${origin}/c/${encodeURIComponent(calendarId)}/?paid=${paidMarker}&order=${encodeURIComponent(orderId)}${manage}`
+    : `${origin}/pricing/?paid=${paidMarker}&order=${encodeURIComponent(orderId)}${manage}`;
   return new Response(null, { status: 302, headers: { Location: target } });
 }
 
@@ -891,12 +978,45 @@ async function handlePayWebhook(request, env) {
         tier: session.metadata?.shipsite_tier_id,
         amountUsd: (session.amount_total || 0) / 100,
         currency: session.currency || "usd",
+        subscriptionId: session.subscription || null,
       });
     }
   } else if (event.type === "checkout.session.async_payment_failed" || event.type === "checkout.session.expired") {
     if (orderId) {
       await env.DB.prepare("UPDATE pay_orders SET status = 'failed' WHERE id = ? AND store = 'stripe' AND status IN ('pending','opened')")
         .bind(orderId)
+        .run()
+        .catch(() => {});
+    }
+  } else if (event.type === "invoice.paid") {
+    // A renewal month: the entitlement stays alive (nothing to re-grant) and
+    // the renewal is recorded once — the order's last_invoice_id dedupes
+    // Stripe's retries of the same invoice.
+    const invoice = session;
+    const subId = typeof invoice.subscription === "string" ? invoice.subscription : "";
+    if (invoice.status === "paid" && subId) {
+      const order = await env.DB.prepare("SELECT id, tier FROM pay_orders WHERE subscription_id = ? AND store = 'stripe' AND status = 'granted'")
+        .bind(subId)
+        .first()
+        .catch(() => null);
+      if (order) {
+        const flipped = await env.DB.prepare(
+          "UPDATE pay_orders SET last_invoice_id = ? WHERE id = ? AND (last_invoice_id IS NULL OR last_invoice_id != ?)"
+        )
+          .bind(invoice.id, order.id, invoice.id)
+          .run()
+          .catch(() => null);
+        if (flipped && flipped.meta && flipped.meta.changes === 1) {
+          recordEvent(env, "purchase", "/api/pay/webhook", JSON.stringify({ plan: order.tier, amount_usd: (invoice.amount_paid || 0) / 100, currency: invoice.currency || "usd", order: order.id, renewal: true }), null, true).catch(() => {});
+        }
+      }
+    }
+  } else if (event.type === "customer.subscription.deleted") {
+    // The buyer ended the plan (via /api/pay/cancel or the provider's
+    // dashboard): the order stops counting as granted immediately.
+    if (session.id) {
+      await env.DB.prepare("UPDATE pay_orders SET status = 'canceled' WHERE subscription_id = ? AND store = 'stripe' AND status = 'granted'")
+        .bind(session.id)
         .run()
         .catch(() => {});
     }
@@ -916,6 +1036,39 @@ async function handlePayWebhook(request, env) {
 async function handlePayPortal(request, env) {
   // One-time purchases have no subscription to manage; there is no portal.
   return new Response(null, { status: 302, headers: { Location: `${siteOrigin(env, request.url)}/pricing/` } });
+}
+
+// POST /api/pay/cancel — the guest buyer's cancel path for a subscription
+// (Season Pass, Studio). The manage token from the return address is the
+// proof; the cancellation is at period end, so the buyer keeps the month
+// (or year) already paid for, and calendars already made stay as they are.
+async function handlePayCancel(request, env) {
+  if (request.method !== "POST") return errorJson("Use POST.", 405);
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson("Invalid JSON body.", 400);
+  }
+  const orderId = String(body?.order ?? "").slice(0, 64);
+  const manage = String(body?.manage ?? "").slice(0, 64);
+  if (!orderId || !manage) return errorJson("Canceling needs the order id and the manage code from your return page.", 400);
+  const stripe = stripeKey(env);
+  if (!stripe) return errorJson("stripe_not_connected", 503);
+  const order = await env.DB.prepare("SELECT * FROM pay_orders WHERE id = ? AND store = 'stripe'").bind(orderId).first().catch(() => null);
+  if (!order || order.manage_token !== manage || !order.subscription_id) return errorJson("No subscription found for this order.", 404);
+  if (order.status !== "granted") return errorJson("This order is not an active subscription.", 409);
+  let sub = null;
+  try {
+    const res = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(order.subscription_id)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${stripe.key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ cancel_at_period_end: "true" }),
+    });
+    if (res.ok) sub = await res.json();
+  } catch {}
+  if (!sub) return errorJson("The plan could not be canceled just now. Please try again or write to us.", 502);
+  return json({ canceled: true, endsAt: sub.current_period_end || null });
 }
 
 // ---------- contact ----------
@@ -1033,7 +1186,10 @@ CREATE TABLE IF NOT EXISTS pay_orders (
   calendar TEXT,
   status TEXT NOT NULL DEFAULT 'pending',
   created_at TEXT NOT NULL,
-  granted_at TEXT
+  granted_at TEXT,
+  subscription_id TEXT,
+  manage_token TEXT,
+  last_invoice_id TEXT
 );
 CREATE INDEX IF NOT EXISTS pay_orders_by_session ON pay_orders (session_id);
 CREATE INDEX IF NOT EXISTS pay_orders_by_project ON pay_orders (project, created_at);
@@ -1060,6 +1216,9 @@ export function ensureSchema(env) {
         Promise.all([
           env.DB.prepare("ALTER TABLE calendars ADD COLUMN creator TEXT").run().catch(() => {}),
           env.DB.prepare("ALTER TABLE shipssite_events ADD COLUMN shipsite_project_id TEXT").run().catch(() => {}),
+          env.DB.prepare("ALTER TABLE pay_orders ADD COLUMN subscription_id TEXT").run().catch(() => {}),
+          env.DB.prepare("ALTER TABLE pay_orders ADD COLUMN manage_token TEXT").run().catch(() => {}),
+          env.DB.prepare("ALTER TABLE pay_orders ADD COLUMN last_invoice_id TEXT").run().catch(() => {}),
         ])
       )
       .catch((err) => {
@@ -1113,12 +1272,13 @@ export async function handleApi(request, env) {
     }
     if (seg[1] === "me" && seg[2] === "calendars" && method === "GET") return await handleMyCalendars(request, env);
     if (seg[1] === "pay") {
-      if (seg[2] === "plan" && method === "GET") return await handlePayPlan();
+      if (seg[2] === "plan" && method === "GET") return await handlePayPlan(request, env);
       if (seg[2] === "status" && method === "GET") return await handlePayStatus(env);
       if (seg[2] === "checkout") return await handlePayCheckout(request, env);
       if (seg[2] === "return" && method === "GET") return await handlePayReturn(request, env);
       if (seg[2] === "webhook" && method === "POST") return await handlePayWebhook(request, env);
       if (seg[2] === "portal" && method === "GET") return await handlePayPortal(request, env);
+      if (seg[2] === "cancel" && method === "POST") return await handlePayCancel(request, env);
     }
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
     if (path === "/api/_site/stats" && method === "GET") return await handleSiteStats(env);

@@ -1,44 +1,25 @@
 {
-  "title": "Refund Policy – Online Advent Calendar",
-  "description": "When Online Advent Calendar refunds a purchase, how to ask through the contact form, and what happens to a cancelled subscription you already paid for.",
+  "title": "Refund Policy — Online Advent Calendar",
+  "description": "Refund Policy for Online Advent Calendar: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Contact us about a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the refund policy for Online Advent Calendar. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "when-we-refund",
-      "title": "When we refund",
-      "body": "If a purchase went wrong, you get your money back. That covers a double charge, a charge you did not authorise, and a paid feature that does not work as described on the [pricing page](/pricing/)."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Write through the form on the [contact page](/contact/) with the email you paid from, the date of the charge and what went wrong. We reply within a few days."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions and cancellations",
-      "body": "Cancelling a Season Pass or Studio subscription stops the next charge and does not refund periods already paid. Your calendars stay available until the end of that period."
-    },
-    {
-      "id": "one-time",
-      "title": "One-time purchases",
-      "body": "A Pro Calendar purchase is a single charge that never renews. If it does not work for you, the same refund request above applies."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Online Advent Calendar"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-26"
   }
 }

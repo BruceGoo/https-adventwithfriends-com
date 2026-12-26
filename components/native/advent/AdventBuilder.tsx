@@ -2,14 +2,14 @@
 
 // Advent calendar builder (tool spec advent-builder, execution "server").
 // One screen, one tool surface: the setup fields, all 24 doors and the door
-// editor (photo file input included) are visible from the first paint, so a
-// visitor can fill doors before creating and the marked inputs the platform's
-// steps drive are reachable right away. Doors filled before the calendar
+// editor mount from the first paint (the editor itself opens when a door tile
+// is pressed), so a visitor can fill doors before creating and the marked
+// inputs the platform's steps drive are reachable right away. Doors filled before the calendar
 // exists are staged locally; creating the calendar then uploads the staged
 // photos and persists every filled door. Every save checks the server's
 // answer and reports a failed save instead of dropping a door silently.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { UiStrings } from "@/lib/ui-strings";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { beginJob, endJob, installJobFlush, reportEvent, reportExport, reportPageView, reportTaskError } from "@/lib/analytics";
 import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
@@ -28,11 +28,11 @@ type Calendar = {
   editToken?: string;
 };
 
-// The plan's free-tier calendar cap (walk:limit:calendars: free = 1 calendar,
-// Classic lifts it to up to 3). A maker without an account proves their
+// The plan's free-tier calendar cap (walk:limit:calendars: free = 3 calendars
+// a season, Season Pass lifts it to 25 a month). A maker without an account proves their
 // calendar by the edit link stored on this device, so this is where the cap
 // is checked — and where its stop is measured (the strat-56c793bf event).
-const FREE_CALENDAR_LIMIT = 1;
+const FREE_CALENDAR_LIMIT = 3;
 
 // The calendars this device already made: every entry under
 // `advent-edit-<id>` (the edit link the maker keeps). Oldest first — the cap
@@ -55,6 +55,7 @@ function existingCalendars(): Array<{ id: string; editUrl: string }> {
 }
 
 const TIMEZONES = [
+  { value: "UTC", label: "UTC" },
   { value: "Europe/London", label: "UK & Ireland (GMT)" },
   { value: "Europe/Berlin", label: "Central Europe (CET)" },
   { value: "America/New_York", label: "US East (New York)" },
@@ -164,7 +165,7 @@ export default function AdventBuilder({
   strings: UiStrings;
   initial?: Partial<Calendar>;
 }) {
-  const [name, setName] = useState(initial?.name ?? "For Anna");
+  const [name, setName] = useState(initial?.name ?? "");
   const [timezone, setTimezone] = useState(initial?.timezone ?? "Europe/Berlin");
   const [startDate, setStartDate] = useState(initial?.startDate ?? defaultStartDate());
   const [cal, setCal] = useState<Calendar | null>(initial?.id ? (initial as Calendar) : null);
@@ -176,6 +177,9 @@ export default function AdventBuilder({
   const [copied, setCopied] = useState<string | null>(null);
   const [doorDraft, setDoorDraft] = useState({ message: "", youtube: "", fileName: "" });
   const [doorFile, setDoorFile] = useState<File | null>(null);
+  // The over-5 MB photo the door's photo control just met: the limit card
+  // renders beside that control, with the free workaround and the entry offer.
+  const [photoLimit, setPhotoLimit] = useState<{ name: string; size: string } | null>(null);
   // Which door is pressed (aria-pressed). Clicking the pressed door unpresses
   // it — a real toggle — while the editor stays on the last selected door.
   const [pressedDoor, setPressedDoor] = useState<number | null>(null);
@@ -188,17 +192,18 @@ export default function AdventBuilder({
   // True when the calendar could not reach the server and was saved on this
   // device instead: the links are real, the note says so plainly.
   const [localOnly, setLocalOnly] = useState(false);
-  // The free plan's one-calendar cap met: holds the calendar the maker
-  // already has, while the cap card explains where the second calendar lives.
+  // The free tier's cap met (three calendars a season): holds the calendar
+  // the maker already has, while the cap card points back to it.
   const [atCap, setAtCap] = useState<{ id: string; editUrl: string } | null>(null);
-  // The entry offer, in the pricing contract's own words and price, straight
-  // to the site's own one-off Stripe checkout for Classic.
-  const classicOffer: PaywallOffer = {
-    id: "classic",
-    tierId: "classic",
-    button: strings.offerClassicButton,
-    terms: null,
-    href: "/api/pay/checkout?plan=classic",
+  // Every upgrade moment leads with the contract's entry offer: Pro Calendar,
+  // $5.99 once, straight to the site's own checkout. Season Pass is the
+  // pricing page's comparison, never a second button at a paywall moment.
+  const entryOffer: PaywallOffer = {
+    id: "pro-calendar",
+    tierId: "pro-calendar",
+    button: strings.offerEntryButton,
+    terms: strings.offerEntryTerms,
+    href: "/api/pay/checkout?plan=pro-calendar",
   };
   // Fallback preview doors so a recipient preview answers before any door is
   // filled: day 5 is the snowy walk the sample calendar is known for.
@@ -333,7 +338,7 @@ export default function AdventBuilder({
       reportEvent("limit_hit", {
         limit: "calendars",
         limit_key: "walk:limit:calendars",
-        reason: "free_plan_one_calendar",
+        reason: "free_plan_calendar_cap",
         free_allowance: FREE_CALENDAR_LIMIT,
         existing_calendar: existing.id,
         offer_shown: true,
@@ -638,6 +643,7 @@ export default function AdventBuilder({
             void create();
           }}
         >
+          <div className="builder-fields">
           <div className="field">
             <label htmlFor="cal-name">{strings.nameLabel}</label>
             <input
@@ -648,12 +654,29 @@ export default function AdventBuilder({
               placeholder={strings.namePlaceholder}
               onChange={(e) => setName(e.target.value)}
               maxLength={80}
-              data-tool-input="title"
+              data-tool-input="name"
             />
           </div>
-          {/* Control economy: only the calendar's name is a first-screen
-             field; the optional settings sit collapsed behind one clearly
-             labelled group (P5) until a visitor wants them. */}
+          <div className="field">
+            <label htmlFor="cal-tz">{strings.tzLabel}</label>
+            <select
+              id="cal-tz"
+              name="timezone"
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+              data-tool-input="timezone"
+            >
+              {TIMEZONES.map((tz) => (
+                <option key={tz.value} value={tz.value}>
+                  {tz.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          </div>
+          {/* Control economy: the name and the time zone are the first-screen
+             fields; the remaining optional settings sit collapsed behind one
+             clearly labelled group (P5) until a visitor wants them. */}
           <details className="builder-more">
             <summary>{strings.moreOptions}</summary>
             <div className="builder-more-fields">
@@ -669,22 +692,6 @@ export default function AdventBuilder({
                   maxLength={60}
                   data-tool-input="your-name"
                 />
-              </div>
-              <div className="field">
-                <label htmlFor="cal-tz">{strings.tzLabel}</label>
-                <select
-                  id="cal-tz"
-                  name="timezone"
-                  value={timezone}
-                  onChange={(e) => setTimezone(e.target.value)}
-                  data-tool-input="timezone"
-                >
-                  {TIMEZONES.map((tz) => (
-                    <option key={tz.value} value={tz.value}>
-                      {tz.label}
-                    </option>
-                  ))}
-                </select>
               </div>
               <div className="field">
                 <label htmlFor="cal-date">{strings.dateLabel}</label>
@@ -709,7 +716,7 @@ export default function AdventBuilder({
               aria-busy={busy}
               data-tool-primary
             >
-              {busy ? strings.creating : strings.create}
+              {busy ? strings.creating : ready ? strings.create : strings.notReady}
             </button>
           </div>
           <div className="builder-example">
@@ -797,7 +804,7 @@ export default function AdventBuilder({
         <div className="builder-offer">
           <OfferCard
             moment="result"
-            offer={classicOffer}
+            offer={entryOffer}
             title={strings.resultOfferTitle}
             bullets={[strings.offerBullet1, strings.offerBullet2, strings.offerBullet3]}
             workaround={strings.limitBody}
@@ -870,6 +877,15 @@ export default function AdventBuilder({
               accept="image/*"
               onChange={(e) => {
                 const f = e.target.files?.[0] ?? null;
+                if (f && f.size > 5_000_000) {
+                  const mb = f.size / 1_048_576;
+                  setPhotoLimit({ name: f.name, size: `${mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10} MB` });
+                  setDoorFile(null);
+                  setDoorDraft({ ...doorDraft, fileName: "" });
+                  e.target.value = "";
+                  return;
+                }
+                setPhotoLimit(null);
                 setDoorFile(f);
                 setDoorDraft({ ...doorDraft, fileName: f?.name ?? "" });
               }}
@@ -892,6 +908,17 @@ export default function AdventBuilder({
             />
           </div>
         </div>
+        {photoLimit ? (
+          <LimitCard
+            title={formatMessage(strings.limitPhotoTitle, { name: photoLimit.name, size: photoLimit.size })}
+            limit={{ free: 5, paid: 50, unit: "megabyte" }}
+            freeLabel={strings.limitFreeLabel}
+            paidLabel={strings.limitPhotoPaidLabel}
+            formatValue={(n) => `${n} MB`}
+            workaround={strings.limitPhotoWorkaround}
+            offer={entryOffer}
+          />
+        ) : null}
         <div className="capability-actions">
           <button type="button" className="btn btn-tonal" data-door-save onClick={() => void saveDoor(activeDoor)}>
             {strings.saveDoor}
@@ -956,9 +983,9 @@ export default function AdventBuilder({
       {atCap && !cal ? (
         <>
           <LimitCard
-            offer={classicOffer}
+            offer={entryOffer}
             title={strings.limitHeading}
-            limit={{ free: 1, paid: 3, unit: "calendar" }}
+            limit={{ free: 3, paid: 25, unit: "calendar" }}
             freeLabel={strings.limitFreeLabel}
             paidLabel={strings.limitPaidLabel}
             workaround={strings.limitBody}

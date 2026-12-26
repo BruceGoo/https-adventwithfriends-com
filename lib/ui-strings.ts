@@ -17,11 +17,11 @@
 const primary = {
   // Advent builder
   nameLabel: "Calendar name",
-  namePlaceholder: "For Anna",
-  tzLabel: "Time zone (optional)",
+  namePlaceholder: "For Anna, from Tom",
+  tzLabel: "Time zone",
   tzHint: "Doors unlock at midnight in this time zone.",
-  dateLabel: "First door opens (optional)",
-  notReady: "Name your calendar first",
+  dateLabel: "First door opens",
+  notReady: "Name the calendar",
   yourNameLabel: "Your name (optional)",
   yourNamePlaceholder: "Tom",
   madeBy: "from",
@@ -97,27 +97,31 @@ const primary = {
   doorOpens: "Opens",
   close: "Close",
   today: "Today",
-  // The two promises the frozen copy commits to, in one place so they are
-  // worded identically everywhere they appear: promiseValid in the home hero
-  // and on pricing, promiseComplete on pricing and in home's free-vs-paid
-  // section — never twice on the same page.
-  promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, no view cap on the recipient's side, no ads.",
-  promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Classic calendars never expire.",
-  // The free tier's calendar cap (the plan's walk:limit:calendars): what the
-  // visitor reads when a second creation is stopped, the way back to the
-  // calendar they already made, and the paid tier that lifts the cap.
-  limitHeading: "The free plan makes one calendar",
-  limitBody: "The calendar you already made is saved and stays yours — keep filling its 24 doors any time.",
-  limitOpenExisting: "Open the calendar you made",
+  // The two promises the frozen copy commits to, kept in one place so they
+  // are worded identically wherever they appear — never twice on one page.
+  promiseComplete: "The free calendar is complete: 24 doors, photos, messages, video doors, and no view cap on the recipient's side.",
+  promiseValid: "Your calendar stays online all season — we keep free calendars until 31 January, and Pro Calendar calendars never expire.",
+  // The free tier's calendar cap (three calendars a season): what the visitor
+  // reads when a fourth creation is stopped, the way back to the calendars
+  // they already made, and the Season Pass allowance that lifts the cap.
+  limitHeading: "The free plan makes 3 calendars a season",
+  limitBody: "Your calendars are saved and stay yours — keep filling their 24 doors any time.",
+  limitOpenExisting: "Open a calendar you made",
   limitFreeLabel: "Free",
-  limitPaidLabel: "Classic",
-  // The one-time Classic unlock, in the pricing contract's own numbers, straight
-  // to the site's own checkout (content/pricing.json's card cta carries the same words).
-  offerClassicButton: "Get Classic — $9.99 once",
-  resultOfferTitle: "More with Classic",
-  offerBullet1: "Your own uploaded video and audio files as doors",
-  offerBullet2: "Make up to 3 calendars",
-  offerBullet3: "Password protection, and Classic calendars never expire",
+  limitPaidLabel: "Season Pass",
+  // Every upgrade moment leads with the contract's entry offer: Pro Calendar,
+  // $5.99 once, straight to the site's own checkout. Season Pass is the
+  // comparison on the pricing page, never a second button at a paywall moment.
+  offerEntryButton: "Get Pro Calendar — $5.99",
+  offerEntryTerms: "One-time payment. This calendar never expires.",
+  resultOfferTitle: "Make this calendar Pro",
+  offerBullet1: "No ads and no credit line on the shared page",
+  offerBullet2: "Bigger doors: photos up to 50 MB, videos up to 200 MB",
+  offerBullet3: "This calendar never expires — reopen it for years",
+  // The over-5 MB photo moment, rendered right under the door's photo control.
+  limitPhotoTitle: "“{name}” is {size} — free doors take photos up to 5 MB",
+  limitPhotoWorkaround: "Shrink the photo below 5 MB and it still fills the door free.",
+  limitPhotoPaidLabel: "Pro Calendar",
   // This week's real results, read live from the site's own store: never a
   // rounded-up or invented count — the line only shows the true number.
   weekResultsLabel: "{n} calendars made here in the last 7 days",

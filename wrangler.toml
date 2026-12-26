@@ -53,12 +53,22 @@ bucket_name = "adventcal-media-preview"
 NEXT_PUBLIC_SITE_URL = "https://prj-26a739e5-572-https-adventwit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_26a739e5-572"
-# The classic tier's TEST catalog ids, made from the approved pricing contract
-# ($9.99 once, metadata shipsite_project_id + shipsite_tier_id). The checkout
-# charges with this exact price; production carries the live ids only when the
-# owner connects go-live, so sales stay closed there meanwhile.
-STRIPE_PRODUCT_CLASSIC = "prod_VpmscAyREE7jDN"
-STRIPE_PRICE_CLASSIC = "price_1Uo7IsRve481GNjjCOR8p6VQ"
+# The tiers' TEST catalog ids, made from the approved pricing contract
+# (pro-calendar $5.99 once; season-pass $4.99/mo + $29.99/yr; studio $9.99/mo +
+# $99.99/yr; metadata shipsite_project_id + shipsite_tier_id; the retired
+# classic price is archived). The checkout charges with these exact prices;
+# production carries the live ids only when the owner connects go-live, so
+# sales stay closed there meanwhile.
+STRIPE_PRODUCT_PRO_CALENDAR = "prod_VsdDS8CHXlDhwu"
+STRIPE_PRICE_PRO_CALENDAR = "price_1UqrxVRve481GNjjNTScX83n"
+STRIPE_PRODUCT_SEASON_PASS = "prod_VsdD0M9K5mAaOo"
+STRIPE_PRICE_SEASON_PASS = "price_1UqrxWRve481GNjjGsZE8Xhr"
+STRIPE_PRODUCT_SEASON_PASS_YEAR = "prod_VsdDUQTnc0yEnw"
+STRIPE_PRICE_SEASON_PASS_YEAR = "price_1UqrxWRve481GNjjQF9aLx1a"
+STRIPE_PRODUCT_STUDIO = "prod_VsdDTWOoeWHeXg"
+STRIPE_PRICE_STUDIO = "price_1UqrxXRve481GNjjh7uWSxJI"
+STRIPE_PRODUCT_STUDIO_YEAR = "prod_VsdDcv9ABFvAgx"
+STRIPE_PRICE_STUDIO_YEAR = "price_1UqrxXRve481GNjjELHAzueT"
 
 [env.production]
 name = "shipsite-site-prj-26a739e5-572-https-adventwit"

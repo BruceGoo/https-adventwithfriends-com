@@ -6,15 +6,16 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import AdventCalendarComparisonPage from "./AdventCalendarComparisonPage";
-import VirtualAdventCalendarPage from "./VirtualAdventCalendarPage";
-import DigitalAdventCalendarPage from "./DigitalAdventCalendarPage";
-import AdventCalendarWithPhotosAndVideosPage from "./AdventCalendarWithPhotosAndVideosPage";
 import AdventCalendarMakerPage from "./AdventCalendarMakerPage";
+import AdventCalendarWithPhotosAndVideosPage from "./AdventCalendarWithPhotosAndVideosPage";
 import ContactPage from "./ContactPage";
+import CookiesPage from "./CookiesPage";
+import DigitalAdventCalendarPage from "./DigitalAdventCalendarPage";
 import PricingPage from "./PricingPage";
 import { PrivacyPage } from "./LegalPage";
 import { RefundPage } from "./LegalPage";
 import { TermsPage } from "./LegalPage";
+import VirtualAdventCalendarPage from "./VirtualAdventCalendarPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -29,14 +30,15 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/advent-calendar-comparison/": AdventCalendarComparisonPage,
-  "/virtual-advent-calendar/": VirtualAdventCalendarPage,
-  "/digital-advent-calendar/": DigitalAdventCalendarPage,
-  "/advent-calendar-with-photos-and-videos/": AdventCalendarWithPhotosAndVideosPage,
   "/advent-calendar-maker/": AdventCalendarMakerPage,
+  "/advent-calendar-with-photos-and-videos/": AdventCalendarWithPhotosAndVideosPage,
   "/contact/": ContactPage,
+  "/cookies/": CookiesPage,
+  "/digital-advent-calendar/": DigitalAdventCalendarPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
+  "/virtual-advent-calendar/": VirtualAdventCalendarPage,
 };
 

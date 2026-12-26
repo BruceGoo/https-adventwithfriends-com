@@ -1,31 +1,36 @@
-@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
-/* Candlelit paper doors — Online Advent Calendar's own design system.
-   Ground: deep cranberry night #35101c; one accent: candle gold #f2b63c;
-   secondary sage #8fbfa0. 'Young Serif' headings, 'Karla' text. */
+/* Fir-and-brass doors — Online Advent Calendar's own design system.
+   Ground: deep fir #12332a; one accent: candle brass #e5b45b;
+   secondary sage-ivory #b7ccba. 'Gloock' headings, 'Figtree' text. */
 :root {
-  --background: #153026;
-  --surface: #1e4033;
-  --surface-alt: #2a4d3d;
-  --surface-deep: #10231b;
-  --text: #f4eddb;
-  --text-muted: #a8cbb4;
-  --line: rgba(244, 237, 219, 0.16);
-  --accent: #e6a83c;
-  --accent-strong: #f0b652;
-  --accent-deep: #d2952e;
-  --on-accent: #2b1c04;
-  --accent-soft: rgba(230, 168, 60, 0.14);
-  --accent-line: rgba(240, 182, 82, 0.85);
-  --secondary: #7fa691;
-  --secondary-soft: rgba(127, 166, 145, 0.16);
-  --ok: #7fa691;
+  --background: #12332a;
+  --surface: #1c4536;
+  --surface-alt: #245647;
+  --surface-deep: #0e2721;
+  --text: #f2ecd9;
+  --text-muted: #b7ccba;
+  --line: #5b8a76;
+  --line-hover: #74a68f;
+  --accent: #e5b45b;
+  --accent-strong: #f0c571;
+  --accent-hover: #d8a647;
+  --accent-deep: #c99838;
+  --on-accent: #241a05;
+  --not-ready: #6d5a33;
+  --edge: #2f5c4a;
+  --edge-hover: #3e7360;
+  --accent-soft: rgba(229, 180, 91, 0.14);
+  --accent-line: rgba(240, 197, 113, 0.55);
+  --secondary: #b7ccba;
+  --secondary-soft: rgba(183, 204, 186, 0.14);
+  --ok: #9ecdb3;
   --bad: #f0a3a3;
-  --font-text: 'Karla', system-ui, sans-serif;
-  --font-display: 'Young Serif', "Trebuchet MS", sans-serif;
-  --radius: 12px;
-  --radius-control: 10px;
+  --font-text: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Gloock', Georgia, serif;
+  --radius: 14px;
+  --radius-control: 8px;
   --space-related: 12px;
   --space-group: 24px;
   --space-section: 72px;
@@ -92,7 +97,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   margin: 0 0 var(--space-related);
   text-wrap: balance;
@@ -108,7 +113,7 @@ a:hover { color: var(--accent-strong); }
 a.quiet-link, .quiet a, .builder-output a { color: var(--secondary); }
 a.quiet-link:hover, .quiet a:hover, .builder-output a:hover { color: var(--text); }
 strong { color: var(--text); }
-::placeholder { color: rgba(242, 182, 60, 0.55); }
+::placeholder { color: var(--secondary); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .skip-link {
   position: absolute; left: 0; top: 0;
@@ -160,7 +165,7 @@ main .section :is(h2, h3) { max-width: 39rem; }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
   color: var(--text); text-decoration: none; font-family: var(--font-display);
-  font-weight: 700; font-size: 1.15rem; padding: 8px 0;
+  font-weight: 400; font-size: 1.15rem; padding: 8px 0;
   min-width: 0;
 }
 .brand-name { min-width: 0; overflow-wrap: anywhere; }
@@ -251,7 +256,7 @@ main .section :is(h2, h3) { max-width: 39rem; }
   border-color: var(--accent); min-height: 44px;
 }
 .btn-ghost:hover { background: var(--accent-soft); color: var(--accent-strong); }
-.btn-ghost:active { background: rgba(242, 182, 60, 0.24); border-color: var(--accent-strong); }
+.btn-ghost:active { background: rgba(240, 197, 113, 0.24); border-color: var(--accent-strong); }
 .btn-ghost[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .link-quiet {
   color: var(--accent); text-decoration: underline;
@@ -264,13 +269,18 @@ main .section :is(h2, h3) { max-width: 39rem; }
 }
 .field input, .field select, .field textarea, .door-editor-row input, .door-editor-row textarea {
   width: 100%; box-sizing: border-box; min-width: 0;
-  background: #4a1526; color: var(--text);
-  border: 1.5px solid var(--accent-line); border-radius: 8px;
+  background: var(--surface-alt); color: var(--text);
+  border: 1.5px solid var(--line); border-radius: var(--radius-control);
   min-height: 48px; padding: 10px 14px;
   font: inherit;
 }
+.field input:hover, .field select:hover, .field textarea:hover,
+.door-editor-row input:hover, .door-editor-row textarea:hover {
+  border-color: var(--line-hover);
+}
 .field textarea { min-height: 120px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus {
+.field input:focus, .field select:focus, .field textarea:focus,
+.door-editor-row input:focus, .door-editor-row textarea:focus {
   border-color: var(--accent); outline: none;
 }
 .field select {
@@ -290,6 +300,7 @@ input[type="file"]::file-selector-button {
   cursor: pointer; min-height: 40px;
 }
 input[type="file"]::file-selector-button:hover { background: var(--accent-soft); }
+input[type="file"]::file-selector-button:active { background: rgba(240, 197, 113, 0.24); }
 
 /* ---------- sections & cards ---------- */
 .section { padding-block: var(--space-section); }
@@ -485,6 +496,10 @@ table.ss-table {
 .builder-more[open] summary { margin-bottom: var(--space-related); }
 .builder-more-fields { display: grid; gap: var(--space-related); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .builder-more-fields { grid-template-columns: 1fr 1fr; } }
+/* The setup row's first screen: name and time zone side by side, exactly as
+   the approved comp draws them, stacked on a phone. */
+.builder-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .builder-fields { grid-template-columns: 1fr 1fr; } }
 /* Photo and video belong to the same door: side by side where the width
    allows, stacked on a phone. */
 .door-editor-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-related); margin-bottom: var(--space-related); }
@@ -898,16 +913,16 @@ figure.ss-figure figcaption {
 
 /* ---------- approved home comp (Lamplit Doors) ---------- */
 
-:root{--background:#153026;--surface:#1e4033;--surface2:#2a4d3d;--text:#f4eddb;--secondary:#a8cbb4;--accent:#e6a83c;--accent-hi:#f0b652;--accent-lo:#d2952e;--accent-ink:#f4eddb;--brass-ink:#2b1c04;--edge:#3a5c4b;--radius-card:14px;--radius-control:8px}
+:root{--background:#12332a;--surface:#1c4536;--surface2:#245647;--text:#f2ecd9;--secondary:#b7ccba;--accent:#e5b45b;--accent-hi:#d8a647;--accent-lo:#c99838;--accent-ink:#f2ecd9;--brass-ink:#241a05;--edge:#2f5c4a;--edge-hover:#3e7360;--not-ready:#6d5a33;--radius-card:14px;--radius-control:8px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--background);color:var(--text);font-family:Karla,'Segoe UI',sans-serif;font-size:17px;line-height:1.65}
+html{background:var(--background);color:var(--text);font-family:'Figtree','Segoe UI',sans-serif;font-size:17px;line-height:1.65}
 body{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:500;letter-spacing:-0.01em;text-wrap:balance}
+h1,h2,h3{font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-0.01em;text-wrap:balance}
 p,li,figcaption{text-wrap:pretty}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Young Serif',Georgia,serif;font-size:18px;color:var(--text);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display),Georgia,serif;font-size:18px;color:var(--text);text-decoration:none}
 nav ul{display:flex;gap:28px;list-style:none}
 nav a{color:var(--secondary);text-decoration:none;font-size:15px}
 nav a:hover{color:var(--text)}
@@ -1010,6 +1025,13 @@ footer a:hover{color:var(--accent)}
    "column centred when nothing goes beside it"), so a prose-only section
    never leaves an empty half on desktop. */
 .section-lead.alone { margin-inline: auto; }
+
+/* The compact line under the tool (the comp's ss-hero-intro): one paragraph
+   of measure-limited text directly under the builder card. */
+.hero-intro { margin-top: 18px; max-width: var(--measure); color: var(--text); }
+.hero-intro p { margin: 0; }
+/* Three one-thing cards stacked inside a half column (comp: what-goes-in-a-door). */
+.cards.one { grid-template-columns: minmax(0, 1fr); }
 
 /* The 24-door motif drawn in code, with the flow steps beside it. */
 .door-flow { margin: var(--space-group) auto 0; max-width: var(--measure); }

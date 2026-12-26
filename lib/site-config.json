@@ -331,7 +331,7 @@
     "title": "Cookie Policy | Online Advent Calendar",
     "description": "How Online Advent Calendar uses browser storage and cookies: what the calendar maker keeps, what checkout sets, and how to clear it.",
     "index": true,
-    "canonical": "/https://site.example/cookies/",
+    "canonical": "/cookies/",
     "navLabel": "Cookie Policy | Online Advent Calendar",
     "routeArchetype": "legal",
     "indexPolicy": "index",
@@ -355,8 +355,24 @@
 ],
   "nav": [
   {
+    "label": "Maker",
+    "href": "/advent-calendar-maker/"
+  },
+  {
+    "label": "Photos & Videos",
+    "href": "/advent-calendar-with-photos-and-videos/"
+  },
+  {
     "label": "Pricing",
     "href": "/pricing/"
+  },
+  {
+    "label": "Comparison",
+    "href": "/advent-calendar-comparison/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
   }
 ],
   "navGroups": [

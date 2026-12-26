@@ -107,7 +107,7 @@ export function PrivacyPage(props: NativeRouteProps) {
       echo={
         <p className="quiet">
           Anything here you want changed or removed? The <Link href="/contact/">contact form</Link> reaches the person who
-          runs this site. Then <Link href="/#maker">build your calendar</Link>.
+          runs this site. Then <Link href="/#tool">build your calendar</Link>.
         </p>
       }
     />
@@ -121,7 +121,7 @@ export function TermsPage(props: NativeRouteProps) {
       echo={
         <p className="quiet">
           Questions about these terms go through the <Link href="/contact/">contact form</Link>. Ready to make one?{" "}
-          <Link href="/#maker">Build your advent calendar</Link>.
+          <Link href="/#tool">Build your advent calendar</Link>.
         </p>
       }
     />
@@ -134,7 +134,7 @@ export function RefundPage(props: NativeRouteProps) {
       {...props}
       echo={
         <p className="quiet">
-          To start a calendar first, use the <Link href="/#maker">free maker</Link>.
+          To start a calendar first, use the <Link href="/#tool">free maker</Link>.
         </p>
       }
     />
