@@ -25,11 +25,15 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
 
         <section id="write" className="section">
           <div className="ss-container">
-            <div className="contact-grid">
-              <div className="contact-panel">
-                <ContactForm />
-              </div>
-              <div className="contact-lists">
+            <div className="contact-panel">
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+
+        <section id="about-messages" className="section">
+          <div className="ss-container">
+            <div className="contact-lists">
                 {about ? (
                   <div id={about.id}>
                     <h2>{about.title}</h2>
@@ -59,7 +63,6 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                   </div>
                 ) : null}
               </div>
-            </div>
           </div>
         </section>
       </main>

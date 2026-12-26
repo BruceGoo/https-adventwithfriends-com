@@ -131,9 +131,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           <Link href="/" className="btn btn-primary plan-btn">
                             {strings.freeBuilderButton}
                           </Link>
-                        ) : (
-                          <p className="plan-cta-note">{strings.comingSoon}</p>
-                        )}
+                        ) : null}
                         {p.ctaNote ? <p className="plan-cta-note">{p.ctaNote}</p> : null}
                         {p.note ? (
                           <p className="quiet plan-note"><Rich text={p.note} /></p>
@@ -143,6 +141,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       );
                     })}
                   </div>
+                  {planCards.some((p) => !isFreePlan(p)) ? (
+                    <p className="plan-cta-note quiet">{strings.comingSoon}</p>
+                  ) : null}
                 </div>
               </section>
             );

@@ -27,11 +27,11 @@
         },
         {
           "title": "2. Fill the doors",
-          "body": "Click a door and give it one thing: a photo up to 5 MB, a text message, or a public YouTube link. Mix the three freely and leave empty doors for later — your edit link reopens the calendar to finish them."
+          "body": "Click a door and give it one thing: a photo, a text message, or a public YouTube link. Mix the three freely and leave empty doors for later — your edit link reopens the calendar to finish them."
         },
         {
           "title": "3. Save and share",
-          "body": "Saving takes a few seconds and returns two links: the share link for friends and a secret edit link that reopens the calendar for changes. Nothing to install, no account to make."
+          "body": "Saving takes a few seconds. Nothing to install, no account to make."
         },
         {
           "title": "4. Friends open one door a day",
@@ -61,7 +61,7 @@
     {
       "id": "free-plan",
       "title": "Free, with a paid option",
-      "body": "The builder, the 24 doors and the share page are all free, with no sign-up. The free tier makes 3 calendars a season and takes photos up to 5 MB per door; YouTube links cover the video doors. A shared free calendar carries a small “Made with Online Advent Calendar” credit line. The paid plans lift those caps — the numbers are on the [pricing page](/pricing/)."
+      "body": "The builder, the 24 doors and the share page are all free, with no sign-up. The free tier makes 3 calendars a season; YouTube links cover the video doors. A shared free calendar carries a small “Made with Online Advent Calendar” credit line. The paid plans lift those caps — the numbers are on the [pricing page](/pricing/)."
     },
     {
       "id": "the-idea",

@@ -79,7 +79,7 @@ try {
         c.state === "coming-soon"
           ? c.tag === "BUTTON" && !c.href
           : c.tag === "A" && !!c.href && c.href.includes("/api/pay/checkout"))
-    : (checkoutHrefs === 0 && comingSoonNotes >= 2);
+    : (checkoutHrefs === 0 && comingSoonNotes >= 1);
   ok("checkout-links", checkoutsOk, JSON.stringify({ controls: controls.length, checkoutHrefs, comingSoonNotes }).slice(0, 160));
   const plans = await (await page.request.get(URL + "/api/pay/plan")).json();
       const tierIds = plans?.plans ? Object.keys(plans.plans) : (Array.isArray(plans?.plans) ? plans.plans.map((p) => p.id) : []);

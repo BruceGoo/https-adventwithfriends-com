@@ -22,15 +22,15 @@
         },
         {
           "title": "Pro Calendar – $5.99 once",
-          "body": "For one calendar you make this season and keep. 1 calendar per season, photos up to 50 MB and videos up to 200 MB per door. No renewal."
+          "body": "For one calendar you make this season and keep. 1 calendar per season. No renewal."
         },
         {
           "title": "Season Pass – $4.99 a month",
-          "body": "For families and friend groups making several calendars. 25 calendars a month, photos up to 50 MB and videos up to 200 MB per door. Yearly billing is $29.99 a year (save 50%, billed $29.99 yearly)."
+          "body": "For families and friend groups making several calendars. 25 calendars a month. Yearly billing is $29.99 a year (save 50%, billed $29.99 yearly)."
         },
         {
           "title": "Studio – $9.99 a month",
-          "body": "For classrooms, clubs and small businesses. 100 calendars a month, photos up to 50 MB and videos up to 200 MB per door. Yearly billing is $99.99 a year (about $8.33 a month, billed $99.99 yearly)."
+          "body": "For classrooms, clubs and small businesses. 100 calendars a month. Yearly billing is $99.99 a year (about $8.33 a month, billed $99.99 yearly)."
         }
       ]
     },
@@ -108,8 +108,7 @@
             "recordKey": "plan-renews",
             "observedAt": "2026-12-26"
           }
-        ],
-        "lastCheckedAt": "2026-12-26"
+        ]
       }
     },
     {

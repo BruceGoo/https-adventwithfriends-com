@@ -2,7 +2,7 @@
 // tool fills the first screen, the one-line intro sits under it, and the
 // sections follow the comp's arc — how it works (with the lit-window
 // figure), what goes in a door beside the free plan, the idea (parcel
-// figure), the closing action back to #tool, then the questions. All words
+// figure), the questions, then the closing action back to #tool. All words
 // come from content/home.json, rendered in its own order.
 import Link from "next/link";
 import { Rich, SectionBody, SectionFaq } from "@/components/site/Prose";
@@ -111,7 +111,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
 
         {sections
-          .filter((s) => !paired.has(s.id))
+          .filter((s) => !paired.has(s.id) && s.id !== "closing")
           .map((section) => {
             if (section.id === "how-it-works") {
               return (
@@ -150,19 +150,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </section>
               );
             }
-            if (section.id === "closing") {
-              return (
-                <section key={section.id} id={section.id} className="section closing">
-                  <div className="ss-container">
-                    <h2>{section.title}</h2>
-                    <SectionBody section={section} />
-                    <p className="closing-action">
-                      <a href="#tool">Create a 24-door calendar</a>
-                    </p>
-                  </div>
-                </section>
-              );
-            }
             return (
               <section key={section.id} id={section.id} className="section">
                 <div className="ss-container">
@@ -179,6 +166,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <SectionFaq content={content} />
           </div>
         </section>
+
+        {(content.sections ?? [])
+          .filter((s) => s.id === "closing")
+          .map((section) => (
+            <section key={section.id} id={section.id} className="section ss-closing">
+              <div className="ss-container">
+                <h2>{section.title}</h2>
+                <SectionBody section={section} />
+                <p className="ss-closing-action closing-action">
+                  <a href="#tool">Create a 24-door calendar</a>
+                </p>
+              </div>
+            </section>
+          ))}
       </main>
       <SiteFooter config={config} />
     </>
