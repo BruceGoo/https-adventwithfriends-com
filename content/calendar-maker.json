@@ -1,0 +1,104 @@
+{
+  "title": "Advent Calendar Maker – Free, Online, No Sign-Up",
+  "description": "A free online advent calendar maker: build 24 doors with photos, notes and video links, share one link, no sign-up for you or your friends.",
+  "h1": "Advent Calendar Maker",
+  "heroText": "This advent calendar maker builds a 24-door online advent calendar free, right in your browser, with no sign-up. Set each door's unlock date and time zone, fill it with a photo, a note or a public YouTube link, and saving hands you one share link for friends and a secret edit link for you. Paid plans exist only if you later need many calendars or bigger files.",
+  "ctas": [
+    {
+      "label": "Build my calendar",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the maker works",
+      "body": "You decide what each door hides and when it opens; the maker handles the rest.",
+      "steps": [
+        {
+          "title": "Name and date it",
+          "body": "Type a calendar title, then set the unlock date and time zone for the doors, from December 1 to 24."
+        },
+        {
+          "title": "Fill each door",
+          "body": "Upload a photo, write a text message, or paste a public YouTube link. Mix the three across the 24 doors."
+        },
+        {
+          "title": "Save and share",
+          "body": "Saving returns one share link to send and one secret edit link to keep, so friends add notes to doors too if you pass the edit link around."
+        }
+      ]
+    },
+    {
+      "id": "free-and-who-pays",
+      "title": "Free, and where it stops",
+      "body": "The maker is free and needs no account: build, save and share a full calendar without paying. Paid plans begin where a single free calendar stops, adding more calendars per month and larger photos and videos per door; the numbers are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "who-it-for",
+      "title": "Who it is for",
+      "body": "",
+      "items": [
+        {
+          "title": "Families",
+          "body": "Parents build once, children open a daily door each morning with no sign-in."
+        },
+        {
+          "title": "Friend groups",
+          "body": "Everyone opens the same share link, and friends add notes to their own doors before December starts."
+        },
+        {
+          "title": "Classes and clubs",
+          "body": "One maker, many calendars: a Season Pass or Studio plan covers a whole group building together."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Start your calendar now",
+      "body": "The maker above is ready; a calendar takes minutes to fill and the share link is yours the moment you save."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this advent calendar maker really free?",
+      "answer": "Yes. Building a 24-door calendar with photos, notes and YouTube links, and sharing it with one link, costs nothing and needs no sign-up."
+    },
+    {
+      "question": "What can I put behind a door?",
+      "answer": "Three things: an uploaded photo, a written message, or a public YouTube link. The door shows whichever one you chose when it unlocks."
+    },
+    {
+      "question": "Do the people I send it to need an account?",
+      "answer": "No. The share link opens in any browser. Friends who help fill doors use the edit link you keep, also without signing up."
+    },
+    {
+      "question": "Can I change a door after sharing?",
+      "answer": "Yes. Your secret edit link reopens the calendar, so you can fix a typo or swap a photo, and the share link keeps working."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Online Advent Calendar",
+    "applicationCategory": "WebApplication",
+    "operatingSystem": "Web",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

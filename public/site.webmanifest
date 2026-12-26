@@ -1,16 +1,10 @@
 {
   "name": "Online Advent Calendar",
   "short_name": "Online Advent Calendar",
-  "description": "Create a free online advent calendar in your browser: 24 doors with photos, messages and video, one share link, no account, no ads and no view limits. Unlock your own video doors and a password for $9.99 one-time.",
+  "description": "Make a free online advent calendar with friends: 24 doors with photos, notes or videos behind each. No sign-up, no ads, no watermark. Share one link, open a door a day.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#153026",
-  "theme_color": "#153026",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    }
-  ]
+  "background_color": "#12332a",
+  "theme_color": "#12332a",
+  "icons": []
 }

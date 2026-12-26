@@ -1,0 +1,201 @@
+{
+  "title": "Advent Calendar with Photos and Videos – Free, Online",
+  "description": "Build a free online advent calendar with photos and videos behind the 24 doors. Make it in your browser, share one link with friends, no sign-up.",
+  "h1": "Advent calendar with photos and videos",
+  "heroText": "Fill each of the 24 doors with a photo, a video or a message, then send one link. Friends open a door a day from December 1 to 24, in their browser, with no account. Building and sharing is free.",
+  "ctas": [
+    {
+      "label": "Start filling your doors",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-goes-behind-the-doors",
+      "title": "What goes behind the doors",
+      "body": "Every door takes one of three things, and a finished calendar can mix them freely. This is the whole list: there is no hidden fourth format."
+    },
+    {
+      "id": "how-sharing-works",
+      "title": "One link to share, one link to keep",
+      "body": "Saving your advent calendar with friends gives you two links. The share link is the one you send: whoever has it can open the doors as their dates arrive. The secret edit link stays with you and opens the calendar for changes, so a late door can still be filled after you have shared. Each door carries its own unlock date, which you set when you fill it.",
+      "image": {
+        "src": "/images/phone-evening-light.png",
+        "alt": "A person checking a phone in warm evening light",
+        "credit": "Artem Podrez via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/"
+      }
+    },
+    {
+      "id": "door-ideas",
+      "title": "24 door ideas for photos and videos",
+      "body": "Collecting advent calendar ideas? A photo advent calendar works best when each door is one small, specific thing. Some fills that work for every door on the calendar:",
+      "items": [
+        {
+          "title": "A shared memory",
+          "body": "The photo from that trip, that wedding, that terrible camping weekend. One door each, in the order you choose."
+        },
+        {
+          "title": "A one-line message",
+          "body": "Why you are glad they exist. Twenty-four friends can each claim a door, or one writer can do all 24."
+        },
+        {
+          "title": "A song of the day",
+          "body": "Paste a public YouTube link and the door plays it. Build the playlist as you go."
+        },
+        {
+          "title": "A clip from the year",
+          "body": "A short video you already have: a first step, a speech, a dog meeting snow. Up to 200 MB per door."
+        },
+        {
+          "title": "A daily clue",
+          "body": "Each photo is a zoomed-in detail; December 24 reveals the whole picture. Kids guess all month."
+        },
+        {
+          "title": "For kids",
+          "body": "A drawing a day from grandparents, or a photo of the same teddy in a new spot every morning. An advent calendar for kids needs nothing more than that."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Free to build, paid when you need more",
+      "body": "Building a digital advent calendar, filling its doors and sharing the link costs nothing. Paid plans start when one calendar is not enough: Pro is $5.99 once for one calendar a season, Season Pass is $4.99 a month and Studio is $9.99 a month, each with its own calendar count.",
+      "table": {
+        "caption": "Door size limits on every plan",
+        "columns": [
+          "What a door holds",
+          "Size limit"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photo upload",
+              "50 MB"
+            ],
+            "status": "working",
+            "recordKey": "limits-photo",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Video upload",
+              "200 MB"
+            ],
+            "status": "working",
+            "recordKey": "limits-video",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Text message",
+              "No file, no limit beyond the message itself"
+            ],
+            "status": "working",
+            "recordKey": "limits-text",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "closing",
+      "title": "Open your first door",
+      "body": "The calendar maker is one screen away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep the calendar private?",
+      "answer": "Yes. Nothing is listed anywhere public. The doors open only for people who have the share link, and you decide who gets it. If you want the calendar to disappear for someone, simply stop sending the link."
+    },
+    {
+      "question": "What if December 1 has already passed?",
+      "answer": "Set each door's own unlock date, so you are not tied to December 1. A calendar started on December 9 simply opens its first doors right away and keeps going to the 24th. You pick the dates, the tool does the counting."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The calendar runs in a normal browser, so recipients open doors on a phone, a tablet or a computer without installing anything. You can build the whole calendar from a phone too, though photos already on the phone upload fastest."
+    },
+    {
+      "question": "Can I make more than one calendar?",
+      "answer": "The paid tiers set the count: Pro covers 1 calendar per season, Season Pass 25 per month, Studio 100 per month, all with the same 50 MB photo and 200 MB video door limits. The [pricing page](/pricing/) lists every plan side by side."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Online Advent Calendar",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "Build a 24-door online advent calendar with photos, videos and messages behind each door. Free to build and share, one link for friends.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Season Pass",
+            "price": "4.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I keep the calendar private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Nothing is listed anywhere public. The doors open only for people who have the share link, and you decide who gets it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if December 1 has already passed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set each door's own unlock date. A calendar started on December 9 opens its first doors right away and keeps going to the 24th."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The calendar runs in a normal browser, so recipients open doors on a phone, a tablet or a computer without installing anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make more than one calendar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro covers 1 calendar per season, Season Pass 25 per month, Studio 100 per month, all with the same door limits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

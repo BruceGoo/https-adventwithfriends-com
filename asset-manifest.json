@@ -6,22 +6,20 @@
     "/images/phone-evening-light.png",
     "/images/street-lights-evening.png",
     "/images/vision-manifest.json",
-    "/images/entities/door-photo.svg",
-    "/images/entities/door-text.svg",
-    "/images/entities/door-video.svg",
-    "/images/entities/limit-calendars.svg",
-    "/images/entities/limit-video.svg",
-    "/images/entities/limit-audio.svg",
-    "/images/entities/limit-password.svg",
-    "/images/entities/limit-themes.svg",
-    "/images/entities/limit-comments.svg",
-    "/images/entities/limit-free-doors.svg",
-    "/images/entities/limit-views.svg",
-    "/images/entities/online-advent-calendar.svg",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-calendars.svg",
+    "/images/entities/plan-photo.svg",
+    "/images/entities/plan-video.svg",
+    "/images/entities/plan-renews.svg",
+    "/images/entities/own-tool.svg",
     "/images/entities/myadvent.svg",
-    "/images/entities/dailyreveal.svg",
-    "/images/entities/advent-calendar-maker.svg",
-    "/images/entities/adventmyfriend.svg"
+    "/images/entities/fill-my-advent.svg",
+    "/images/entities/puzzel.svg",
+    "/images/entities/limits-photo.svg",
+    "/images/entities/limits-video.svg",
+    "/images/entities/limits-text.svg"
   ],
-  "missing": []
+  "missing": [
+    "/brand/logo.svg"
+  ]
 }

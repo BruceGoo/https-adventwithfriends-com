@@ -1,45 +1,44 @@
 {
   "title": "Refund Policy – Online Advent Calendar",
-  "description": "How refunds work on Online Advent Calendar: the Classic plan is a one-time $9.99 payment, and you can ask for a refund within 14 days through the contact form.",
+  "description": "When Online Advent Calendar refunds a purchase, how to ask through the contact form, and what happens to a cancelled subscription you already paid for.",
   "h1": "Refund Policy",
   "heroText": "",
   "ctas": [
     {
-      "label": "Ask for a refund",
+      "label": "Contact us about a refund",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "refund-policy",
-      "title": "One-time payment, 14-day refund",
-      "body": "The Classic plan is a single payment of $9.99 for one calendar. Nothing renews and there is no subscription to cancel. If the tool did not work for you, ask for a refund within 14 days of buying it: write through the form on the contact page and include the email you used at checkout and the calendar's share link or edit link. We refund to the original payment method."
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "If a purchase went wrong, you get your money back. That covers a double charge, a charge you did not authorise, and a paid feature that does not work as described on the [pricing page](/pricing/)."
     },
     {
-      "id": "refunds-after-14-days",
-      "title": "After 14 days",
-      "body": "After 14 days we still read every message. If a calendar never worked at all because of a fault on our side, we refund it no matter when you write. What we cannot refund is a calendar you simply did not finish filling, or an edit link lost so long after purchase that we cannot verify the payment."
-    }
-  ],
-  "faq": [
-    {
-      "question": "How do I ask for a refund?",
-      "answer": "Send a message through the form on the contact page within 14 days of your purchase. Include the email you paid with and the calendar's share or edit link, so we can find the payment. Refunds go back to the card you paid with."
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the form on the [contact page](/contact/) with the email you paid from, the date of the charge and what went wrong. We reply within a few days."
     },
     {
-      "question": "Do I need to cancel a subscription?",
-      "answer": "No. There is no subscription on this site. The Classic plan is a one-time $9.99 payment per calendar and charges nothing again."
+      "id": "subscriptions",
+      "title": "Subscriptions and cancellations",
+      "body": "Cancelling a Season Pass or Studio subscription stops the next charge and does not refund periods already paid. Your calendars stay available until the end of that period."
+    },
+    {
+      "id": "one-time",
+      "title": "One-time purchases",
+      "body": "A Pro Calendar purchase is a single charge that never renews. If it does not work for you, the same refund request above applies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Refund Policy – Online Advent Calendar",
+    "headline": "Refund Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Online Advent Calendar"
-    },
-    "url": "https://site.example/refund/"
+    }
   }
 }

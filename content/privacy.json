@@ -1,52 +1,52 @@
 {
   "title": "Privacy Policy – Online Advent Calendar",
-  "description": "What an advent calendar made here stores: the doors you fill, the links you receive, and how to have it deleted.",
+  "description": "What Online Advent Calendar stores: the calendar content you give the tool, an account email if you sign in, and the payment provider's checkout records. No tracking or advertising cookies.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what the site keeps when you build a calendar, what a recipient sees, and how to have anything removed.",
+  "heroText": "This site handles only what a visitor gives the tool, plus an account email and the payment provider's checkout records. It sets no advertising or tracking cookies.",
   "ctas": [],
   "sections": [
     {
       "id": "what-we-store",
-      "title": "What the site stores",
-      "body": "When you build a calendar, the site keeps what you put in it, so the calendar can be served to its recipient.",
+      "title": "What we store",
+      "body": "Three kinds of data, no more.",
       "items": [
         {
-          "title": "Calendar content",
-          "body": "The calendar's name, unlock date and time zone, and what sits behind each of the 24 doors: the photos you upload, the text messages you write, and the public YouTube links you add."
+          "title": "What you give the tool",
+          "body": "Your calendar's name, doors, photos, messages and links, and the time zone you pick. This is used to build and serve your calendar and is kept only while you keep the calendar."
         },
         {
-          "title": "Your links",
-          "body": "Saving a calendar returns one share link and one secret edit link. The site holds no account and no password for you on the free tier; the edit link is what proves you made the calendar."
+          "title": "Your account email",
+          "body": "If you sign in, we keep your email address to recognise your account. That is the only account data we hold."
         },
         {
-          "title": "Purchases",
-          "body": "If you buy the Classic plan, the site keeps the record needed to identify your purchase if you write about it later."
+          "title": "Checkout records",
+          "body": "If you buy a plan, the payment provider keeps its own records of the charge. We see what the provider needs us to see to give you what you paid for."
         }
       ]
     },
     {
-      "id": "what-recipients-see",
-      "title": "What a recipient sees",
-      "body": "A recipient who opens your share link sees the calendar's doors on their unlock dates and nothing else: no maker identity beyond what you wrote in the calendar, no other visitor's activity. A locked door shows its date and opens nothing."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site sets no advertising or tracking cookies and runs no third-party ad tracking of its own."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "When you add a photo to a door, the picture is uploaded to the operator's own storage (Cloudflare R2) so your calendar's recipients can see it. Photos are stored only for as long as your calendar exists, are served only to people holding your calendar's share link, and are deleted with the calendar when you ask us to remove it via the contact page."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices and requests",
-      "body": "You can stop sharing by keeping the share link private, and you can ask for a calendar to be deleted through the form on the contact page; include the share or edit link so the right calendar is found. Questions about this policy go through the same form."
+      "id": "your-control",
+      "title": "Your control",
+      "body": "You can ask us to delete a calendar or your account data at any time through the [contact form](/contact/). Include the calendar's share or edit link, or the email on the account, so we can find it. We promise no particular outcome from the tool beyond what it does: it builds calendars and serves them, nothing more. This site is independent and not affiliated with any other advent calendar service named on it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy – Online Advent Calendar",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Online Advent Calendar"
-    }
+    },
+    "url": "https://site.example/privacy/"
   }
 }

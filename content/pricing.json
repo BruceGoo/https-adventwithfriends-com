@@ -1,188 +1,157 @@
 {
-  "title": "Online Advent Calendar Pricing – Free and Classic Plans",
-  "description": "Online advent calendar pricing: build and share a full calendar free with no account; Classic's video and audio doors cost $9.99 once — payments open soon.",
-  "h1": "Online advent calendar pricing: one payment per calendar, then it is yours",
-  "heroText": "You are here to make a Christmas countdown for one person, so the plans are sized for that. The free plan finishes the whole job. Classic adds your own video and voice behind the doors, a protected link and the full festive look — paid once, never a subscription.",
+  "title": "Online Advent Calendar Pricing – Plans from $4.99",
+  "description": "Every Online Advent Calendar plan in one place: a free maker, Pro Calendar at $5.99 once, Season Pass from $4.99 a month and Studio from $9.99 a month.",
+  "h1": "Online Advent Calendar pricing",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Build a calendar free",
-      "href": "/",
-      "primary": false
+      "label": "Get Pro Calendar – $5.99",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-calendar",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Season Pass – $4.99/mo",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "season-pass",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The two plans",
-      "body": "Pick by what you want behind the doors, not by a monthly bill. There is none.",
+      "title": "Pick your season",
+      "body": "One card fits the way you celebrate. All paid plans use the same door format: photos up to 50 MB and videos up to 200 MB per door.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "For your first calendar, with no account needed. One complete 24-door calendar with photo and text doors, plus video doors via public YouTube links. Recipients open with no view limit and your calendar shows no ads. The first screen of the home page is the tool — start there.",
-          "badge": "Works today",
-          "featured": true,
-          "features": [
-            "Photo and message doors",
-            "Video doors from public YouTube links",
-            "No view limit, no ads"
-          ],
-          "cta": { "label": "Build a calendar free", "href": "/#maker" }
+          "title": "Free – try the maker",
+          "body": "Build a full 24-door advent calendar with photos, notes and YouTube links, and share it with one link. The free maker is the whole tool on the [home page](/)."
         },
         {
-          "title": "Classic — $9.99 once",
-          "body": "For calendars with your own recordings. Everything in Free, plus uploaded video doors up to 250 MB and audio doors up to 50 MB, a password on the share link, all premium themes, door animations and calendar music, recipient comments, and up to 3 calendars — no expiry, one payment per calendar, never a subscription. Payments open soon.",
-          "badge": "Coming soon",
-          "features": [
-            "Uploaded video doors — 250 MB each",
-            "Audio recordings — 50 MB each",
-            "Password on the share link",
-            "Premium themes, animations, calendar music",
-            "Comments, up to 3 calendars"
-          ],
-          "note": "Once payments open, Classic upgrades the same calendar in place the moment the payment clears, and the share link keeps working.",
-      "terms": "Payments open soon. When they do: one payment per calendar, never a subscription — nothing to cancel. Refund within 14 days: ask through the contact form (details on the refund policy page).",
-      "ctaNote": "Classic — coming soon"
-    }
-      ],
+          "title": "Pro Calendar – $5.99 once",
+          "body": "For one calendar you make this season and keep. 1 calendar per season, photos up to 50 MB and videos up to 200 MB per door. No renewal."
+        },
+        {
+          "title": "Season Pass – $4.99 a month",
+          "body": "For families and friend groups making several calendars. 25 calendars a month, photos up to 50 MB and videos up to 200 MB per door. Yearly billing is $29.99 a year (save 50%, billed $29.99 yearly)."
+        },
+        {
+          "title": "Studio – $9.99 a month",
+          "body": "For classrooms, clubs and small businesses. 100 calendars a month, photos up to 50 MB and videos up to 200 MB per door. Yearly billing is $99.99 a year (about $8.33 a month, billed $99.99 yearly)."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between plans",
+      "body": "One sentence per row: this is the whole difference.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Online Advent Calendar plans compared",
         "columns": [
-          "Free",
-          "Classic"
+          "Free maker",
+          "Pro Calendar",
+          "Season Pass",
+          "Studio"
         ],
         "rows": [
           {
             "cells": [
+              "Price",
+              "$0",
+              "$5.99 once",
+              "$4.99/mo or $29.99/yr"
+            ],
+            "status": "working",
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
               "Calendars",
-              "1",
-              "up to 3"
+              "Make and share a 24-door calendar",
+              "1 per season",
+              "25 per month (25 per season)"
             ],
             "status": "working",
-            "recordKey": "limit-calendars"
+            "recordKey": "plan-calendars",
+            "observedAt": "2026-12-26"
           },
           {
             "cells": [
-              "Your own uploaded video doors",
-              "—",
-              "up to 250 MB"
+              "Max photo per door",
+              "Same door format for everyone",
+              "50 MB",
+              "50 MB"
             ],
             "status": "working",
-            "recordKey": "limit-video"
+            "recordKey": "plan-photo",
+            "observedAt": "2026-12-26"
           },
           {
             "cells": [
-              "Your own audio doors",
-              "—",
-              "up to 50 MB"
+              "Max video per door",
+              "Same door format for everyone",
+              "200 MB",
+              "200 MB"
             ],
             "status": "working",
-            "recordKey": "limit-audio"
+            "recordKey": "plan-video",
+            "observedAt": "2026-12-26"
           },
           {
             "cells": [
-              "Password on the share link",
-              "—",
-              "yes"
+              "Renews",
+              "Never",
+              "Never",
+              "Monthly or yearly until cancelled"
             ],
             "status": "working",
-            "recordKey": "limit-password"
-          },
-          {
-            "cells": [
-              "Premium themes, animations, music",
-              "—",
-              "all of them"
-            ],
-            "status": "working",
-            "recordKey": "limit-themes"
-          },
-          {
-            "cells": [
-              "Recipient comments",
-              "—",
-              "yes"
-            ],
-            "status": "working",
-            "recordKey": "limit-comments"
-          },
-          {
-            "cells": [
-              "Photo, text and public video doors",
-              "yes",
-              "yes"
-            ],
-            "status": "working",
-            "recordKey": "limit-free-doors"
-          },
-          {
-            "cells": [
-              "View limit for recipients",
-              "none",
-              "none"
-            ],
-            "status": "working",
-            "recordKey": "limit-views"
+            "recordKey": "plan-renews",
+            "observedAt": "2026-12-26"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-26"
       }
     },
     {
-      "id": "comparison",
-      "title": "What the price is measured against",
-      "body": "Every rival in this category charges for the same job. Their free tiers set view limits, add ads or lock uploads; our free plan is the complete tool. The dated price table on the comparison page shows what each competitor charges per calendar, read and dated this season.",
-      "image": {
-        "src": "/images/hands-photo-prints.png",
-        "alt": "Hands holding printed photos",
-        "credit": "PNW Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/photos-in-hand-9219062/"
-      }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "The questions below are the ones buyers ask before paying. Anything about how the tool itself works is answered on the home page, where the calendar is built."
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Payment runs through Stripe with verified payment methods; card details never reach this site."
     }
   ],
   "faq": [
     {
-      "question": "How is Classic charged?",
-      "answer": "Payments open soon. When they do, Classic is charged once per calendar. There is no subscription and nothing renews: when the payment clears, the calendar you were editing unlocks on the spot and stays unlocked."
+      "question": "What is the difference between Pro Calendar and Season Pass?",
+      "answer": "Pro Calendar is a one-time $5.99 purchase for one calendar in a season. Season Pass is a subscription at $4.99 a month (or $29.99 a year) for 25 calendars a month. If you make more than one calendar, the Season Pass is cheaper than buying twice."
     },
     {
-      "question": "What happens to a link I already sent when Classic arrives?",
-      "answer": "The same share link keeps working. Once payments are open and you upgrade, the upload, password, theme and comment options open in the calendar you were editing, and your recipient sees the upgraded doors from the next day onward with no new link."
+      "question": "Do paid plans change what my friends see?",
+      "answer": "No. Recipients open the same share link on any plan. A paid plan raises how many calendars you can make and the file size each door accepts, never the viewing experience."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Yes. When payments are open and a calendar you paid for does not work as described, ask through the contact form and the terms on our refund policy page apply."
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, any time. Cancelling stops the next renewal, and your calendars stay available until the end of the period you already paid for."
     },
     {
-      "question": "Do I need an account for either plan?",
-      "answer": "The free plan needs no account at all — your calendar is saved in your own browser, so there is nothing to register and nothing about you is stored on a server. When payments open, Classic will need no account either: you pay once per calendar and hold the secret edit link as your proof — no sign-up, no password to remember."
+      "question": "How do refunds work?",
+      "answer": "If a purchase went wrong, such as a double charge or doors that do not open, write to us through the contact form and we will make it right. The full policy is on the refund page."
+    },
+    {
+      "question": "Which payment methods can I use?",
+      "answer": "Checkout is handled by Stripe, so major credit and debit cards work. You never enter card details on this site itself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Online Advent Calendar",
-    "applicationCategory": "LifestyleApplication",
-    "operatingSystem": "Web",
-    "url": "https://site.example/pricing/",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "One complete 24-door calendar, photo, text and public video doors, no account, no ads."
-      },
-      {
-        "@type": "Offer",
-        "name": "Classic",
-        "price": "9.99",
-        "priceCurrency": "USD",
-        "description": "Uploaded video and audio doors, password protection, premium styling, comments, 3 calendars. One-time per calendar."
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Online Advent Calendar pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
   }
 }

@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy | Online Advent Calendar",
+  "description": "How Online Advent Calendar uses browser storage and cookies: what the calendar maker keeps, what checkout sets, and how to clear it.",
+  "h1": "Cookie Policy",
+  "heroText": "This site keeps things in your browser only where the calendar needs it. Here is exactly what is kept, and how to remove it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-keep",
+      "title": "What we keep, and why",
+      "body": "Online Advent Calendar sets no advertising or tracking cookies. The only storage the site uses is functional: while you build, your doors, messages and dates are kept in your browser so nothing is lost between steps, and the finished calendar is stored so your share link keeps opening the right doors. This is the same storage any advent calendar with friends needs to work across visits."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Upgrades are paid through Stripe, a mainstream payment provider. If you buy a plan, Stripe's own checkout sets its cookies to process the payment securely; read [Stripe's cookie policy](https://stripe.com/legal/cookies-policy) for what it keeps. We never see your card details."
+    },
+    {
+      "id": "your-control",
+      "title": "Clearing it",
+      "body": "You can clear this site's storage at any time in your browser's site-data settings, and the rest of the site keeps working for new calendars. Questions about data kept under a share link go through the [contact form](/contact/); the [privacy policy](/privacy/) covers the wider picture."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://site.example/cookies/"
+  }
+}

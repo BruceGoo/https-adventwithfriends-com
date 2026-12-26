@@ -1,0 +1,143 @@
+{
+  "title": "Advent Calendar Tools Compared: Free vs Paid",
+  "description": "Compare Online Advent Calendar with MyAdvent, Fill My Advent and Puzzel.org: price, sign-up, whether friends can fill doors, and who each tool suits.",
+  "h1": "Advent calendar tools compared",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Build my calendar free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-compare",
+      "title": "What actually differs",
+      "body": "Most online advent calendar tools do the same core job: 24 doors that open one a day before Christmas. What separates them is price, whether recipients need an account, and who fills the doors."
+    },
+    {
+      "id": "the-table",
+      "title": "Side by side",
+      "body": "Facts for each tool come from that tool's own page, read on 26 December 2026.",
+      "table": {
+        "caption": "Advent calendar tools compared on sign-up, price and collaboration",
+        "columns": [
+          "Tool",
+          "Price",
+          "Sign-up to use",
+          "Friends can fill doors"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Online Advent Calendar",
+              "Free maker; Pro $5.99 once, Season Pass $4.99/mo, Studio $9.99/mo",
+              "No sign-up",
+              "Yes, with a share link"
+            ],
+            "status": "working",
+            "recordKey": "own-tool",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "MyAdvent",
+              "Free with ads",
+              "Account to create",
+              "Yes, invite by email"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "myadvent",
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://www.myadvent.net/en/"
+          },
+          {
+            "cells": [
+              "Fill My Advent",
+              "Free basic, paid upgrades",
+              "Sign-up to create",
+              "Yes, door assignments"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fill-my-advent",
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://fillmyadvent.com/"
+          },
+          {
+            "cells": [
+              "Puzzel.org",
+              "Paid per puzzle build",
+              "Sign-up to build",
+              "Yes, contributors via link"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "puzzel",
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://puzzel.org/en/advent-calendar/build"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "who-each-suits",
+      "title": "Who each tool suits",
+      "body": "",
+      "items": [
+        {
+          "title": "Online Advent Calendar",
+          "body": "You want one share link, no accounts for anyone, and friends who add notes, photos or video links themselves. Paid plans only matter if you make many calendars or need big files per door."
+        },
+        {
+          "title": "MyAdvent",
+          "body": "Suits you if a free, ad-supported calendar with an account is fine and you plan to fill most doors yourself. See [MyAdvent's own page](https://www.myadvent.net/en/) for its current terms."
+        },
+        {
+          "title": "Fill My Advent",
+          "body": "Suits you if you want to assign doors to specific people in advance and accept a sign-up step. [Fill My Advent's page](https://fillmyadvent.com) lists its paid upgrades."
+        },
+        {
+          "title": "Puzzel.org",
+          "body": "Suits you if you want game-style puzzle doors and already pay for its other puzzle builders. Its [advent calendar builder page](https://puzzel.org/en/advent-calendar/build) shows the options."
+        }
+      ]
+    },
+    {
+      "id": "our-approach",
+      "title": "How this tool approaches it",
+      "body": "Online Advent Calendar is a collaborative advent calendar built around one decision you make once: set the unlock dates, share one link, and everyone opens a daily door from December 1 to 24. Nothing to install, no app, and recipients never sign in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is an online advent calendar really free here?",
+      "answer": "Yes. The maker that builds a 24-door calendar with photos, notes and YouTube links is free to use. Plans exist for people who make many calendars or need large photos and videos per door."
+    },
+    {
+      "question": "Do my friends need an account to open doors?",
+      "answer": "No. One share link is all they need, and it works in any browser. Nobody signs up, installs anything or signs in to open a door."
+    },
+    {
+      "question": "Which tool is best for a group?",
+      "answer": "If the group writes the doors together, a collaborative tool like this one or Fill My Advent fits. If one person fills every door, any of the four works, so price and sign-up decide."
+    },
+    {
+      "question": "Can kids use these tools?",
+      "answer": "Yes. Opening a daily door needs no account on this site, which makes it an advent calendar for kids: parents set the doors, children open one each morning. Other tools may ask children to sign in, so check before inviting a class."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Advent calendar tools compared",
+    "author": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "title": "Contact Online Advent Calendar",
-  "description": "Lost your calendar link, a result that looks wrong, a billing question or a deletion request — write through the form and know what to include.",
-  "h1": "Contact Online Advent Calendar",
-  "heroText": "There is no account to log into, so this form is how you reach the person who runs the site. Write your message below and say what your message is about, following the notes under each kind of request, and you will get a reply by the address you give in the form.",
+  "title": "Contact",
+  "description": "Write to the Online Advent Calendar team through the message form: a wrong result, a missing feature, a billing question or a privacy request. Say what you built and what you expected.",
+  "h1": "Contact",
+  "heroText": "The quickest way to reach us is the message form on this page. Every message goes to the site's own mailbox, and we read them ourselves.",
   "ctas": [
     {
-      "label": "Back to the maker",
+      "label": "Back to the calendar builder",
       "href": "/",
       "primary": true
     }
@@ -13,50 +13,45 @@
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What you can write about",
-      "body": "Four kinds of message reach here. Each one is answered faster when it carries the details listed with it.",
+      "title": "What to write about",
+      "body": "These are the messages we can act on. Whichever kind yours is, include the details listed with it so we can help without a second round of questions.",
       "items": [
         {
-          "title": "A lost calendar link",
-          "body": "If you made a calendar and lost the share link or the secret edit link, include the calendar's name and roughly when you made it. The edit link is the only way back into a calendar, so keep it saved once it is resent."
-        },
-        {
           "title": "A result that looks wrong",
-          "body": "A door that opens on the wrong day, a photo that fails to upload, a preview that does not match what the recipient sees: include the calendar link, the date and time zone you set, and what you expected to happen."
+          "body": "A door that won't open, a photo that won't upload, a link that breaks. Tell us what you entered, what you expected, and what you got instead."
         },
         {
-          "title": "A billing question",
-          "body": "For a Classic purchase, include the email address you paid with and the date of the charge. Questions about what the plan includes are answered on the pricing page, and the refund terms have their own page."
+          "title": "A missing feature",
+          "body": "Tell us what you tried to do and where you got stuck. Requests shape what we build next, especially before the season starts."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "A charge you didn't expect, a plan that isn't behaving as described, a renewal you want to stop. Include the email address you paid with."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "To have a calendar's photos and messages deleted, send the calendar's share or edit link and say you want it removed. What the site stores is set out in the privacy policy."
+          "body": "Ask us to delete a calendar or your account data. Include the share or edit link of the calendar concerned, or the email on the account."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Two things, said plainly, so you do not wait on a reply that cannot come.",
-      "items": [
-        {
-          "title": "Other makers' calendars",
-          "body": "If your calendar was made on MyAdvent, DailyReveal, Advent Calendar Maker or AdventMyFriend, this site has no access to it; contact that maker's own support."
-        },
-        {
-          "title": "Copyright in what you upload",
-          "body": "The photos, videos and songs you put behind the doors are your responsibility to have the rights to. Requests about someone else's material in a calendar you received are still worth sending, but the fix is removal by the calendar's maker, not a dispute handled here."
-        }
-      ]
+      "title": "What we can't help with",
+      "body": "We can't recover a share link you never saved or a secret edit link you lost, so keep both somewhere safe when you make your calendar. We also can't give legal advice on how you use your own calendar's contents: only share material you have the right to share."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Online Advent Calendar",
+    "@type": "Article",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Online Advent Calendar"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Online Advent Calendar"
-    }
+    },
+    "url": "https://site.example/contact/"
   }
 }
