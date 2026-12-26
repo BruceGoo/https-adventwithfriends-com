@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
 /* Fir-and-brass doors — Online Advent Calendar's own design system.
    Ground: deep fir #12332a; one accent: candle brass #e5b45b;
-   secondary sage-ivory #b7ccba. 'Gloock' headings, 'Figtree' text. */
+   secondary sage-ivory #b7ccba. Headings serif (Georgia), text sans
+   (system stack) — no external font requests (isolated preview). */
 :root {
   --background: #12332a;
   --surface: #1c4536;
@@ -27,8 +27,8 @@
   --secondary-soft: rgba(183, 204, 186, 0.14);
   --ok: #9ecdb3;
   --bad: #f0a3a3;
-  --font-text: 'Figtree', system-ui, sans-serif;
-  --font-display: 'Gloock', Georgia, serif;
+  --font-text: system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
   --radius: 14px;
   --radius-control: 8px;
   --space-related: 12px;
@@ -934,7 +934,7 @@ figure.ss-figure figcaption {
 
 :root{--background:#12332a;--surface:#1c4536;--surface2:#245647;--text:#f2ecd9;--secondary:#b7ccba;--accent:#e5b45b;--accent-hi:#d8a647;--accent-lo:#c99838;--accent-ink:#f2ecd9;--brass-ink:#241a05;--edge:#2f5c4a;--edge-hover:#3e7360;--not-ready:#6d5a33;--radius-card:14px;--radius-control:8px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--background);color:var(--text);font-family:'Figtree','Segoe UI',sans-serif;font-size:17px;line-height:1.65}
+html{background:var(--background);color:var(--text);font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.65}
 body{max-width:1160px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-0.01em;text-wrap:balance}
 p,li,figcaption{text-wrap:pretty}
