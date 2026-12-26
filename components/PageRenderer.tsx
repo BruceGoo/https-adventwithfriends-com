@@ -242,7 +242,10 @@ function pageConfig(config: SiteConfig): SiteConfig {
 }
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
-  const canonicalPath = config.routes.find((r) => r.path === route.path)?.canonical ?? route.path;
+  // Canonical is this page's own final live route from the route table, never
+  // an alternate path: a stale canonical in the config once pointed /pricing/
+  // at a 404 /online-advent-calendar-pricing/ (2026-12-26).
+  const canonicalPath = route.path;
   const canonical = absoluteSiteUrl(canonicalPath);
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
