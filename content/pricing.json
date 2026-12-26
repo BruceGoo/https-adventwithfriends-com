@@ -114,7 +114,7 @@
     {
       "id": "trust",
       "title": "When checkout opens",
-      "body": "Paid plans arrive with checkout through Stripe: card details never reach this site, and the prices above stay as listed until then. Nothing is for sale today — the free maker is the whole tool, with no account."
+      "body": "Paid plans arrive with checkout through Stripe: card details never reach this site, and the prices above stay as listed until then. Until then nothing on this site asks for a card, and if the free tier's limits catch you this season, the [contact form](/contact/) is the way to tell us what you need."
     }
   ],
   "faq": [

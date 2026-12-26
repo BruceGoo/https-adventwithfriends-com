@@ -9,9 +9,10 @@ import type { NativeRouteProps } from "@/components/native/registry";
  *  without sign-up: the same AdventBuilder the home carries, under only the
  *  h1, with the approved intro and the two quiet calls to action under the
  *  tool. The approved sections follow in their order (steps, prose, cards,
- *  a closing that returns to the tool), then the questions. */
+ *  questions), and the closing that returns to the tool ends the page. */
 export default function AdventCalendarMakerPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
+  const closing = content.sections.find((s) => s.id === "closing");
   return (
     <>
       <SiteHeader config={config} />
@@ -42,6 +43,9 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
         </section>
 
         {content.sections.map((s) => {
+          // The closing returns to the tool and renders after the questions,
+          // so the page never ends on the FAQ without a way back.
+          if (s.id === "closing") return null;
           if (s.id === "how-it-works") {
             return (
               <section key={s.id} id={s.id} className="section">
@@ -83,21 +87,6 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
               </section>
             );
           }
-          if (s.id === "closing") {
-            return (
-              <section key={s.id} id={s.id} className="section closing-section">
-                <div className="ss-container closing-inner">
-                  <h2>{s.title}</h2>
-                  <p className="quiet">
-                    <Rich text={s.body} />
-                  </p>
-                  <Link href="#tool" className="btn btn-primary">
-                    {(content.ctas ?? [])[0]?.label ?? "Build my calendar"}
-                  </Link>
-                </div>
-              </section>
-            );
-          }
           return (
             <section key={s.id} id={s.id} className="section reading">
               <div className="ss-container">
@@ -116,6 +105,20 @@ export default function AdventCalendarMakerPage({ content, config }: NativeRoute
             <SectionFaq content={content} />
           </div>
         </section>
+
+        {closing && (
+          <section id="closing" className="section closing-section">
+            <div className="ss-container">
+              <h2>{closing.title}</h2>
+              <p className="quiet">
+                <Rich text={closing.body} />
+              </p>
+              <Link href="#tool" className="btn btn-primary">
+                {(content.ctas ?? [])[0]?.label ?? "Build my calendar"}
+              </Link>
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter config={config} />
     </>
