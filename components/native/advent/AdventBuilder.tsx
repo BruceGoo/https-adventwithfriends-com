@@ -164,7 +164,9 @@ export default function AdventBuilder({
   strings: UiStrings;
   initial?: Partial<Calendar>;
 }) {
-  const [name, setName] = useState(initial?.name ?? "");
+  // The name is required to save; it ships prefilled so the opening example
+  // (default start date + "Try an example") runs on the very first click.
+  const [name, setName] = useState(initial?.name ?? "For Anna, from Tom");
   const [timezone, setTimezone] = useState(initial?.timezone ?? "Europe/Berlin");
   const [startDate, setStartDate] = useState(initial?.startDate ?? defaultStartDate());
   const [cal, setCal] = useState<Calendar | null>(initial?.id ? (initial as Calendar) : null);
