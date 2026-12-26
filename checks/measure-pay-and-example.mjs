@@ -18,13 +18,15 @@ const free = plansMap.free?.limits ?? {};
 const paid = plansMap.classic?.limits ?? {};
 line("paid tier differs from free", paid.calendars !== free.calendars || JSON.stringify(paid.door_kinds) !== JSON.stringify(free.door_kinds), paid.calendars, "calendars", `${free.calendars} free vs ${paid.calendars} classic, kinds ${JSON.stringify(paid.door_kinds)}`);
 
-// Example calendar: the demo id the home page links, opened read-only.
+// The home page's real sample: "Try an example" (data-shipsite-example) fills
+// the builder with the shipped CC0 photo and a real sample message. The
+// control must be on the page and its photo asset must ship as a decodable
+// image, not a blank or a 404.
 const home = await (await fetch(URL + "/")).text();
-const demo = home.match(/\/c\/([a-z0-9-]+)/i);
-line("example calendar linked on home", !!demo, demo ? demo[1] : null, "id");
-if (demo) {
-  const demoPage = await (await fetch(URL + "/c/" + demo[1])).text();
-  line("example calendar renders", demoPage.includes("data-door"), (demoPage.match(/data-door-number/g) || []).length, "doors");
-}
+line("example control on home", home.includes("data-shipsite-example"), home.includes("data-shipsite-example") ? 1 : 0, "marker");
+const photo = await fetch(URL + "/images/example-door-photo.jpg");
+const buf = Buffer.from(await photo.arrayBuffer());
+const magic = buf[0] === 0xff && buf[1] === 0xd8 ? "JPEG" : buf[0] === 0x89 && buf[1] === 0x50 ? "PNG" : "unknown";
+line("sample photo ships and decodes", photo.ok && magic !== "unknown" && buf.length > 20000, buf.length, "bytes", `${magic}, status ${photo.status}`);
 
 process.exit(bad ? 1 : 0);

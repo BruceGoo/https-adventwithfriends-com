@@ -82,7 +82,7 @@ export function SectionTable({ section }: { section: PageSection }) {
       </div>
       {table.lastCheckedAt ? (
         <p className="quiet table-date">
-          Competitor rows checked{" "}
+          Checked{" "}
           <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
         </p>
       ) : null}

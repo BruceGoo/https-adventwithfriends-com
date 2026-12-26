@@ -33,12 +33,21 @@ type Section = {
 // Plan titles in the contract read "Free – try the maker" (en dash) or
 // "Pro Calendar — $5.99 once" (em dash): the part after the dash is the
 // price the card shows large, the part before it the plan's name.
-function planNamePrice(title: string): { name: string; price: string } {
+function planNamePrice(title: string): { name: string; price: string; tagline: string } {
+  // Only "$…" after the dash is a price; anything else ("try the maker") is
+  // the plan's felt benefit and typesets where the price would sit, so the
+  // Free card keeps the same anatomy as the paid ones.
   for (const dash of [" — ", " – "]) {
     const at = title.indexOf(dash);
-    if (at !== -1) return { name: title.slice(0, at), price: title.slice(at + dash.length) };
+    if (at !== -1 && title.slice(at + dash.length).startsWith("$")) {
+      return { name: title.slice(0, at), price: title.slice(at + dash.length), tagline: "" };
+    }
   }
-  return { name: title, price: "" };
+  for (const dash of [" — ", " – "]) {
+    const at = title.indexOf(dash);
+    if (at !== -1) return { name: title.slice(0, at), price: "", tagline: title.slice(at + dash.length) };
+  }
+  return { name: title, price: "", tagline: "" };
 }
 
 // Free-first launch: a plan is free when its price is empty or $0; paid
@@ -88,7 +97,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p className="section-lead quiet"><Rich text={s.body} /></p>
                   <div className="plan-grid">
                     {planCards.map((p) => {
-                      const { name, price } = planNamePrice(p.title);
+                      const { name, price, tagline } = planNamePrice(p.title);
                       const sp = price.indexOf(" ");
                       const amount = sp === -1 ? price : price.slice(0, sp);
                       const period = sp === -1 ? "" : price.slice(sp + 1);
@@ -99,10 +108,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       >
                         {p.badge ? <p className="plan-badge">{p.badge}</p> : null}
                         <h3>{name}</h3>
-                        <p className="plan-price">
-                          {amount}
-                          {period ? <span className="plan-period"> {period}</span> : null}
-                        </p>
+                        {price ? (
+                          <p className="plan-price">
+                            {amount}
+                            {period ? <span className="plan-period"> {period}</span> : null}
+                          </p>
+                        ) : tagline ? (
+                          <p className="plan-tagline">{tagline}</p>
+                        ) : null}
                         <p className="plan-lead"><Rich text={p.body} /></p>
                         {p.features?.length ? (
                           <ul>

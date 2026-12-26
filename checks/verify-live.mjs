@@ -59,9 +59,11 @@ try {
   await watch(page);
   await coreFlow(page);
 
-  // pricing page: every paid tier shows its checkout control. While payments are
-  // not ready it is a disabled "Coming soon" button with no href into /api/pay;
-  // once the backend reports the tier ready it is a real checkout link.
+  // pricing page: paid plans state their price and their availability.
+  // Free-first launch (nothing for sale yet): no checkout control may exist,
+  // every paid card shows its coming-soon note and nothing points at
+  // /api/pay/checkout; once selling opens, [data-shipsite-cta] controls must
+  // be real checkout links (a coming-soon state stays a disabled button).
   await page.goto(URL + "/pricing/", { waitUntil: "load", timeout: 45000 });
   await page.waitForTimeout(1200); // hydration + GET /api/pay/plan may flip the state
   const controls = await page.$$eval("[data-shipsite-cta][data-state]", (els) => els.map((el) => ({
@@ -70,11 +72,15 @@ try {
     state: el.getAttribute("data-state"),
     label: (el.textContent || "").trim().slice(0, 40),
   })));
-  const checkoutsOk = controls.length > 0 && controls.every((c) =>
-    c.state === "coming-soon"
-      ? c.tag === "BUTTON" && !c.href
-      : c.tag === "A" && !!c.href && c.href.includes("/api/pay/checkout"));
-  ok("checkout-links", checkoutsOk, JSON.stringify(controls).slice(0, 160));
+  const checkoutHrefs = await page.$$eval('a[href*="/api/pay/checkout"]', (els) => els.length);
+  const comingSoonNotes = await page.$$eval(".plan-cta-note", (els) => els.length);
+  const checkoutsOk = controls.length > 0
+    ? controls.every((c) =>
+        c.state === "coming-soon"
+          ? c.tag === "BUTTON" && !c.href
+          : c.tag === "A" && !!c.href && c.href.includes("/api/pay/checkout"))
+    : (checkoutHrefs === 0 && comingSoonNotes >= 2);
+  ok("checkout-links", checkoutsOk, JSON.stringify({ controls: controls.length, checkoutHrefs, comingSoonNotes }).slice(0, 160));
   const plans = await (await page.request.get(URL + "/api/pay/plan")).json();
       const tierIds = plans?.plans ? Object.keys(plans.plans) : (Array.isArray(plans?.plans) ? plans.plans.map((p) => p.id) : []);
       ok("pay-plan-tiers", tierIds.length >= 2, JSON.stringify(tierIds).slice(0, 120));

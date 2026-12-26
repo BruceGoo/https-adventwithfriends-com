@@ -323,20 +323,32 @@ input[type="file"]::file-selector-button:active { background: rgba(240, 197, 113
 .card-list li p:last-child, .card-list li:last-child { margin-bottom: 0; }
 .step-list { display: grid; gap: var(--space-group); }
 .hero-slim { padding-block: 36px 12px; }
-.contact-grid, .hero-contact-grid {
+.hero-contact-grid {
   display: grid; gap: var(--space-group);
   grid-template-areas: "copy" "panel";
 }
 .hero-contact-grid > div:first-child { grid-area: copy; }
+/* Contact: the form is the page — the drawing and the DOM both put it first,
+   the two lists beside it on a desktop, below it on a phone. */
+.contact-grid {
+  display: grid; gap: var(--space-group);
+  grid-template-areas: "panel" "lists";
+}
 .contact-panel {
   grid-area: panel;
   background: var(--surface); border-radius: var(--radius);
   padding: var(--space-group);
 }
+.contact-lists { grid-area: lists; }
 @media (min-width: 900px) {
   .hero-contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "copy panel";
+    align-items: start;
+  }
+  .contact-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "panel lists";
     align-items: start;
   }
 }
@@ -419,6 +431,11 @@ table.ss-table {
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   align-items: stretch;
 }
+/* Four plans balance 2 × 2 on a desktop; auto-fit's 3+1 left the last row
+   two-thirds empty. Below 900px auto-fit still lays one or two per row. */
+@media (min-width: 900px) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .plan-card {
   background: var(--surface); border-radius: var(--radius); padding: 26px;
   display: flex; flex-direction: column; gap: 12px;
@@ -437,6 +454,9 @@ table.ss-table {
   color: var(--accent); line-height: 1;
 }
 .plan-price .plan-period { font-size: 1rem; color: var(--text-muted); font-family: var(--font-text); font-weight: 600; }
+/* The Free card's "try the maker": the felt benefit typesets where the price
+   would sit, so the four cards keep one anatomy. */
+.plan-tagline { font-size: 1.05rem; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
 .plan-card ul { list-style: none; margin: 0; padding: 0; }
 .plan-card li { padding: 8px 0 8px 26px; position: relative; color: var(--text-muted); }
 .plan-card li::before {
@@ -494,7 +514,10 @@ table.ss-table {
 /* The setup row's first screen: name and time zone side by side, exactly as
    the approved comp draws them, stacked on a phone. */
 .builder-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 720px) { .builder-fields { grid-template-columns: 1fr 1fr; } }
+/* One column at every width: the builder panel is 284px wide on a desktop,
+   where a side-by-side row clips both the name placeholder ("For Anna, from
+   Tom", 149px) and the chosen time zone ("Central Europe (CET)", 162px) into
+   unreadable fragments. Stacked, each field reads in full. */
 /* Photo and video belong to the same door: side by side where the width
    allows, stacked on a phone. */
 .door-editor-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-related); margin-bottom: var(--space-related); }
