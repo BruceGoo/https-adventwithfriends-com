@@ -16,6 +16,7 @@ import { PrivacyPage } from "./LegalPage";
 import { RefundPage } from "./LegalPage";
 import { TermsPage } from "./LegalPage";
 import VirtualAdventCalendarPage from "./VirtualAdventCalendarPage";
+import WithFriendsPage from "./WithFriendsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/virtual-advent-calendar/": VirtualAdventCalendarPage,
+  "/with-friends/": WithFriendsPage,
 };
 

@@ -351,6 +351,17 @@
       "copyContractRef": "copy:119fa2ea9fa7b135872ab939c0bba9bdadc3689ad6fb07014e5b89a6bc0975c8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/with-friends/",
+      "contentKey": "with-friends",
+      "role": "tool_variant",
+      "title": "Online Advent Calendar with Friends – Free, One Share Link",
+      "description": "Make an online advent calendar with friends: one share link, no sign-up, and everyone opens one door a day from December 1 to 24. Photos, messages and videos.",
+      "index": true,
+      "navLabel": "With Friends",
+      "lastModified": "2027-01-02",
+      "canonical": "/with-friends/"
     }
   ],
   "nav": [
@@ -361,6 +372,10 @@
     {
       "label": "Photos & Videos",
       "href": "/advent-calendar-with-photos-and-videos/"
+    },
+    {
+      "label": "With Friends",
+      "href": "/with-friends/"
     },
     {
       "label": "Pricing",
@@ -390,6 +405,10 @@
         {
           "label": "Photos & Videos",
           "href": "/advent-calendar-with-photos-and-videos/"
+        },
+        {
+          "label": "With Friends",
+          "href": "/with-friends/"
         }
       ]
     }
@@ -1541,6 +1560,10 @@
         {
           "label": "Advent Calendar Maker",
           "href": "/advent-calendar-maker/"
+        },
+        {
+          "label": "With Friends",
+          "href": "/with-friends/"
         },
         {
           "label": "Photos & Videos",
