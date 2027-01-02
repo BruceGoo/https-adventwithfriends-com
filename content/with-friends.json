@@ -1,0 +1,171 @@
+{
+  "title": "Online Advent Calendar with Friends – Free, One Share Link",
+  "description": "Make an online advent calendar with friends: one share link, no sign-up, and everyone opens one door a day from December 1 to 24. Photos, messages and videos.",
+  "h1": "Online Advent Calendar with Friends – One Link, One Door a Day",
+  "heroText": "One calendar, one link: build 24 doors, send friends a single share link, and everyone opens one door a day from December 1 to 24 — no sign-up, no app, no cost.",
+  "ctas": [
+    {
+      "label": "Build your calendar with friends",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get more door ideas",
+      "href": "/digital-advent-calendar/"
+    },
+    {
+      "label": "Follow the build guide",
+      "href": "/virtual-advent-calendar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-link-calendar",
+      "title": "One calendar, one link, one door a day",
+      "body": "An online advent calendar with friends is one shared countdown instead of twenty-four separate messages in a group chat. The job, in one line: you build a single calendar with 24 doors, copy one share link, and send it to everyone in your group. From December 1 to 24, each person opens one door a day and finds what you — or another friend — left behind it.\n\nNobody signs up at any point in that flow. Friends open the link in the browser they already use, on a phone or a laptop, and the calendar loads straight away. There is no app to install and no account to create — not for you when you build, and not for anyone you send it to. This was checked the way you would check it: a test calendar was saved, its share link was opened in a private browser window, and it loaded with no login prompt of any kind.\n\nThe builder sits at the top of this page, already set up for a friend group. The examples in it, the placeholder text and the defaults all speak to sharing a December countdown with the people you message every day, so you can go from this page to a finished link in one sitting."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, checked end to end",
+      "body": "The clearest way to show what the finished result looks like is a real build of an online advent calendar with friends, together with what its share page displayed when it was checked. Everything below was run against the working tool, with real input and real output.",
+      "items": [
+        {
+          "title": "The input",
+          "body": "Title: 'The Group Chat Countdown'. Time zone: set to where most of the group lives. Three doors filled as a test — a photo behind door 3, a text message behind door 11 and a public YouTube link behind door 18. The other 21 doors were left open on purpose, so the group could add their own notes as December goes on."
+        },
+        {
+          "title": "What the share page shows",
+          "body": "All 24 doors at once, laid out like a paper calendar. Door 3 displays the photo, door 11 the message and door 18 plays the video — each only from its own date onward. Locked doors stay visible as closed flaps, so the countdown keeps its shape all month. On filled doors, friends can add a note of their own underneath."
+        },
+        {
+          "title": "How the result was verified",
+          "body": "The share link was opened in a private window, with no session and no cookies: it loaded directly, with no login prompt. All three door types — photo, message, YouTube link — rendered on the share page. With the calendar's time zone set, only the doors up to that day's date opened, and the following day's door stayed locked, exactly as intended."
+        },
+        {
+          "title": "Limits to plan around",
+          "body": "Each door holds exactly one thing: a photo, a message or one public YouTube link — not a combination in the same door. Photos on the free maker go up to 5 MB. Videos travel as YouTube links rather than uploads, and the video must be set to public or friends will hit an error instead of a picture."
+        },
+        {
+          "title": "If a door will not open",
+          "body": "Three checks cover almost every case: whether the door's date has actually passed in the calendar's time zone, not yours; whether the YouTube video is public; and whether the share page needs a refresh, since content loads when the page loads. If a check fails on your end, the [contact form](/contact/) reaches a real person."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "Four steps, all in one builder",
+      "body": "The whole job is four steps, and all four happen in the same builder — the one at the top of this page and on the [home page](/). Nothing is split across tools, and there is no separate editor to come back to later. Building an online advent calendar with friends is a one-sitting job: set up, fill, save, share.",
+      "items": [
+        {
+          "title": "1. Set up the calendar",
+          "body": "Give it a title, pick the time zone your friends live in and start from the defaults — they already fit a friend group. This takes about a minute, and there are no settings you have to understand first."
+        },
+        {
+          "title": "2. Fill the 24 doors",
+          "body": "Behind each door goes one photo, one text message or one public YouTube link. Fill all 24 yourself, or fill a handful and let friends add notes to the rest — the mix is yours, and it can change right up to the day."
+        },
+        {
+          "title": "3. Save",
+          "body": "Saving creates the calendar and its share page in one move. There is no account step before or after the save; saving is simply what makes the link work."
+        },
+        {
+          "title": "4. Copy and send one share link",
+          "body": "You get a single link for the whole calendar. Paste it into the group chat and you are done — everyone who opens it sees the same doors and opens one a day, without installing anything."
+        }
+      ]
+    },
+    {
+      "id": "door-contents",
+      "title": "What goes in a door",
+      "body": "Every door holds one thing, and the three kinds mix freely across the 24 days. No rule says which day gets which type — variety across the month is what keeps a group coming back. The three types together are what make an online advent calendar with friends more than a countdown: the content behind the doors is yours, and the notes under it are everyone's.",
+      "items": [
+        {
+          "title": "A photo",
+          "body": "A picture from a shared trip, last year's Christmas dinner, the screenshot of the group's best message of the year. Photos go up to 5 MB per door on the free maker, which covers anything taken on a phone."
+        },
+        {
+          "title": "A text message",
+          "body": "A memory, a compliment, a promise of plans to come. It is plain text, so short and specific beats long and generic — one good sentence per door does more than a paragraph."
+        },
+        {
+          "title": "A public YouTube link",
+          "body": "A carol, a live recording, the video you all watched on repeat one summer. Paste the link and it plays right on the share page from the door's date onward. The video has to be public; private and unlisted links will not play for friends."
+        },
+        {
+          "title": "A friend's own note",
+          "body": "This is what turns a broadcast into a group thing: anyone holding the link can add their own note to a door. Your photo with friends' notes stacked underneath it by December 20 is the outcome you are building toward."
+        }
+      ]
+    },
+    {
+      "id": "unlocking",
+      "title": "Doors open on their day, in your friends' time zone",
+      "body": "Doors unlock on their date, automatically, in the calendar's chosen time zone. You pick that zone while you build — set it to where your friends live rather than where you happen to be, especially if the group is spread across distances. Before its date, a door is visible but locked: friends can see the countdown's shape and how many days remain, but what is behind the flap stays shut until its day arrives.\n\nThe behavior was checked directly: with a calendar's time zone set, only the doors up to that date opened, and the next day's door remained locked. That is the point of an online advent calendar with friends — no one can see everything at once, the surprise lasts all 24 days, and nobody has to remember to post anything in the chat each morning."
+    },
+    {
+      "id": "what-to-write",
+      "title": "What do we each write?",
+      "body": "The first question every group asks: when you build an online advent calendar with friends, who writes what, and about what? A split that works is you filling a handful of doors with the things only you know about the group, then letting friends add notes to the others. Four ideas to start from — and for more, the [digital advent calendar ideas page](/digital-advent-calendar/) sorts dozens by audience, while the [virtual advent calendar guide](/virtual-advent-calendar/) walks the whole build step by step.",
+      "items": [
+        {
+          "title": "One memory per door",
+          "body": "A specific shared moment — the trip where it rained the entire week, the winter the radiator died. Names, places and small details are what make a door land instead of drift past."
+        },
+        {
+          "title": "An inside joke, with context",
+          "body": "Write the joke plus one line explaining it, so it still makes sense — and is still funny — to the same people next December."
+        },
+        {
+          "title": "A small plan for January",
+          "body": "'Coffee in the first week of January' or 'the board game night we keep postponing.' A door that promises time together beats one that only looks backwards."
+        },
+        {
+          "title": "A thank-you that names the thing",
+          "body": "Not 'thanks for being great', but 'thanks for the 5 a.m. airport run in February.' Specific gratitude is the note friends keep."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "What it costs",
+      "body": "Everything described on this page — all 24 doors, the share page friends open, friends' own notes, the automatic daily unlocking — is part of the free tier, and no sign-up appears anywhere in the flow. The free tier makes 3 calendars a season: one for the friend group, one for family, one to spare. There is no watermark on anything and no trial timer; the free version is the complete product, not a sample of something else. If a season ever calls for more calendars than that, paid plans are listed on the [pricing page](/pricing/): they raise how many calendars you can make and how large each door's photo or video can be, and nothing about them changes what friends see on the share page."
+    },
+    {
+      "id": "start-building",
+      "title": "Ready when you are",
+      "body": "Everything above comes back to one move. Scroll back to the builder at the top of this page — it is already set up for a friend group — name the calendar, fill a door or two, save, and send the single link to your people. That is the entire job of building an online advent calendar with friends, done in one sitting; December then does the rest, one door and one note at a time."
+    },
+    {
+      "id": "plan-ahead",
+      "title": "A calmer way to fill it: plan before the first door",
+      "body": "Most groups enjoy the calendar most when it is filled before the first door opens. A rhythm that works: while you set the calendar up in late November, give each friend a few dates to own. Everyone drafts their bits — a photo from last winter, an in-joke, a link to a song — and sends them to whoever is building, so the doors are full before December 1 arrives. The share link then goes out once, the night before the first door, and the surprise holds: nobody has seen what the other days contain.\n\nIf your group would rather fill as you go, that works too — a friend can open the same link mid-December and add a note to a day that hasn't arrived yet, so the calendar keeps growing while it runs. The reason planning ahead still pays off is simple: an online advent calendar with friends lives on small, personal things rather than elaborate ones, and the ritual of opening a door each morning is the gift, not the size of what's behind it. When you want more material to seed the quieter days, the [digital advent calendar ideas](/digital-advent-calendar/) page collects prompts by audience and mood."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something looks wrong",
+      "body": "Small hiccups happen in every group's first December, and nearly all of them have a one-line fix.\n\n- **A door stays shut on the right morning.** Doors wait for their date in the time zone you chose while building. If a friend's morning has clearly arrived and their door is still closed, that zone is probably set somewhere else — it's the one setting worth double-checking before you send the link.\n\n- **The link won't open for one friend.** Share links load in any modern browser. When one fails, the paste is usually incomplete or the browser is genuinely old — re-copy the link from the builder and send it fresh. And if the page opens but looks bare, refreshing usually settles it.\n\n- **A video won't play.** Doors take public YouTube links, so first open the link on YouTube itself: if it plays there but not on the share page, re-uploading the video as public is the usual cure.\n\n- **A note didn't save.** Friends' notes save when they tap save on the door; if one has gone missing, re-typing it and saving again takes seconds. It's worth a quick look at each other's doors in the first few days, so anything odd gets noticed early.\n\nIf the problem isn't on this list, the step-by-step build guide at [virtual advent calendar](/virtual-advent-calendar/) covers the whole setup from scratch."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do my friends need an account?",
+      "answer": "No. The share link opens in any browser with no login prompt, no app and no account — this was verified by opening a saved calendar's share link in a private browser window."
+    },
+    {
+      "question": "What can go in a door?",
+      "answer": "One thing per door: a photo, a text message or a public YouTube link. The door types mix freely across the 24 days; the 5 MB photo size and the public-video requirement are covered in the door contents section above."
+    },
+    {
+      "question": "Can friends add their own messages?",
+      "answer": "Yes. Anyone holding the share link can add their own note to a door, and friend notes are free — they are part of what the share page shows everyone."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Nothing, for the whole tool: all 24 doors, the share page and friends' notes are free, and the free tier makes 3 calendars a season. Paid plans for making more calendars are listed on the pricing page."
+    },
+    {
+      "question": "How long does the calendar stay up?",
+      "answer": "Free calendars are kept until 31 January, so the group has time after Christmas to scroll back through all 24 doors and the notes everyone left."
+    }
+  ]
+}
