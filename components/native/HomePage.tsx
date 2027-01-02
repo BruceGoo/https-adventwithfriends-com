@@ -53,7 +53,7 @@ function HowItWorks({ section }: { section: PageSection }) {
  *  one row; the free plan keeps its own id inside it. */
 function DoorContentsAndFreePlan({ contents, freePlan }: { contents: PageSection; freePlan?: PageSection }) {
   return (
-    <div className="sec-grid">
+    <div className="sec-grid sec-grid--stack">
       <div>
         <h2>{contents.title}</h2>
         <SectionBody section={contents} />
